@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { FCA_LINE, DA_GRANTED } from '../config.js';
 ---
 <Base title="Complaints" description="How to make a complaint to Edgehill Property Finance and what happens next." crumbs={[['Complaints', '/complaints']]}>
   <PageHead title="Complaints" />
@@ -46,7 +47,7 @@ import PageHead from '../components/PageHead.astro';
             Registered office: Room F18, Paddock Business Centre, Paddock Road, Skelmersdale, Lancashire, United Kingdom, WN8 9PL.
           </p>
           <p>
-            Edgehill Property Finance Ltd (FRN <strong>1045936</strong>) is an appointed representative of <strong>Beneficial Ltd</strong>, which is authorised and regulated by the Financial Conduct Authority (FCA), FRN <strong>736655</strong>.
+            {FCA_LINE}
           </p>
           <p>
             You can verify our registration on the FCA Register at <a href="https://register.fca.org.uk" target="_blank" rel="noopener noreferrer">register.fca.org.uk</a>.

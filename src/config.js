@@ -6,8 +6,11 @@
 // Flip to true and push: every footer and legal line updates at once.
 export const DA_GRANTED = false;
 
+// FRN to show once directly authorised. Replace the placeholder when the FCA confirms it.
+export const DA_FRN = '[FRN to be confirmed]';
+
 export const FCA_LINE = DA_GRANTED
-  ? 'Edgehill Property Finance Ltd (FRN 1045936) is authorised and regulated by the Financial Conduct Authority.'
+  ? `Edgehill Property Finance Ltd is authorised and regulated by the Financial Conduct Authority (FRN ${DA_FRN}).`
   : 'Edgehill Property Finance Ltd (FRN 1045936) is an appointed representative of Beneficial Ltd, which is authorised and regulated by the Financial Conduct Authority (FRN 736655).';
 
 export const CONTACT = {

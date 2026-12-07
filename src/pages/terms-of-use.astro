@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { FCA_LINE, DA_GRANTED } from '../config.js';
 ---
 <Base title="Terms of use" description="The terms that apply when you use the Edgehill Property Finance website." crumbs={[['Terms of use', '/terms-of-use']]}>
   <PageHead title="Terms of use" />
@@ -19,7 +20,7 @@ import PageHead from '../components/PageHead.astro';
             Registered office: <strong>Room F18, Paddock Business Centre, Paddock Road, Skelmersdale, Lancashire, United Kingdom, WN8 9PL</strong>.
           </p>
           <p>
-            Edgehill Property Finance Ltd (FRN <strong>1045936</strong>) is an appointed representative of <strong>Beneficial Ltd</strong>, which is authorised and regulated by the Financial Conduct Authority (FCA), FRN <strong>736655</strong>.
+            {FCA_LINE}
           </p>
           <p>You can contact us at:</p>
           <ul>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { FCA_LINE, DA_GRANTED } from '../config.js';
 ---
 <Base title="Disclosures" description="Regulatory status, fees, commission and important information about Edgehill Property Finance." crumbs={[['Disclosures', '/disclosures']]}>
   <PageHead title="Disclosures" />
@@ -16,7 +17,7 @@ import PageHead from '../components/PageHead.astro';
             We search our panel of lenders and, where appropriate, the wider market to identify finance options that may suit your circumstances. We will present options and make a recommendation where we are able to do so. You are under no obligation to proceed with any lender we introduce you to.
           </p>
           <p>
-            Edgehill Property Finance Ltd (FRN <strong>1045936</strong>) is an appointed representative of <strong>Beneficial Ltd</strong>, which is authorised and regulated by the Financial Conduct Authority (FCA), FRN <strong>736655</strong>. You can verify our registration on the FCA Register at 
+            {FCA_LINE} You can verify our registration on the FCA Register at 
             <a href="https://register.fca.org.uk" target="_blank" rel="noopener noreferrer">register.fca.org.uk</a>.
           </p>
           <h2>2. How We Are Paid: Fees &amp; Commission</h2>

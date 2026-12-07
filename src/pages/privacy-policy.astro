@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { FCA_LINE, DA_GRANTED } from '../config.js';
 ---
 <Base title="Privacy notice" description="How Edgehill Property Finance collects, uses and protects your personal data." crumbs={[['Privacy notice', '/privacy-policy']]}>
   <PageHead title="Privacy notice" />
@@ -19,7 +20,7 @@ import PageHead from '../components/PageHead.astro';
             Registered office: Room F18, Paddock Business Centre, Paddock Road, Skelmersdale, Lancashire, United Kingdom, WN8 9PL.
           </p>
           <p>
-            Edgehill Property Finance Ltd (FRN 1045936) is an appointed representative of Beneficial Ltd, which is authorised and regulated by the Financial Conduct Authority, FRN 736655.
+            {FCA_LINE}
           </p>
           <p>
             For the purposes of data protection law in the UK (including the UK GDPR and Data Protection Act 2018), Edgehill Property Finance Ltd is the "controller" of your personal data in relation to this website and our services.
@@ -51,7 +52,7 @@ import PageHead from '../components/PageHead.astro';
             <li>lenders and other finance providers;</li>
             <li>credit reference and fraud prevention agencies;</li>
             <li>professional advisers (e.g. solicitors, valuers);</li>
-            <li>our principal firm Beneficial Ltd and other intermediaries;</li>
+            {DA_GRANTED ? <li>other intermediaries;</li> : <li>our principal firm Beneficial Ltd and other intermediaries;</li>}
             <li>publicly available sources.</li>
           </ul>
           <h2>5. How we use your personal data and legal bases</h2>
@@ -68,7 +69,7 @@ import PageHead from '../components/PageHead.astro';
           <ul>
             <li>lenders, finance providers and other firms involved in arranging finance for you;</li>
             <li>credit reference and fraud prevention agencies, where necessary;</li>
-            <li>our principal firm Beneficial Ltd, where required under our regulatory arrangements;</li>
+            {!DA_GRANTED && <li>our principal firm Beneficial Ltd, where required under our regulatory arrangements;</li>}
             <li>professional advisers such as solicitors, valuers or accountants involved in your transaction;</li>
             <li>IT, hosting and software providers who support our systems and Site;</li>
             <li>regulators, law enforcement or other authorities where we are required to do so by law.</li>
