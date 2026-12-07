@@ -23,11 +23,11 @@ export const STAGES = [
 ];
 
 export const TEAM = [
-  { name: 'Jamie Gillespie', role: 'Broker Director', img: 'jamie-gillespie' },
+  { name: 'Jamie Gillespie', role: 'Sales Director', img: 'jamie-gillespie' },
   { name: 'James Naughalty', role: 'Operations and Technology Director', img: 'james-naughalty' },
   { name: 'Stephen Rowland', role: 'Buy-to-let and HMO Broker', img: 'stephen-rowland' },
-  { name: 'Shannon Dunleavy', role: 'Case Manager', img: 'shannon-dunleavy' },
-  { name: 'Susy Still', role: 'Packager', img: 'susy-still' },
+  { name: 'Shannon Dunleavy', role: 'Head of Case Management', img: 'shannon-dunleavy' },
+  { name: 'Susy Still', role: 'Head of Compliance', img: 'susy-still' },
 ];
 
 // Real Trustpilot review titles, checked 7 Dec 2026. All five are 5-star reviews on Trustpilot. Names as first name and surname initial.
