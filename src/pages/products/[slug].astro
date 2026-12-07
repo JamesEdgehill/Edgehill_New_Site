@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import ProductRows from '../../components/ProductRows.astro';
 import EnquiryForm from '../../components/EnquiryForm.astro';
 import Share from '../../components/Share.astro';
+import DealPerson from '../../components/DealPerson.astro';
 import { PRODUCTS, STONES } from '../../data/products.js';
 import { CONTACT } from '../../config.js';
 
@@ -41,7 +42,7 @@ const svc = { '@context': 'https://schema.org', '@type': 'Service', name: p.name
   </aside></div></section>
 
   <section class="sec" style="background:var(--cloud)"><div class="w two">
-    <div><span class="lab">Your deal</span><h2 class="h2" style="max-width:9em">Tell us about it.</h2><p class="big mut" style="margin-top:26px;max-width:28em">Three quick steps. We come back with a straight answer on whether it works and what happens next.</p></div>
+    <div><span class="lab">Your deal</span><h2 class="h2" style="max-width:9em">Tell us about it.</h2><p class="big mut" style="margin-top:26px;max-width:28em">Three quick steps. We come back with a straight answer on whether it works and what happens next.</p><DealPerson /></div>
     <EnquiryForm id="p-enq" preset={p.slug} />
   </div></section>
 

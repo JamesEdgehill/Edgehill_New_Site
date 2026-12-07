@@ -5,6 +5,9 @@ import ProductRows from '../components/ProductRows.astro';
 import RoadmapStatic from '../components/RoadmapStatic.astro';
 import Reviews from '../components/Reviews.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+import Portrait from '../components/Portrait.astro';
+import TeamMosaic from '../components/TeamMosaic.astro';
+import DealPerson from '../components/DealPerson.astro';
 import { GUIDES } from '../data/guides.js';
 import { PRODUCTS } from '../data/products.js';
 import { HERO_VIDEO } from '../config.js';
@@ -47,13 +50,13 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
   <ProductRows />
 </div></section>
 
-<section class="sec" style="background:var(--cloud)"><div class="w">
-  <span class="lab rv">Why Edgehill</span>
-  <p class="stm" id="stm">We don't just arrange property finance. We use it. Between us we've converted HMOs, flipped houses on bridging finance and built our own rental portfolio. So when you bring us a deal, we look at it the way you do: <em>will it work, what will it cost, and how do you get out?</em></p>
-  <div class="jm rv">
-    <img src="/assets/img/jamie-gillespie.webp" alt="Jamie Gillespie, Broker Director" width="800" height="800" loading="lazy" />
-    <div><blockquote>"I'd rather tell you a deal doesn't work on day one than find out at valuation."</blockquote><b>Jamie Gillespie</b><small>Broker Director. Hosts the Funding Clinic every Wednesday.</small>
-      <p style="margin-top:22px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p></div>
+<section class="sec" style="background:var(--cloud)"><div class="w split">
+  <Portrait src="/assets/img/jamie-portrait.webp" alt="Jamie Gillespie, Broker Director" side="left" tag="Jamie Gillespie" sub="Broker Director" />
+  <div>
+    <span class="lab rv">Why Edgehill</span>
+    <p class="stm" id="stm">We don't just arrange property finance. We use it. Between us we've converted HMOs, flipped houses on bridging finance and built our own rental portfolio. So when you bring us a deal, we look at it the way you do: <em>will it work, what will it cost, and how do you get out?</em></p>
+    <blockquote class="pq rv">"I'd rather tell you a deal doesn't work on day one than find out at valuation."<cite>Jamie Gillespie</cite></blockquote>
+    <p class="rv" style="margin-top:28px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p>
   </div>
 </div></section>
 
@@ -74,16 +77,26 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
   <p style="margin-top:20px"><a class="tl" href="/how-it-works" style="color:#fff">See how it works in full <i>&rarr;</i></a></p>
 </div></section>
 
-<section class="sec dk" style="border-top:1px solid var(--lined)"><div class="w cl">
-  <div><span class="lab rv">The Funding Clinic</span><p class="when rv">Wednesdays.<br />1:30pm.<br /><em>Free.</em></p></div>
-  <div><p class="big mut rv">Not ready to apply? Bring your deal to our weekly Zoom. Jamie stacks live deals from investors and developers, and answers anything. No pitch.</p>
+<section class="sec dk" style="border-top:1px solid var(--lined)"><div class="w split split-r">
+  <div>
+    <span class="lab rv">The Funding Clinic</span><p class="when rv">Wednesdays. 1:30pm. <em>Free.</em></p>
+    <p class="big mut rv" style="margin-top:30px">Not ready to apply? Bring your deal to our weekly Zoom. Jamie stacks live deals from investors and developers, and answers anything. No pitch.</p>
     <p class="tops rv"><span>HMO valuations</span><span>Auction finance</span><span>Refinancing after a bridge</span><span>Deal stacking</span><span>Non-standard construction</span></p>
-    <p class="rv" style="margin-top:34px"><a class="btn b1" href="/funding-clinic">Save my free place <i>&rarr;</i></a></p></div>
+    <p class="rv" style="margin-top:34px"><a class="btn b1" href="/funding-clinic">Save my free place <i>&rarr;</i></a></p>
+  </div>
+  <Portrait src="/assets/img/jamie-portrait-2.webp" alt="Jamie Gillespie, host of the Funding Clinic" side="right" dark tag="Live on Zoom" sub="Hosted by Jamie" />
 </div></section>
 
 <section class="sec"><div class="w">
   <span class="lab rv">What clients say</span><h2 class="h2 rv" style="max-width:12em">In their words.</h2>
   <div style="margin-top:50px"><Reviews /></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="w split split-team">
+  <div><span class="lab rv">The people</span><h2 class="h2 rv" style="max-width:9em">Real people behind every deal.</h2>
+    <p class="big mut rv" style="margin-top:24px;max-width:26em">No call centre and no faceless portal. You deal with the same small team from the first question to completion, and on to the next one.</p>
+    <p class="rv" style="margin-top:30px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p></div>
+  <TeamMosaic />
 </div></section>
 
 <section class="sec" style="background:var(--cloud)"><div class="w ix">
@@ -93,7 +106,8 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
 
 <section class="sec" id="enquire"><div class="w two">
   <div><span class="lab rv">Start here</span><h2 class="h2 rv" style="max-width:9em">Tell us the deal.</h2>
-    <p class="big mut rv" style="margin-top:26px;max-width:28em">Three quick steps. A broker reads every one and comes back with a straight answer on whether it works and what happens next.</p></div>
+    <p class="big mut rv" style="margin-top:26px;max-width:28em">Three quick steps. A broker reads every one and comes back with a straight answer on whether it works and what happens next.</p>
+    <DealPerson /></div>
   <EnquiryForm id="home-enq" />
 </div></section>
 
