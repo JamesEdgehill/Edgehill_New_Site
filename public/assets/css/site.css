@@ -402,19 +402,12 @@ body.menu-open .mbar{display:none}
 .csend{margin-top:22px;width:100%;justify-content:center}
 @media(max-width:900px){.cpanel{grid-template-columns:1fr}.cout{position:static}}
 @media(max-width:520px){.cfields{grid-template-columns:1fr}.ctabs{flex-wrap:nowrap;overflow-x:auto}.ctabs button{white-space:nowrap}}
-/* page-to-page fade (browsers that support it) */
-@view-transition{navigation:auto}
-/* Page transitions: one calm crossfade of the whole page. No sliding, no morphing, nothing that jumps */
-::view-transition{background:#0A1630}
-::view-transition-group(root){animation-duration:.5s}
-::view-transition-old(root){animation:vt-fade-out .5s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:vt-fade-in .5s cubic-bezier(.4,0,.2,1) both}
-@keyframes vt-fade-out{from{opacity:1}to{opacity:0}}
-@keyframes vt-fade-in{from{opacity:0}to{opacity:1}}
-/* while a page fades in, show its scroll-in content straight away so nothing pops after the fade */
-.vt-on .rv{transition:none!important}
-.vt .ph .pst{animation:none;opacity:1}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* page-to-page fade: the page fades out to brand navy, the next fades in from it. Works in every browser */
+html{background:#0A1630}
+body{animation:pg-in .5s cubic-bezier(.25,.6,.3,1) both}
+@keyframes pg-in{from{opacity:0}}
+html.leaving body{opacity:0;transition:opacity .3s cubic-bezier(.5,0,.75,0)}
+@media (prefers-reduced-motion:reduce){body{animation:none}html.leaving body{opacity:1;transition:none}}
 /* trust bar */
 .tb{background:#fff;border-bottom:1px solid var(--line)}
 .tb .w{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 30px;padding-top:20px;padding-bottom:20px}

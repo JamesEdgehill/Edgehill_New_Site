@@ -90,16 +90,25 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   </script>
   <script is:inline type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
   <script is:inline>
-    /* Page transitions: mark back/forward so the slide runs the other way, and skip the hero stone pop when it morphs in */
-    addEventListener('pagereveal', function (e) {
-      if (!e.viewTransition) return;
-      var de = document.documentElement; de.classList.add('vt', 'vt-on');
-      e.viewTransition.finished.finally(function () { de.classList.remove('vt-on'); });
-      try { var a = navigation.activation, f = a && a.from && a.from.url ? new URL(a.from.url).pathname : '', t = location.pathname;
-        if (a && a.navigationType === 'traverse') e.viewTransition.types.add('back');
-        else if (f && t.length < f.length && f.indexOf(t.replace(/\/$/, '')) === 0) e.viewTransition.types.add('back');
-      } catch (_) {}
-    });
+    /* Fade out to navy before going to another page on this site; the next page fades in (CSS) */
+    (function () {
+      var de = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+        var h = a.getAttribute('href');
+        if (!h || h.charAt(0) === '#') return;
+        var u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+        if (u.pathname === location.pathname && u.search === location.search) return;
+        e.preventDefault();
+        de.classList.add('leaving');
+        setTimeout(function () { location.href = u.href; }, 300);
+      });
+      addEventListener('pageshow', function () { de.classList.remove('leaving'); });
+    })();
   </script>
 </head>
 <body>
