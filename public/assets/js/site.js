@@ -11,6 +11,7 @@
   var nav, ov, burg, mbar, stm, hmk, pageObservers = [], firstLoad = true;
   function menu(open) {
     if (!ov || !burg) return;
+    if (open) $$('a[href^="/"]', ov).forEach(function (a) { prefetch(a.href); });
     ov.classList.toggle('open', open);
     ov.setAttribute('aria-hidden', !open);
     document.body.classList.toggle('menu-open', open);
@@ -68,13 +69,13 @@
   var intro = firstLoad ? $('#intro') : null, introWait = 0;
   if (!firstLoad) { var oldIntro = $('#intro'); if (oldIntro) oldIntro.remove(); }
   if (intro) {
-    if (!document.documentElement.classList.contains('no-intro')) introWait = 1150;
+    if (!document.documentElement.classList.contains('no-intro')) introWait = 850;
     if (document.documentElement.classList.contains('no-intro')) intro.remove();
     else {
       var done = function () { if (intro && intro.parentNode) intro.remove(); };
       intro.addEventListener('animationend', function (e) { if (e.target === intro) done(); });
       intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(done, 400); });
-      setTimeout(done, 2000);
+      setTimeout(done, 1300);
     }
   }
 
@@ -215,6 +216,16 @@
 
   consentPage();
   }
+
+  /* preload pages early: menu links when the menu opens, any link the moment a finger touches it */
+  var pre = {};
+  function prefetch(href) {
+    try { var u = new URL(href, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || u.pathname === location.pathname || pre[u.pathname]) return;
+    pre[u.pathname] = 1;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.pathname; document.head.appendChild(l);
+  }
+  document.addEventListener('touchstart', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) prefetch(a.href); }, { passive: true });
 
   /* once: window and document listeners */
   addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });

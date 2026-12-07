@@ -1,3 +1,6 @@
+/* Fonts served from this site (no Google round trip), variable Montserrat covers every weight */
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/montserrat-var-latin-v1.woff2) format('woff2')}
+@font-face{font-family:'Mrs Saint Delafield';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/mrs-saint-delafield-v1.woff2) format('woff2')}
 
 /* VOICE: calm, senior, certain. A private-bank feel for property investors
    IDEA: the stepping stones. Every list grows like the logo; the roadmap plays as you read
@@ -20,7 +23,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.04;text-w
 .b3{background:var(--ink);color:#fff}.b3:hover{background:var(--em)}
 .tl{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}.tl i{font-style:normal;transition:transform .3s}.tl:hover i{transform:translateX(4px)}
 a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--em2);outline-offset:4px}
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 .pg{display:none}.pg.on{display:block;animation:pgin .8s ease both}@keyframes pgin{from{opacity:0}to{opacity:1}}
 /* NAV */
@@ -477,14 +480,14 @@ body.menu-open .mbar{display:none}
 .wide-ph figcaption{position:absolute;left:16px;bottom:16px;background:rgba(10,22,48,.82);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:4px}
 .wz .fca-note{font-size:12px;line-height:1.55;color:var(--soft);margin-top:-8px}.wz-dk .fca-note{color:#9AA6C2}
 /* ===== Intro: logo builds itself, then reveals the page ===== */
-.intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#1F3A64 0%,#13254A 45%,#0A1630 85%);animation:introOut .35s cubic-bezier(.7,0,.3,1) .9s forwards;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#1F3A64 0%,#13254A 45%,#0A1630 85%);animation:introOut .3s cubic-bezier(.7,0,.3,1) .6s forwards;cursor:pointer}
 .no-intro .intro{display:none}
 .intro.skip-now{animation:introOut .4s ease forwards}
 .intro-in{display:flex;align-items:center;gap:0}
 .intro .im{width:clamp(110px,14vw,170px);height:auto;margin-right:-4px}
 .intro .im circle{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;animation:stoneIn .38s cubic-bezier(.2,.9,.3,1.35) forwards}
 .intro .im circle:nth-of-type(1){animation-delay:0s}.intro .im circle:nth-of-type(2){animation-delay:.05s}.intro .im circle:nth-of-type(3){animation-delay:.1s}.intro .im circle:nth-of-type(4){animation-delay:.15s}.intro .im circle:nth-of-type(5){animation-delay:.2s}.intro .im circle:nth-of-type(6){animation-delay:.25s}.intro .im circle:nth-of-type(7){animation-delay:.3s}
-.intro .im path{opacity:0;animation:fadeIn .4s ease .35s forwards}
+.intro .im path{opacity:0;animation:fadeIn .3s ease .25s forwards}
 .iw{color:#fff;opacity:0;transform:translateX(-14px);animation:wordIn .5s cubic-bezier(.16,1,.3,1) .3s forwards}
 .iw b{display:block;font-weight:600;font-size:clamp(30px,4.2vw,56px);letter-spacing:.24em;line-height:1}
 .iw span{display:block;font-size:clamp(11px,1.25vw,17px);letter-spacing:.47em;color:var(--ice);margin-top:clamp(10px,1.2vw,16px)}
@@ -653,3 +656,11 @@ html,body{overflow-x:clip;max-width:100%}
 }
 @media(max-width:760px){.ph p.big{font-size:17px;margin-top:16px}}
 @media(max-width:520px){.chead{grid-template-columns:1fr}.chead div b{font-size:22px}}
+
+/* App feel: instant tap response, no grey tap flash, no double-tap zoom delay */
+html{-webkit-tap-highlight-color:transparent}
+a,button,input,select,textarea,label,summary{touch-action:manipulation}
+.btn,.ctabs button,.cpeek button,.burg,.r,.g{transition:transform .14s cubic-bezier(.2,.7,.2,1),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
+.btn:active,.ctabs button:active,.cpeek button:active,.burg:active{transform:scale(.965)}
+.r:active,.g:active{transform:scale(.99);opacity:.85}
+@media (prefers-reduced-motion:reduce){.btn:active,.ctabs button:active,.cpeek button:active,.burg:active,.r:active,.g:active{transform:none}}

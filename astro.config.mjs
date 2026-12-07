@@ -7,4 +7,5 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

@@ -6,28 +6,161 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/sig/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ],
   "redirects": [
-    { "source": "/deal-clinic", "destination": "/funding-clinic", "permanent": true },
-    { "source": "/deal-clinic.html", "destination": "/funding-clinic", "permanent": true },
-    { "source": "/funding-clinic-thank-you", "destination": "/funding-clinic", "permanent": true },
-    { "source": "/jargon-terminology", "destination": "/glossary", "permanent": true },
-    { "source": "/blog", "destination": "/guides", "permanent": true },
-    { "source": "/blog/:slug*", "destination": "/guides", "permanent": true },
-    { "source": "/guides/your-first-investment-guide", "destination": "/guides", "permanent": true },
-    { "source": "/guides/first-deal-growing-portfolio", "destination": "/guides", "permanent": true },
-    { "source": "/guides/scale-like-a-pro", "destination": "/guides", "permanent": true },
-    { "source": "/guides/maximising-your-portfolio", "destination": "/guides", "permanent": true },
-    { "source": "/products/land-acquisition", "destination": "/products/development-finance", "permanent": true },
-    { "source": "/products/second-charge", "destination": "/products/bridging-finance", "permanent": true },
-    { "source": "/funding-hub", "destination": "/", "permanent": true },
-    { "source": "/social-housing", "destination": "/", "permanent": true },
-    { "source": "/master-form", "destination": "/contact", "permanent": true },
-    { "source": "/lend-pilot", "destination": "/", "permanent": false },
-    { "source": "/lendpilot", "destination": "/", "permanent": false },
-    { "source": "/lend-pilot/terms", "destination": "/terms-of-use", "permanent": false },
-    { "source": "/finance", "destination": "/products", "permanent": true },
-    { "source": "/team", "destination": "/about", "permanent": true }
+    {
+      "source": "/deal-clinic",
+      "destination": "/funding-clinic",
+      "permanent": true
+    },
+    {
+      "source": "/deal-clinic.html",
+      "destination": "/funding-clinic",
+      "permanent": true
+    },
+    {
+      "source": "/funding-clinic-thank-you",
+      "destination": "/funding-clinic",
+      "permanent": true
+    },
+    {
+      "source": "/jargon-terminology",
+      "destination": "/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/your-first-investment-guide",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/first-deal-growing-portfolio",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/scale-like-a-pro",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/maximising-your-portfolio",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/products/land-acquisition",
+      "destination": "/products/development-finance",
+      "permanent": true
+    },
+    {
+      "source": "/products/second-charge",
+      "destination": "/products/bridging-finance",
+      "permanent": true
+    },
+    {
+      "source": "/funding-hub",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/social-housing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/master-form",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/lend-pilot",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lendpilot",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lend-pilot/terms",
+      "destination": "/terms-of-use",
+      "permanent": false
+    },
+    {
+      "source": "/finance",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/about",
+      "permanent": true
+    }
   ]
 }

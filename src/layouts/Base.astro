@@ -78,10 +78,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
   <link rel="manifest" href="/site.webmanifest?v=3" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&text=Jamie%20Gillespie&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/montserrat-var-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href={`/assets/css/site.css?v=${v}`} />
   {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <script is:inline define:vars={{ cfg }}>window.EH = cfg;</script>
@@ -101,23 +98,23 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav" transition:animation="none"><div class="w">
-  <a href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
+  <a data-astro-prefetch="viewport" href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
   <nav class="menu" aria-label="Main">
     <div class="dd dd-fund">
-      <a href="/products" class={path.startsWith('/products') ? 'cur' : undefined} aria-haspopup="true">What we fund<span class="car" aria-hidden="true"></span></a>
+      <a data-astro-prefetch="viewport" href="/products" class={path.startsWith('/products') ? 'cur' : undefined} aria-haspopup="true">What we fund<span class="car" aria-hidden="true"></span></a>
       <div class="ddp"><div class="ddp-in fund">
-        {FUND.map((g) => <div class="ddg"><p>{g.h}</p>{g.items.map((i) => <a href={i.href}>{i.t}</a>)}</div>)}
+        {FUND.map((g) => <div class="ddg"><p>{g.h}</p>{g.items.map((i) => <a data-astro-prefetch="viewport" href={i.href}>{i.t}</a>)}</div>)}
         <a class="ddall" href="/products">Not sure which? See all finance types <i>&rarr;</i></a>
       </div></div>
     </div>
-    <a href="/funding-clinic" class={cur('/funding-clinic')}>Funding Clinic</a>
+    <a data-astro-prefetch="viewport" href="/funding-clinic" class={cur('/funding-clinic')}>Funding Clinic</a>
     <div class="dd">
-      <a href="/calculators" class={inG(KIT) ? 'cur' : undefined} aria-haspopup="true">Investor toolkit<span class="car" aria-hidden="true"></span></a>
-      <div class="ddp"><div class="ddp-in">{KIT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
+      <a data-astro-prefetch="viewport" href="/calculators" class={inG(KIT) ? 'cur' : undefined} aria-haspopup="true">Investor toolkit<span class="car" aria-hidden="true"></span></a>
+      <div class="ddp"><div class="ddp-in">{KIT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
     </div>
     <div class="dd">
-      <a href="/about" class={inG(ABOUT) ? 'cur' : undefined} aria-haspopup="true">About<span class="car" aria-hidden="true"></span></a>
-      <div class="ddp"><div class="ddp-in">{ABOUT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
+      <a data-astro-prefetch="viewport" href="/about" class={inG(ABOUT) ? 'cur' : undefined} aria-haspopup="true">About<span class="car" aria-hidden="true"></span></a>
+      <div class="ddp"><div class="ddp-in">{ABOUT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
     </div>
   </nav>
   <div class="nr">
@@ -129,21 +126,21 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 </div></header>
 <div class="ov" id="ov" aria-hidden="true">
   <nav class="ov-nav" aria-label="Mobile">
-    <a href="/" class={path === '/' ? 'cur' : undefined}>Home<i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}>Home<i>&rarr;</i></a>
     <details class="ov-fin"{...(path.startsWith('/products') ? { open: true } : {})}>
       <summary>What we fund<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a href={i.href}>{i.t}</a>)}</>)}<a href="/products" class="all">Not sure? See all finance types</a></div>
+      <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a data-astro-prefetch="viewport" href={i.href}>{i.t}</a>)}</>)}<a data-astro-prefetch="viewport" href="/products" class="all">Not sure? See all finance types</a></div>
     </details>
-    <a href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
     <details class="ov-fin"{...(inG(KIT) ? { open: true } : {})}>
       <summary>Investor toolkit<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ov-list">{KIT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
+      <div class="ov-list">{KIT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
     </details>
     <details class="ov-fin"{...(inG(ABOUT) ? { open: true } : {})}>
       <summary>About<span class="pm" aria-hidden="true"></span></summary>
-      <div class="ov-list">{ABOUT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
+      <div class="ov-list">{ABOUT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
     </details>
-    <a href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
   </nav>
   <div class="ov-cta">
     <div class="two-btn"><a class="btn b2" href={CONTACT.phoneHref}>Call</a><a class="btn b2" href={CONTACT.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></div>
@@ -165,7 +162,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 </div></section>
 )}
 
-<div class="mbar" id="mbar"><a href={CONTACT.phoneHref} class="btn b2">Call</a><a href={CONTACT.whatsappHref} class="btn b2">WhatsApp</a><a href="/contact" class="btn b1">Your deal</a></div>
+<div class="mbar" id="mbar"><a href={CONTACT.phoneHref} class="btn b2">Call</a><a href={CONTACT.whatsappHref} class="btn b2">WhatsApp</a><a data-astro-prefetch="viewport" href="/contact" class="btn b1">Your deal</a></div>
 
 <footer class="ft"><div class="w">
   <div class="fg">
