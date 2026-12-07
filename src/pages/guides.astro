@@ -5,6 +5,6 @@ import { GUIDES } from '../data/guides.js';
 ---
 <Base title="Property finance guides" description="Plain-English guides to HMO valuations, auctions, refinancing after a bridge, deal stacking, title splitting, company structures and more." crumbs={[['Guides', '/guides']]}>
   <PageHead title="Guides" lead="Plain-English answers to the questions investors bring to the Funding Clinic every week." />
-  <section class="sec"><div class="w"><div class="gr">{GUIDES.map((g) => <a class="g rv" href={`/guides/${g.slug}`}><small>{g.topic}</small><span><b style={`view-transition-name:g-${g.slug}-t`}>{g.title}</b><span>{g.summary}</span></span><i>&rarr;</i></a>)}</div>
+  <section class="sec"><div class="w"><div class="gr">{GUIDES.map((g) => <a class="g rv" href={`/guides/${g.slug}`}><small>{g.topic}</small><span><b>{g.title}</b><span>{g.summary}</span></span><i>&rarr;</i></a>)}</div>
     <p style="margin-top:40px;display:flex;gap:30px;flex-wrap:wrap"><a class="tl" href="/glossary">Property finance glossary <i>&rarr;</i></a><a class="tl" href="/faq">FAQ <i>&rarr;</i></a></p></div></section>
 </Base>

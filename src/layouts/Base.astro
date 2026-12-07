@@ -93,7 +93,8 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     /* Page transitions: mark back/forward so the slide runs the other way, and skip the hero stone pop when it morphs in */
     addEventListener('pagereveal', function (e) {
       if (!e.viewTransition) return;
-      document.documentElement.classList.add('vt');
+      var de = document.documentElement; de.classList.add('vt', 'vt-on');
+      e.viewTransition.finished.finally(function () { de.classList.remove('vt-on'); });
       try { var a = navigation.activation, f = a && a.from && a.from.url ? new URL(a.from.url).pathname : '', t = location.pathname;
         if (a && a.navigationType === 'traverse') e.viewTransition.types.add('back');
         else if (f && t.length < f.length && f.indexOf(t.replace(/\/$/, '')) === 0) e.viewTransition.types.add('back');

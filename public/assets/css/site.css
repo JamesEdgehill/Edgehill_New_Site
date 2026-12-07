@@ -404,25 +404,15 @@ body.menu-open .mbar{display:none}
 @media(max-width:520px){.cfields{grid-template-columns:1fr}.ctabs{flex-wrap:nowrap;overflow-x:auto}.ctabs button{white-space:nowrap}}
 /* page-to-page fade (browsers that support it) */
 @view-transition{navigation:auto}
-/* Page transitions: a true crossfade (old and new overlap, so nothing blank shows between), with a gentle drift.
-   Header and phone bar stay in place and dissolve; stones and titles morph between list and detail */
-.nav{view-transition-name:site-nav}
-.mbar{view-transition-name:site-mbar}
+/* Page transitions: one calm crossfade of the whole page. No sliding, no morphing, nothing that jumps */
 ::view-transition{background:#0A1630}
-::view-transition-old(root){animation:vt-out .42s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:vt-in .52s cubic-bezier(.2,.7,.2,1) both}
-html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-back}
-html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-back}
-::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
-::view-transition-group(site-nav),::view-transition-group(site-mbar){animation-duration:.42s;animation-timing-function:ease}
-::view-transition-old(site-nav),::view-transition-old(site-mbar){animation:vt-fo .3s ease both}
-::view-transition-new(site-nav),::view-transition-new(site-mbar){animation:vt-fi .42s ease both}
-@keyframes vt-fo{to{opacity:0}}
-@keyframes vt-fi{from{opacity:0}}
-@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
-@keyframes vt-out-back{to{opacity:0;transform:translateY(6px)}}
-@keyframes vt-in-back{from{opacity:0;transform:translateY(-8px)}}
+::view-transition-group(root){animation-duration:.5s}
+::view-transition-old(root){animation:vt-fade-out .5s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-fade-in .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes vt-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}to{opacity:1}}
+/* while a page fades in, show its scroll-in content straight away so nothing pops after the fade */
+.vt-on .rv{transition:none!important}
 .vt .ph .pst{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* trust bar */
