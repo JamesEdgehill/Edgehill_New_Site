@@ -597,3 +597,9 @@ html,body{overflow-x:clip;max-width:100%}
 .cfr .note{margin-top:22px}
 @media(max-width:900px){.cfr-grid{grid-template-columns:1fr}.cfr-q{grid-template-columns:1fr}}
 .cfr .note{font-size:13px;color:var(--soft)}
+/* team list: name and role read as one block */
+.tm div{grid-template-columns:64px 1fr}
+.tm-t{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+.tm-t b{line-height:1.25}
+.tm-t span{line-height:1.4}
+@media(max-width:700px){.tm div{grid-template-columns:56px 1fr;gap:16px}.tm .av{width:56px;height:56px}.tm-t{display:block}.tm-t b{display:block;font-size:18px}.tm-t span{display:block;font-size:14px;margin-top:3px}}
