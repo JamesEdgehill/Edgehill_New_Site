@@ -9,11 +9,14 @@
   var nav = $('#nav'), ov = $('#ov'), burg = $('#burg');
   function menu(open) {
     ov.classList.toggle('open', open);
+    ov.setAttribute('aria-hidden', !open);
+    document.body.classList.toggle('menu-open', open);
     burg.setAttribute('aria-expanded', open);
     burg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
   }
   if (burg) burg.addEventListener('click', function () { menu(!ov.classList.contains('open')); });
+  if (ov) ov.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && ov.classList.contains('open')) menu(false); });
 
   /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */

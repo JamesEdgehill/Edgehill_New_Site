@@ -80,10 +80,23 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     <button class="burg" id="burg" aria-label="Open menu" aria-expanded="false" aria-controls="ov"><i></i><i></i></button>
   </div>
 </div></header>
-<div class="ov" id="ov"><div>
-  <nav aria-label="Mobile"><a href="/">Home</a><a href="/products">Finance</a><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
-  <div class="fin">{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div></div>
-  <div class="foot">Talk to a broker<a href={CONTACT.phoneHref}>{CONTACT.phone}</a><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.whatsapp}</a><a href="/contact" class="btn b1" style="margin-top:20px;font-size:15px">Get your deal looked at <i>&rarr;</i></a></div>
+<div class="ov" id="ov" aria-hidden="true">
+  <nav class="ov-nav" aria-label="Mobile">
+    <a href="/" class={path === '/' ? 'cur' : undefined}>Home<i>&rarr;</i></a>
+    <details class="ov-fin"{...(path.startsWith('/products') ? { open: true } : {})}>
+      <summary>Finance<span class="pm" aria-hidden="true"></span></summary>
+      <div>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}<a href="/products" class="all">All finance types</a></div>
+    </details>
+    <a href="/how-it-works" class={cur('/how-it-works')}>How it works<i>&rarr;</i></a>
+    <a href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
+    <a href="/guides" class={cur('/guides')}>Guides<i>&rarr;</i></a>
+    <a href="/about" class={cur('/about')}>About us<i>&rarr;</i></a>
+    <a href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
+  </nav>
+  <div class="ov-cta">
+    <div class="two-btn"><a class="btn b2" href={CONTACT.phoneHref}>Call</a><a class="btn b2" href={CONTACT.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></div>
+    <a class="btn b1" href="/contact">Get your deal looked at <i>&rarr;</i></a>
+  </div>
 </div>
 
 <main id="main">

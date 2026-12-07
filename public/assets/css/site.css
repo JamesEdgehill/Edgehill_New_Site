@@ -32,10 +32,6 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .nr{display:flex;align-items:center;gap:22px;font-size:14px}.nr .tel{color:var(--ice)}.nr .btn{min-height:44px;padding:0 22px;font-size:14px}
 .burg{display:none;width:44px;height:44px;border:0;background:none;color:#fff;position:relative;cursor:pointer}.burg i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .35s,top .35s}.burg i:first-child{top:17px}.burg i:last-child{top:26px}
 .burg[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}.burg[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
-.ov{position:fixed;inset:0;z-index:45;background:var(--deep);color:#fff;padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overflow:auto}
-.ov.open{opacity:1;visibility:visible}.ov nav a{display:block;font-size:clamp(30px,8vw,44px);font-weight:600;letter-spacing:-.02em;padding:6px 0;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
-.ov.open nav a{opacity:1;transform:none}.ov.open nav a:nth-child(2){transition-delay:.05s}.ov.open nav a:nth-child(3){transition-delay:.1s}.ov.open nav a:nth-child(4){transition-delay:.15s}.ov.open nav a:nth-child(5){transition-delay:.2s}.ov.open nav a:nth-child(6){transition-delay:.25s}
-.ov .fin{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:15px;color:#9AA6C2}.ov .foot{font-size:15px;color:#9AA6C2;margin-top:30px}.ov .foot a{color:#fff;display:block;font-size:20px;font-weight:600;margin-top:4px}
 @media(max-width:1060px){.menu,.nr .tel{display:none}.burg{display:block}}@media(max-width:520px){.nr .btn{display:none}}
 /* HERO */
 .hero{color:#fff;position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#1F3A64 0%,#13254A 40%,#0A1630 78%)}
@@ -341,3 +337,32 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .lead-dir{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .lead-r{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.lead-r .pt{order:2}
 @media(max-width:900px){.lead-r,.lead-dir{grid-template-columns:1fr}.lead-r .pt{order:-1}}
+
+/* ===== Mobile menu ===== */
+.ov{position:fixed;inset:0;z-index:45;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding-top:76px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+body.menu-open .nav{background:var(--deep);box-shadow:0 1px 0 var(--lined)}
+body.menu-open .nav .w{height:70px}
+body.menu-open .mbar{display:none}
+.ov-nav{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px var(--pad) 24px}
+.ov-nav>a,.ov-fin summary{display:flex;align-items:center;gap:10px;min-height:60px;padding:12px 0;border-bottom:1px solid var(--lined);font-size:21px;font-weight:600;letter-spacing:-.01em;color:#fff;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s,color .2s}
+.ov.open .ov-nav>a,.ov.open .ov-fin summary{opacity:1;transform:none}
+.ov-nav>a i{margin-left:auto;font-style:normal;color:var(--em2);font-size:18px}
+.ov-nav>a small{display:block;font-size:12px;font-weight:500;color:#9AA6C2;letter-spacing:0;margin-top:2px}
+.ov-nav>a.cur{color:var(--em2)}
+.ov-fin summary{list-style:none}.ov-fin summary::-webkit-details-marker{display:none}
+.ov-fin .pm{margin-left:auto;width:16px;height:16px;background:linear-gradient(var(--em2),var(--em2)) center/16px 2px no-repeat,linear-gradient(var(--em2),var(--em2)) center/2px 16px no-repeat;transition:transform .3s}
+.ov-fin[open] .pm{transform:rotate(45deg)}
+.ov-fin>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0 18px;border-bottom:1px solid var(--lined)}
+.ov-fin>div a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:6px;background:rgba(255,255,255,.05);font-size:14px;font-weight:500;color:var(--ice);line-height:1.3}
+.ov-fin>div a:active{background:rgba(54,176,119,.18)}
+.ov-fin>div a.all{grid-column:1/-1;justify-content:center;background:transparent;box-shadow:inset 0 0 0 1px var(--lined);color:var(--em2);font-weight:600}
+.ov-cta{display:grid;gap:10px;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--lined);background:var(--deep)}
+.ov-cta .two-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ov-cta .btn{justify-content:center;min-height:52px;width:100%}
+.ov.open .ov-nav>a:nth-child(2),.ov.open .ov-fin summary{transition-delay:.03s}
+@media(min-width:1061px){.ov{display:none}}
+/* Funding Clinic headline: room to breathe */
+.split .when{line-height:1.02;margin-bottom:6px}
+.split>div{min-width:0}
+.tops span{white-space:nowrap;display:inline-block}
