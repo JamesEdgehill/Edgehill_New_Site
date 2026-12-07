@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { GLOSSARY } from '../data/glossary.js';
+const s = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Property finance glossary', hasDefinedTerm: GLOSSARY.map(([n, d]) => ({ '@type': 'DefinedTerm', name: n, description: d })) };
+---
+<Base title="Property finance glossary" description="Plain-English definitions of property finance terms: LTV, GDV, retained interest, drawdown, ICR, SPV, Red Book valuation and more." crumbs={[['Glossary', '/glossary']]} schema={[s]}>
+  <PageHead title="Property finance glossary" lead="The words lenders use, in plain English." crumbs={[['Guides', '/guides']]} />
+  <section class="sec"><div class="w" style="max-width:960px"><dl class="gl">{GLOSSARY.map(([n, d]) => <div class="rv"><dt>{n}</dt><dd>{d}</dd></div>)}</dl></div></section>
+</Base>

@@ -1,0 +1,172 @@
+/* Edgehill Property Finance site script. No framework, no build step. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EH = window.EH || {};
+
+  /* ---------- menu ---------- */
+  var nav = $('#nav'), ov = $('#ov'), burg = $('#burg');
+  function menu(open) {
+    ov.classList.toggle('open', open);
+    burg.setAttribute('aria-expanded', open);
+    burg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (burg) burg.addEventListener('click', function () { menu(!ov.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && ov.classList.contains('open')) menu(false); });
+
+  /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */
+  var mbar = $('#mbar'), stm = $('#stm'), hmk = $('.hmk');
+  if (stm) stm.innerHTML = stm.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g, function (m, a, b, w) { return a || b || '<span class="wd">' + w + '</span>'; });
+  function onScroll() {
+    var y = window.scrollY;
+    if (nav) nav.classList.toggle('sc', y > 30);
+    if (mbar) mbar.classList.toggle('on', y > 600);
+    if (stm) {
+      var r = stm.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      var ws = stm.querySelectorAll('.wd'), n = Math.round(p * ws.length);
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('lit', reduce || i < n);
+    }
+    if (hmk && y < innerHeight && !reduce) hmk.style.translate = '0 ' + y * 0.18 + 'px';
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+  } else { $$('.rv').forEach(function (el) { el.classList.add('on'); }); }
+
+  /* ---------- hero rotating lines ---------- */
+  var rot = $$('.rot span');
+  if (rot.length > 1 && !reduce) {
+    var k = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      rot[k].classList.remove('on'); k = (k + 1) % rot.length; rot[k].classList.add('on');
+    }, 4200);
+  }
+
+  /* ---------- roadmap: stones light up as you scroll ---------- */
+  $$('.scrolly').forEach(function (el) {
+    var names = JSON.parse(el.getAttribute('data-stages') || '[]');
+    var pr = $('.pr', el), sn = $$('.sn', el), halo = $$('.halo', el), steps = $$('.s', el);
+    function set(k) {
+      var kk = Math.min(k, 6);
+      pr.style.strokeDashoffset = 100 - (kk / 6) * 100;
+      sn.forEach(function (c, i) { c.classList.toggle('done', i < kk || k === 7); c.classList.toggle('fut', i > kk); c.classList.toggle('act', i === kk && k < 7); });
+      halo.forEach(function (h, i) { h.style.display = (i === kk && k < 7 && !reduce) ? '' : 'none'; });
+      $('.cn', el).textContent = k === 7 ? 'Completed. Exit planned.' : names[kk];
+      $('.ci', el).textContent = kk + 1;
+      $('.bar i', el).style.width = ((k === 7 ? 7 : kk + 1) / 7) * 100 + '%';
+      steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.i === k); });
+    }
+    set(0);
+    if ('IntersectionObserver' in window) {
+      var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.i); }); }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (s) { o.observe(s); });
+    }
+  });
+
+  /* ---------- next Wednesday for the Funding Clinic ---------- */
+  var nw = $('#nextwed');
+  if (nw) {
+    var d = new Date(), day = d.getDay(), add = (3 - day + 7) % 7;
+    if (add === 0 && (d.getHours() > 14 || (d.getHours() === 14 && d.getMinutes() >= 30))) add = 7;
+    d.setDate(d.getDate() + add);
+    nw.textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ', 1:30pm';
+  }
+
+  /* ---------- forms: step wizard + post to /api/enquiry ---------- */
+  var qs = new URLSearchParams(location.search), preset = qs.get('type');
+  $$('form.wz').forEach(function (f) {
+    var steps = $$('.wz-step', f), dots = $$('.wz-dots li', f), count = $('.wz-count b', f), err = $('.wz-err', f);
+    var cur = 0;
+    if (preset) {
+      var sel = $('select[name=financeType]', f);
+      var o = sel && sel.querySelector('option[data-slug="' + preset.replace(/[^a-z-]/g, '') + '"]');
+      if (o) sel.value = o.value;
+    }
+    function show(i) {
+      steps.forEach(function (s, n) { s.hidden = n !== i; s.classList.toggle('on', n === i); });
+      dots.forEach(function (d, n) { d.classList.toggle('on', n <= i); });
+      if (count) count.textContent = i + 1;
+      cur = i;
+      var first = $('select,input,textarea', steps[i]);
+      if (first && i > 0) first.focus({ preventScroll: true });
+    }
+    function valid(step) {
+      var ok = true, firstBad = null;
+      $$('[required]', step).forEach(function (el) {
+        var v = (el.value || '').trim(), bad = !v || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.classList.toggle('bad', bad);
+        el.setAttribute('aria-invalid', bad);
+        if (bad && !firstBad) firstBad = el;
+        if (bad) ok = false;
+      });
+      if (err) { err.hidden = ok; err.textContent = ok ? '' : 'Please fill in the highlighted fields.'; }
+      if (firstBad) firstBad.focus();
+      return ok;
+    }
+    $$('.wz-next', f).forEach(function (b) { b.addEventListener('click', function () { if (valid(steps[cur])) show(cur + 1); }); });
+    $$('.wz-back', f).forEach(function (b) { b.addEventListener('click', function () { if (err) err.hidden = true; show(cur - 1); }); });
+    $$('select', f).forEach(function (s) { s.addEventListener('change', function () { s.classList.remove('bad'); }); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!valid(steps[cur])) return;
+      var data = { form: f.getAttribute('data-form'), page: location.pathname, source: document.referrer || 'direct' };
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      var btn = $('button[type=submit]', f); btn.disabled = true; btn.style.opacity = .6;
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || 'fail');
+          steps.forEach(function (s) { s.hidden = true; });
+          var top = $('.wz-top', f), c = $('.wz-count', f); if (top) top.hidden = true; if (c) c.hidden = true;
+          var done = $('.wz-done', f); done.hidden = false; done.focus();
+          if (res.j.preview) $('.wz-pv', f).hidden = false;
+          if (window.gtag) gtag('event', 'generate_lead', { form: data.form });
+        })
+        .catch(function (x) {
+          btn.disabled = false; btn.style.opacity = '';
+          err.hidden = false;
+          err.textContent = (x && x.message && x.message !== 'fail' && x.message.indexOf('JSON') < 0) ? x.message : 'That did not send. Please call 0161 938 8146 or WhatsApp 07450 343757.';
+        });
+    });
+  });
+
+  /* ---------- cookie consent: non-essential OFF until accepted ---------- */
+  var KEY = 'eh_consent', ck = $('#ck');
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load(src, attrs) { var s = document.createElement('script'); s.src = src; s.async = true; for (var k in attrs || {}) s.setAttribute(k, attrs[k]); document.head.appendChild(s); return s; }
+  var loaded = false;
+  function enable() {
+    if (loaded) return; loaded = true;
+    // Trustpilot TrustBox
+    if ($('.trustpilot-widget')) load('https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js');
+    // Analytics and chat only on the live domain
+    var live = location.hostname === EH.liveHost || location.hostname === 'www.' + EH.liveHost;
+    if (live && EH.ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', EH.ga4, { anonymize_ip: true });
+      load('https://www.googletagmanager.com/gtag/js?id=' + EH.ga4);
+    }
+    if (live && EH.chat) load('https://widgets.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': EH.chat });
+  }
+  var c = get();
+  if (c === 'yes') enable(); else if (!c && ck) ck.hidden = false;
+  $$('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-consent'); put(v); ck.hidden = true;
+      if (v === 'yes') enable(); else if (loaded) location.reload();
+    });
+  });
+  $$('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', function () { ck.hidden = false; }); });
+})();

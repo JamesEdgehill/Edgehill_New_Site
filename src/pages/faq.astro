@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { FAQ } from '../data/site.js';
+const s = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="Frequently asked questions" description="Are you a lender? Do you charge a fee? Can you help first-time investors? Answers to the questions investors ask Edgehill Property Finance most." crumbs={[['FAQ', '/faq']]} schema={[s]}>
+  <PageHead title="Questions, answered." />
+  <section class="sec"><div class="w" style="max-width:900px"><div class="qa">{FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <p style="margin-top:40px"><a class="tl" href="/contact">Ask us something else <i>&rarr;</i></a></p></div></section>
+</Base>

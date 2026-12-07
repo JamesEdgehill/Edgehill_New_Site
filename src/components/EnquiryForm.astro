@@ -1,0 +1,80 @@
+---
+// Three-step deal enquiry. Posts to /api/enquiry, which forwards to GoHighLevel.
+// It only collects facts. It gives no rates, no lender view and no recommendation.
+import { PRODUCTS } from '../data/products.js';
+interface Props { tone?: 'light' | 'dark'; id?: string; preset?: string; heading?: string }
+const { tone = 'light', id = 'enq', preset = '', heading = 'Your deal' } = Astro.props;
+const lock = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>';
+---
+<form class={`wz ${tone === 'dark' ? 'wz-dk' : ''}`} id={id} data-form="deal-enquiry" novalidate>
+  <div class="wz-top"><span class="lab">{heading}</span><ol class="wz-dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol></div>
+  <p class="wz-count" aria-live="polite">Step <b>1</b> of 3</p>
+
+  <fieldset class="wz-step on" data-step="1">
+    <legend>The deal</legend>
+    <div class="f"><label for={`${id}-type`}>What do you need finance for?</label>
+      <select id={`${id}-type`} name="financeType" required>
+        <option value="">Choose one</option>
+        {PRODUCTS.map((p) => <option value={p.name} data-slug={p.slug} selected={preset === p.slug}>{p.name}</option>)}
+        <option value="Not sure yet" selected={preset === 'unsure'}>Not sure yet</option>
+      </select></div>
+    <div class="f"><label for={`${id}-stage`}>Where are you with the property?</label>
+      <select id={`${id}-stage`} name="dealStage" required>
+        <option value="">Choose one</option>
+        <option>Just researching</option>
+        <option>Found a property, not viewed yet</option>
+        <option>Viewed the property</option>
+        <option>Offer made</option>
+        <option>Offer accepted</option>
+        <option>Bidding at auction</option>
+        <option>Won at auction</option>
+        <option>Already own it, want to refinance</option>
+        <option>Development site or land</option>
+      </select></div>
+    <div class="f"><label for={`${id}-time`}>When do you need the money?</label>
+      <select id={`${id}-time`} name="timescale" required>
+        <option value="">Choose one</option>
+        <option>As soon as possible</option>
+        <option>Within a month</option>
+        <option>In 1 to 3 months</option>
+        <option>More than 3 months away</option>
+        <option>Just exploring for now</option>
+      </select></div>
+    <button type="button" class="btn b1 wz-next">Next <i>&rarr;</i></button>
+  </fieldset>
+
+  <fieldset class="wz-step" data-step="2" hidden>
+    <legend>About you</legend>
+    <div class="f"><label for={`${id}-own`}>How many properties do you own now?</label>
+      <select id={`${id}-own`} name="propertiesOwned" required>
+        <option value="">Choose one</option>
+        <option>None yet</option>
+        <option>1</option>
+        <option>2 to 5</option>
+        <option>6 to 10</option>
+        <option>More than 10</option>
+      </select></div>
+    <div class="f"><label for={`${id}-desc`}>Tell us about the deal <span class="opt">(optional)</span></label>
+      <textarea id={`${id}-desc`} name="description" rows="4" placeholder="The property, the price, any works, what you plan to do with it"></textarea></div>
+    <div class="wz-nav"><button type="button" class="wz-back">&larr; Back</button><button type="button" class="btn b1 wz-next">Next <i>&rarr;</i></button></div>
+  </fieldset>
+
+  <fieldset class="wz-step" data-step="3" hidden>
+    <legend>Where should we reply?</legend>
+    <div class="f"><label for={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" autocomplete="name" required /></div>
+    <div class="f"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+    <div class="f"><label for={`${id}-phone`}>Phone</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required /></div>
+    <label class="chk"><input type="checkbox" name="consentMarketing" value="yes" /> <span>Send me Funding Clinic invites and occasional updates. You can unsubscribe any time.</span></label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="wz-nav"><button type="button" class="wz-back">&larr; Back</button><button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button></div>
+    <p class="lock"><Fragment set:html={lock} />Your details only go to the Edgehill team, to reply about your deal. <a href="/privacy-policy">Privacy notice</a></p>
+  </fieldset>
+
+  <div class="wz-done" hidden tabindex="-1">
+    <span class="tick" aria-hidden="true"></span>
+    <h3>Thanks. Your deal is with us.</h3>
+    <p>A broker will look at it and come back to you with a straight answer. Want to talk sooner? <a href="https://wa.me/447450343757">WhatsApp us</a> or call <a href="tel:+441619388146">0161 938 8146</a>.</p>
+    <p class="wz-pv" hidden>Preview: the GoHighLevel connection is not switched on yet, so this was not sent.</p>
+  </div>
+  <p class="wz-err" role="alert" hidden></p>
+</form>

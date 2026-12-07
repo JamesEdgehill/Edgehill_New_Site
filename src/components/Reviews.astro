@@ -1,0 +1,15 @@
+---
+import { REVIEWS } from '../data/site.js';
+import { TRUSTPILOT } from '../config.js';
+---
+<div class="rvw">
+  <div class="tpbox">
+    <div class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f36" data-businessunit-id={TRUSTPILOT.businessUnitId} data-style-height="150px" data-style-width="100%" data-theme="light">
+      <a href={TRUSTPILOT.url} target="_blank" rel="noopener">See our reviews on Trustpilot</a>
+    </div>
+  </div>
+  <ul class="rlist">
+    {REVIEWS.map(([t, n]) => <li class="rv"><span class="q">{t}</span><span class="by">{n} <small>on Trustpilot</small></span></li>)}
+  </ul>
+</div>
+<p class="note">Review titles copied from Trustpilot. Every review, good or bad, is on <a href={TRUSTPILOT.url} target="_blank" rel="noopener">our Trustpilot page</a>.</p>

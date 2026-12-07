@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { CONTACT } from '../config.js';
+---
+<Base title="Contact us: tell us the deal" description="Send your deal to Edgehill Property Finance. Call 0161 938 8146, WhatsApp 07450 343757 or email enquiries@edgehillpf.com." crumbs={[['Contact', '/contact']]} closer={false}>
+  <PageHead title="Tell us the deal." lead="We'll come back with a straight answer on whether it works and what happens next." />
+  <section class="sec"><div class="w two">
+    <div><span class="lab">However suits you</span><div class="cr">
+      <a href={CONTACT.phoneHref}><small>Phone</small><b>{CONTACT.phone}</b></a>
+      <a href={CONTACT.whatsappHref} target="_blank" rel="noopener"><small>WhatsApp</small><b>{CONTACT.whatsapp}</b></a>
+      <a href={`mailto:${CONTACT.email}`}><small>Email</small><b>{CONTACT.email}</b></a>
+      <div><small>Office</small><b style="font-size:16px;line-height:1.5">{CONTACT.officeShort}</b></div></div></div>
+    <EnquiryForm id="c-enq" />
+  </div></section>
+</Base>

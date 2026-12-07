@@ -1,0 +1,36 @@
+---
+// Scroll-played roadmap. Stones light up one by one as you read.
+import { STAGES } from '../data/site.js';
+interface Props { id: string }
+const { id } = Astro.props;
+const STN = ['#FFFFFF', '#E6ECF7', '#C9D8EE', '#A6C7DE', '#7FC8A8', '#53BA87', '#36B077'];
+const cx = 300, cy = 300, R = 230, rad = [13, 15, 17, 20, 23, 26, 30];
+const pts = rad.map((r, i) => { const a = Math.PI - (i * Math.PI) / 6; return { x: cx + R * Math.cos(a), y: cy - R * Math.sin(a), r }; });
+const arc = `M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}`;
+---
+<div class="scrolly" data-stages={JSON.stringify(STAGES.map((s) => s[0]))}><div class="sy">
+  <div class="stick">
+    <svg class="arc" viewBox="40 40 520 300" aria-hidden="true">
+      <defs><linearGradient id={`${id}g`} x1="0" x2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#36B077" /></linearGradient></defs>
+      <path d={arc} fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2" stroke-dasharray="4 8" />
+      <path class="pr" pathLength="100" d={arc} fill="none" stroke={`url(#${id}g)`} stroke-width="4" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100" />
+      <path d={`M${cx - 95} ${cy} A95 95 0 0 1 ${cx + 95} ${cy} Z`} fill="rgba(255,255,255,.06)" /><rect x={cx - 3} y={cy - 97} width="6" height="99" fill="#0A1630" />
+      {pts.map((p, i) => (
+        <g>
+          <circle class="halo" cx={p.x} cy={p.y} r={p.r} fill="none" stroke="#36B077" stroke-width="2" style="display:none" />
+          <circle class="sn fut" cx={p.x} cy={p.y} r={p.r} fill={STN[i]} />
+          <g class="tk"><circle cx={p.x + p.r * 0.75} cy={p.y - p.r * 0.75} r="8" fill="#108257" stroke="#0A1630" stroke-width="2" /><path d={`M${p.x + p.r * 0.75 - 3.5} ${p.y - p.r * 0.75} l2.5 2.5 l4.5 -5`} stroke="#fff" stroke-width="2" fill="none" /></g>
+          <text x={p.x} y={p.y + 4} text-anchor="middle" font-size={10 + i} font-weight="700" fill="#0A1630" font-family="Montserrat" style="pointer-events:none">{i + 1}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="cap"><div><span class="k">A typical bridging purchase</span><b class="cn">Enquiry</b></div><span class="t">Stage <span class="ci">1</span> of 7</span></div>
+    <div class="bar"><i></i></div>
+  </div>
+  <div class="steps">
+    {STAGES.map((s, i) => (
+      <div class="s" data-i={i}><small>STAGE {i + 1}</small><h3>{s[0]}</h3><dl><dt>You</dt><dd>{s[1]}</dd><dt>We</dt><dd>{s[2]}</dd></dl></div>
+    ))}
+    <div class="s" data-i="7"><small>AFTERWARDS</small><h3>The exit</h3><dl><dt>Plan</dt><dd>Refinance onto a mortgage, or sell. Planned before you started, so the bridge never becomes the problem.</dd></dl></div>
+  </div>
+</div></div>

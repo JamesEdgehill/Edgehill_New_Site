@@ -1,0 +1,27 @@
+---
+// Funding Clinic registration. Posts to /api/enquiry with form=funding-clinic.
+interface Props { id?: string }
+const { id = 'clinic' } = Astro.props;
+---
+<form class="wz wz-dk wz-one" id={id} data-form="funding-clinic" novalidate>
+  <fieldset class="wz-step on" data-step="1">
+    <legend class="lab">Save your free place</legend>
+    <div class="f"><label for={`${id}-name`}>First name</label><input id={`${id}-name`} name="firstName" autocomplete="given-name" required /></div>
+    <div class="f"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+    <div class="f"><label for={`${id}-phone`}>Mobile <span class="opt">(for a reminder)</span></label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" /></div>
+    <div class="f"><label for={`${id}-own`}>How many properties do you own?</label>
+      <select id={`${id}-own`} name="propertiesOwned" required><option value="">Choose one</option><option>None yet</option><option>1</option><option>2 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
+    <div class="f"><label for={`${id}-deal`}>Are you bringing a deal?</label>
+      <select id={`${id}-deal`} name="dealStage" required><option value="">Choose one</option><option>Yes, a live deal</option><option>Yes, one I am looking at</option><option>No, just questions</option></select></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+    <button type="submit" class="btn b1">Save my free place <i>&rarr;</i></button>
+    <p class="lock">We only use your details to send the Zoom link and a reminder. <a href="/privacy-policy">Privacy notice</a></p>
+  </fieldset>
+  <div class="wz-done" hidden tabindex="-1">
+    <span class="tick" aria-hidden="true"></span>
+    <h3>You are booked in.</h3>
+    <p>The Zoom link is on its way to your inbox. See you on Wednesday at 1:30pm.</p>
+    <p class="wz-pv" hidden>Preview: the GoHighLevel connection is not switched on yet, so this was not sent.</p>
+  </div>
+  <p class="wz-err" role="alert" hidden></p>
+</form>

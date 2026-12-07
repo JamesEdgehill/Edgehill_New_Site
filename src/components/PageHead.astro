@@ -1,0 +1,10 @@
+---
+interface Props { title: string; lead?: string; crumbs?: [string, string][]; stone?: { s: number; c: string } }
+const { title, lead, crumbs = [], stone } = Astro.props;
+---
+<div class="ph"><div class="w">
+  <div class="crumb"><a href="/">Home</a>{crumbs.map(([n, u]) => <> / <a href={u}>{n}</a></>)}</div>
+  <h1>{title}</h1>
+  {lead && <p class="big">{lead}</p>}
+  <slot />
+</div>{stone && <span class="pst" style={`--s:${stone.s}px;--c:${stone.c}`}></span>}</div>

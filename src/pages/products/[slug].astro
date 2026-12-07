@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductRows from '../../components/ProductRows.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import Share from '../../components/Share.astro';
+import { PRODUCTS, STONES } from '../../data/products.js';
+import { CONTACT } from '../../config.js';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+const { p, i } = Astro.props;
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: p.name, serviceType: p.name, provider: { '@type': 'FinancialService', name: 'Edgehill Property Finance' }, areaServed: 'GB', description: p.line };
+---
+<Base title={p.name} description={`${p.line} Who it is for, how it works and what we need from you.`} crumbs={[['Finance', '/products'], [p.name, `/products/${p.slug}`]]} schema={[svc, faqSchema]}>
+  <PageHead title={p.name} lead={p.line} crumbs={[['Finance', '/products']]} stone={{ s: 90 + i * 22, c: STONES[i] }}>
+    <div class="cta" style="margin-top:36px"><a class="btn b1" href={`/contact?type=${p.slug}`}>Get your deal looked at <i>&rarr;</i></a><a class="btn b2" href="/funding-clinic">Ask at the Funding Clinic</a></div>
+  </PageHead>
+
+  <section class="sec"><div class="w pd"><div>
+    <span class="lab">What it is</span><h2>{p.title}</h2>
+    <div class="lead big mut">{p.intro.map((t) => <p>{t}</p>)}</div>
+
+    <div class="sub"><span class="lab">Who it's for</span><div class="uses">{p.who.map(([a, b]) => <div><b>{a}</b><span>{b}</span></div>)}</div></div>
+
+    <div class="sub"><span class="lab">How it works</span>
+      <ol class="hw">{p.how.map(([a, b], n) => <li class="rv"><span class="stn" style={`--s:${16 + n * 6}px;--c:${STONES[Math.min(6, n * 2)]}`}></span><div><b>{a}</b><span>{b}</span></div></li>)}</ol></div>
+
+    <div class="sub"><span class="lab">What we need from you</span><ul class="nd">{p.need.map((t) => <li>{t}</li>)}</ul></div>
+
+    <div class="sub"><span class="lab">What lenders look at</span><ol class="ol">{p.looks.map((t) => <li>{t}</li>)}</ol></div>
+
+    <div class="sub"><span class="lab">Questions investors ask</span><div class="qa">{p.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+    <p class="disc">General information only, not a recommendation for your circumstances. Terms depend on the lender, the property and you. Finance is subject to status and lender criteria.</p>
+  </div>
+  <aside class="aside"><span class="lab">At a glance</span><dl>{p.glance.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl>
+    <a class="btn b3" href={`/contact?type=${p.slug}`}>Talk to a broker <i>&rarr;</i></a><a class="tel" href={CONTACT.phoneHref}>Or call {CONTACT.phone}</a>
+    <div style="margin-top:22px;text-align:center"><Share text={`${p.name} explained by Edgehill Property Finance:`} /></div>
+  </aside></div></section>
+
+  <section class="sec" style="background:var(--cloud)"><div class="w two">
+    <div><span class="lab">Your deal</span><h2 class="h2" style="max-width:9em">Tell us about it.</h2><p class="big mut" style="margin-top:26px;max-width:28em">Three quick steps. We come back with a straight answer on whether it works and what happens next.</p></div>
+    <EnquiryForm id="p-enq" preset={p.slug} />
+  </div></section>
+
+  <section class="sec"><div class="w"><span class="lab">Often used alongside</span><ProductRows only={p.related} /></div></section>
+</Base>

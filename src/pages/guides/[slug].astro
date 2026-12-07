@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Share from '../../components/Share.astro';
+import { GUIDES } from '../../data/guides.js';
+export function getStaticPaths() { return GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props;
+const art = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.summary, author: { '@type': 'Organization', name: 'Edgehill Property Finance' }, publisher: { '@type': 'Organization', name: 'Edgehill Property Finance' } };
+const more = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+---
+<Base title={g.title} description={g.summary} crumbs={[['Guides', '/guides'], [g.title, `/guides/${g.slug}`]]} schema={[art]}>
+  <PageHead title={g.title} lead={g.summary} crumbs={[['Guides', '/guides']]} />
+  <section class="sec"><div class="w">
+    <article class="art" set:html={g.html} />
+    <p class="disc">This guide is general information, not a recommendation for your circumstances. Every deal is different and lender criteria change.</p>
+    <p style="margin-top:30px"><Share text={`${g.title}: a plain-English guide from Edgehill Property Finance`} /></p>
+    <p style="margin-top:40px;display:flex;gap:30px;flex-wrap:wrap"><a class="tl" href="/contact">Ask about your deal <i>&rarr;</i></a><a class="tl" href="/funding-clinic" style="color:var(--em)">Ask at the Funding Clinic <i>&rarr;</i></a></p>
+  </div></section>
+  <section class="sec" style="background:var(--cloud)"><div class="w"><span class="lab">More guides</span><div class="gr">{more.map((x) => <a class="g" href={`/guides/${x.slug}`}><small>{x.topic}</small><span><b>{x.title}</b><span>{x.summary}</span></span><i>&rarr;</i></a>)}</div></div></section>
+</Base>

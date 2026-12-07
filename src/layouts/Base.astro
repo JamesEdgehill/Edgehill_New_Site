@@ -1,0 +1,132 @@
+---
+import Mark from '../components/Mark.astro';
+import { PRODUCTS } from '../data/products.js';
+import { CONTACT, FCA_LINE, DA_GRANTED, LIVE_HOST, GA4_ID, GHL_CHAT_WIDGET_ID, TRUSTPILOT } from '../config.js';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  closer?: boolean;
+  crumbs?: [string, string][];
+}
+const { title, description, schema = [], closer = true, crumbs = [] } = Astro.props;
+const site = 'https://edgehillpf.com';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = site + (path === '/' ? '' : path);
+const fullTitle = path === '/' ? title : `${title} | Edgehill Property Finance`;
+const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'cur' : undefined);
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: 'Edgehill Property Finance',
+  url: site,
+  logo: site + '/assets/img/icon-512.png',
+  email: CONTACT.email,
+  telephone: '+441619388146',
+  address: { '@type': 'PostalAddress', streetAddress: 'Room F18, Paddock Business Centre, Paddock Rd', addressLocality: 'Skelmersdale', addressRegion: 'Lancashire', postalCode: 'WN8 9PL', addressCountry: 'GB' },
+  areaServed: 'GB',
+  slogan: 'Speed. Clarity. Control.',
+};
+const bc = crumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + (u === '/' ? '' : u) })),
+} : null;
+const allSchema = [org, ...(bc ? [bc] : []), ...schema];
+const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TRUSTPILOT.businessUnitId };
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Edgehill Property Finance" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={site + '/assets/img/og.png'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0A1630" />
+  <link rel="icon" href="/assets/img/icon-512.png" />
+  <link rel="apple-touch-icon" href="/assets/img/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <script is:inline define:vars={{ cfg }}>window.EH = cfg;</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="w">
+  <a href="/" class="lg" aria-label="Edgehill Property Finance home"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
+  <nav class="menu" aria-label="Main">
+    <a href="/products" class={cur('/products')}>Finance</a>
+    <a href="/how-it-works" class={cur('/how-it-works')}>How it works</a>
+    <a href="/funding-clinic" class={cur('/funding-clinic')}>Funding Clinic</a>
+    <a href="/guides" class={cur('/guides')}>Guides</a>
+    <a href="/about" class={cur('/about')}>About</a>
+  </nav>
+  <div class="nr">
+    <a class="tel" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+    <a class="wa" href={CONTACT.whatsappHref} aria-label="WhatsApp us" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+    <a class="btn b1" href="/contact">Get your deal looked at</a>
+    <button class="burg" id="burg" aria-label="Open menu" aria-expanded="false" aria-controls="ov"><i></i><i></i></button>
+  </div>
+</div></header>
+<div class="ov" id="ov"><div>
+  <nav aria-label="Mobile"><a href="/">Home</a><a href="/products">Finance</a><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  <div class="fin">{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div></div>
+  <div class="foot">Talk to a broker<a href={CONTACT.phoneHref}>{CONTACT.phone}</a><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.whatsapp}</a><a href="/contact" class="btn b1" style="margin-top:20px;font-size:15px">Get your deal looked at <i>&rarr;</i></a></div>
+</div>
+
+<main id="main">
+  <slot />
+</main>
+
+{closer && (
+<section class="sec closer"><div class="w">
+  <h2 class="rv">Got a deal?<br /><em>Tell us about it.</em></h2>
+  <div class="row rv">
+    <div class="ct"><div>Call<a href={CONTACT.phoneHref}>{CONTACT.phone}</a></div><div>WhatsApp<a href={CONTACT.whatsappHref}>{CONTACT.whatsapp}</a></div><div>Email<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div></div>
+    <a class="btn b3" href="/contact">Get your deal looked at <i>&rarr;</i></a>
+  </div>
+</div></section>
+)}
+
+<div class="mbar" id="mbar"><a href={CONTACT.phoneHref} class="btn b2">Call</a><a href={CONTACT.whatsappHref} class="btn b2">WhatsApp</a><a href="/contact" class="btn b1">Your deal</a></div>
+
+<footer class="ft"><div class="w">
+  <div class="fg">
+    <div>
+      <a href="/" class="lg" style="color:#fff" aria-label="Edgehill Property Finance home"><Mark id="f" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
+      <p class="tag">SPEED <i>·</i> CLARITY <i>·</i> CONTROL</p>
+      <p style="margin-top:18px;max-width:22em">Specialist property finance for investors and developers.</p>
+      <p style="margin-top:18px"><a href={CONTACT.phoneHref}>{CONTACT.phone}</a><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.whatsapp}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+    </div>
+    <div><h4>Finance</h4>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div>
+    <div><h4>Edgehill</h4><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/guides">Guides</a><a href="/glossary">Glossary</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><span class="soon">Client Hub <em>coming soon</em></span></div>
+    <div><h4>Legal</h4><a href="/privacy-policy">Privacy notice</a><a href="/terms-of-use">Terms of use</a><a href="/cookie-notice">Cookie notice</a><a href="/complaints">Complaints</a><a href="/disclosures">Disclosures</a><button type="button" class="lnk" data-cookie-settings>Cookie settings</button>
+      <a class="tp" href={TRUSTPILOT.url} target="_blank" rel="noopener">Read our reviews on Trustpilot</a></div>
+  </div>
+  <div class="legal">
+    <p>{FCA_LINE} We are a credit broker, not a lender. {DA_GRANTED ? '' : 'Our services are for business, investment and landlord purposes only, not for personal consumer credit. '}Finance is subject to status and lender criteria. Most buy-to-let and commercial lending is not regulated by the Financial Conduct Authority.</p>
+    <p>We may charge a fee for our services and may receive commission from lenders or other third parties. Any fee payable by you will be agreed with you before you proceed.</p>
+    <p><b>Your property may be repossessed if you do not keep up repayments on a mortgage or any other debt secured on it.</b></p>
+    <p>{CONTACT.company}. Registered office: {CONTACT.office}. &copy; {new Date().getFullYear()} Edgehill Property Finance Ltd.</p>
+  </div>
+</div></footer>
+
+<div class="ck" id="ck" hidden role="dialog" aria-live="polite" aria-label="Cookie choices">
+  <p>We use essential cookies to run this site. With your permission we also use analytics, chat and review cookies. <a href="/cookie-notice">Cookie notice</a></p>
+  <div><button type="button" class="btn b2d" data-consent="no">Essential only</button><button type="button" class="btn b1" data-consent="yes">Accept all</button></div>
+</div>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

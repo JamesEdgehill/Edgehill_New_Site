@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import ProductRows from '../components/ProductRows.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Reviews from '../components/Reviews.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { GUIDES } from '../data/guides.js';
+import { PRODUCTS } from '../data/products.js';
+import { HERO_VIDEO } from '../config.js';
+
+const LINES = [
+  'Speed. Clarity. Control.',
+  'Property finance, built around your deal.',
+  "Straight answers from people who've built and invested.",
+  "From first question to completion, we're with you.",
+];
+const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
+---
+<Base title="Edgehill Property Finance | Bridging, development and buy-to-let finance" description="Specialist property finance broker for investors and developers: bridging, auction, refurbishment, development, buy-to-let, HMO and commercial finance. Straight answers from people who build and invest.">
+
+<section class="hero">
+  {hasVideo ? (
+    <video class="hv" autoplay muted loop playsinline preload="metadata" poster={HERO_VIDEO.poster || undefined} aria-hidden="true">
+      {HERO_VIDEO.webm && <source src={HERO_VIDEO.webm} type="video/webm" />}
+      {HERO_VIDEO.mp4 && <source src={HERO_VIDEO.mp4} type="video/mp4" />}
+    </video>
+  ) : (
+    <div class="hv hv-ph" aria-hidden="true"><span class="hint">Hero video placeholder: footage of sites and desks goes here</span></div>
+  )}
+  <div class="hshade" aria-hidden="true"></div>
+  <div class="hmk" aria-hidden="true"><Mark id="hero" width={541} height={560} /></div>
+  <div class="w">
+    <h1 class="sr">Edgehill Property Finance: specialist property finance for investors and developers</h1>
+    <p class="rot" aria-hidden="true">{LINES.map((l, i) => <span class={i === 0 ? 'on' : ''}>{l}</span>)}</p>
+    <div class="row"><p class="big">Bridging, auction, refurbishment, development, buy-to-let, HMO and commercial finance. Tell us the deal. We tell you straight if it works, find the right lender and run it to completion.</p>
+      <div class="cta"><a class="btn b1" href="/contact">Get your deal looked at <i>&rarr;</i></a><a class="btn b2" href="/funding-clinic">Free Funding Clinic</a></div></div>
+    <div class="facts"><div><b>A straight answer first</b>Before you spend money on a deal</div><div><b>One team, start to finish</b>And on to the next one</div><div><b>Every Wednesday, 1:30pm</b>Free Funding Clinic on Zoom</div></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr">{[...PRODUCTS, ...PRODUCTS].map((p) => <span>{p.name}</span>)}</div></div>
+
+<section class="sec"><div class="w ix">
+  <div class="side"><span class="lab rv">What we arrange</span><h2 class="h2 rv">What do you need finance for?</h2><p class="mut rv" style="margin-top:24px">Seven types of property finance, one team. Pick one to see who it is for, how it works and what we need from you.</p>
+    <p class="rv" style="margin-top:30px"><a class="tl" href="/contact">Not sure? Just tell us the deal <i>&rarr;</i></a></p></div>
+  <ProductRows />
+</div></section>
+
+<section class="sec" style="background:var(--cloud)"><div class="w">
+  <span class="lab rv">Why Edgehill</span>
+  <p class="stm" id="stm">We don't just arrange property finance. We use it. Between us we've converted HMOs, flipped houses on bridging finance and built our own rental portfolio. So when you bring us a deal, we look at it the way you do: <em>will it work, what will it cost, and how do you get out?</em></p>
+  <div class="jm rv">
+    <img src="/assets/img/jamie-gillespie.webp" alt="Jamie Gillespie, Broker Director" width="800" height="800" loading="lazy" />
+    <div><blockquote>"I'd rather tell you a deal doesn't work on day one than find out at valuation."</blockquote><b>Jamie Gillespie</b><small>Broker Director. Hosts the Funding Clinic every Wednesday.</small>
+      <p style="margin-top:22px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lab rv">Who we help</span><h2 class="h2 rv" style="max-width:13em">Wherever you are on the ladder.</h2>
+  <p class="big mut rv" style="max-width:36em;margin-top:26px">Most clients start with one deal and come back as the portfolio grows. The finance changes at each step. The team doesn't.</p>
+  <div class="lad">
+    <div class="rv"><span class="stn" style="--s:34px;--c:#C9D8EE"></span><small>Starting out</small><h3>Your first few deals</h3><p>Buying at auction, a first refurbishment or a first buy-to-let. We tell you what is realistic and which lenders will back you.</p><div class="ln"><a href="/products/auction-finance">Auction finance</a><br /><a href="/products/refurbishment-finance">Refurbishment finance</a><br /><a href="/products/btl-mortgages">Buy-to-let mortgages</a></div></div>
+    <div class="rv d1"><span class="stn" style="--s:48px;--c:#7FC8A8"></span><small>Growing a portfolio</small><h3>Recycling your money</h3><p>Buy, add value, refinance, repeat. We plan the bridge and the refinance together so your cash comes back out for the next one.</p><div class="ln"><a href="/products/bridging-finance">Bridging loans</a><br /><a href="/products/hmo-mortgages">HMO mortgages</a><br /><a href="/guides/refinancing">Refinancing after a bridge</a></div></div>
+    <div class="rv d2"><span class="stn" style="--s:64px;--c:#36B077"></span><small>Developing</small><h3>Bigger schemes</h3><p>Conversions, blocks and ground-up builds. One of our directors is a civil and structural engineer, so we read the drawings as well as the numbers.</p><div class="ln"><a href="/products/development-finance">Development finance</a><br /><a href="/products/commercial-finance">Commercial mortgages</a><br /><a href="/guides/title-splitting">Blocks and title splitting</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec dk" style="padding-bottom:40px"><div class="w">
+  <span class="lab rv">How it works</span><h2 class="h2 rv" style="max-width:12em">You always know where your deal is.</h2>
+  <p class="big mut rv" style="max-width:36em;margin-top:26px">Seven stages, the same seven stones as our logo. Scroll through a typical bridging purchase.</p>
+  <div style="margin-top:60px"><Roadmap id="home" /></div>
+  <p style="margin-top:20px"><a class="tl" href="/how-it-works" style="color:#fff">See how it works in full <i>&rarr;</i></a></p>
+</div></section>
+
+<section class="sec dk" style="border-top:1px solid var(--lined)"><div class="w cl">
+  <div><span class="lab rv">The Funding Clinic</span><p class="when rv">Wednesdays.<br />1:30pm.<br /><em>Free.</em></p></div>
+  <div><p class="big mut rv">Not ready to apply? Bring your deal to our weekly Zoom. Jamie stacks live deals from investors and developers, and answers anything. No pitch.</p>
+    <p class="tops rv"><span>HMO valuations</span><span>Auction finance</span><span>Refinancing after a bridge</span><span>Deal stacking</span><span>Non-standard construction</span></p>
+    <p class="rv" style="margin-top:34px"><a class="btn b1" href="/funding-clinic">Save my free place <i>&rarr;</i></a></p></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lab rv">What clients say</span><h2 class="h2 rv" style="max-width:12em">In their words.</h2>
+  <div style="margin-top:50px"><Reviews /></div>
+</div></section>
+
+<section class="sec" style="background:var(--cloud)"><div class="w ix">
+  <div class="side"><span class="lab rv">Guides</span><h2 class="h2 rv">What investors ask us every week.</h2><p class="rv" style="margin-top:30px"><a class="tl" href="/guides">All guides <i>&rarr;</i></a></p></div>
+  <div class="gr">{GUIDES.slice(0, 4).map((g) => <a class="g rv" href={`/guides/${g.slug}`}><small>{g.topic}</small><span><b>{g.title}</b><span>{g.summary}</span></span><i>&rarr;</i></a>)}</div>
+</div></section>
+
+<section class="sec" id="enquire"><div class="w two">
+  <div><span class="lab rv">Start here</span><h2 class="h2 rv" style="max-width:9em">Tell us the deal.</h2>
+    <p class="big mut rv" style="margin-top:26px;max-width:28em">Three quick steps. A broker reads every one and comes back with a straight answer on whether it works and what happens next.</p></div>
+  <EnquiryForm id="home-enq" />
+</div></section>
+
+</Base>

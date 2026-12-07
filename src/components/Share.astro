@@ -1,0 +1,8 @@
+---
+// One-tap WhatsApp share of the current page.
+interface Props { text: string }
+const { text } = Astro.props;
+const url = 'https://edgehillpf.com' + Astro.url.pathname.replace(/\.html$/, '');
+const href = 'https://wa.me/?text=' + encodeURIComponent(`${text} ${url}`);
+---
+<a class="share" href={href} target="_blank" rel="noopener" data-share><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Share on WhatsApp</a>

@@ -1,0 +1,27 @@
+---
+// The stepping stones E. Saved brand asset (6 Dec 2026), unchanged geometry.
+// tone="dark" for navy backgrounds, tone="light" for white backgrounds.
+interface Props { tone?: 'dark' | 'light'; id: string; width?: number; height?: number; cls?: string }
+const { tone = 'dark', id, width = 39, height = 40, cls = '' } = Astro.props;
+const stops = tone === 'dark'
+  ? [['0', '#FFFFFF'], ['.3', '#DCE5F5'], ['.55', '#B5CDE6'], ['.8', '#53BA87'], ['1', '#36B077']]
+  : [['0', '#1F2546'], ['.35', '#283462'], ['.59', '#2B476A'], ['.81', '#15674A'], ['1', '#108257']];
+const shadow = tone === 'dark' ? ['#00040C', '0.5'] : ['#0E2236', '0.22'];
+const semi = tone === 'dark' ? '0.55' : '0.32';
+const circles = [[30.0, 128.0, 5.5], [39.4, 93.0, 7.0], [65.0, 67.4, 8.5], [100.0, 58.0, 10.5], [135.0, 67.4, 12.5], [160.6, 93.0, 14.5], [170.0, 128.0, 16.5]];
+---
+<svg class={cls} width={width} height={height} viewBox="15 12 170 176" style="overflow:visible" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`G${id}`} gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="190" y2="140">
+      {stops.map(([o, c]) => <stop offset={o} stop-color={c} />)}
+    </linearGradient>
+    <filter id={`S${id}`} x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color={shadow[0]} flood-opacity={shadow[1]} /></filter>
+  </defs>
+  <g transform="rotate(-90 100 100)">
+    <mask id={`M${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="160"><rect width="200" height="160" fill="#fff" /><line x1="100" y1="70" x2="100" y2="140" stroke="#000" stroke-width="6" /></mask>
+    <path d="M62 128 A38 38 0 0 1 138 128 Z" fill={`url(#G${id})`} fill-opacity={semi} mask={`url(#M${id})`} />
+    <g filter={`url(#S${id})`}>
+      {circles.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill={`url(#G${id})`} />)}
+    </g>
+  </g>
+</svg>

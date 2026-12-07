@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { TEAM } from '../data/site.js';
+const team = TEAM.slice(2);
+---
+<Base title="About us: finance and build under one roof" description="Edgehill Property Finance is a specialist brokerage built by a broker and an engineer who invest in property themselves. Meet Jamie, James and the team." crumbs={[['About', '/about']]}>
+  <PageHead title="Finance and build, under one roof." lead="A specialist property finance brokerage, trading since January 2024, built by a broker and an engineer who invest in property themselves." />
+  <section class="sec"><div class="w">
+    <div class="lead-dir rv">
+      <img src="/assets/img/jamie-gillespie.webp" alt="Jamie Gillespie, Broker Director" width="800" height="800" />
+      <div><small class="kick">Broker Director</small><h2 class="h2">Jamie Gillespie</h2>
+        <p class="big mut">15+ years in specialist property finance, arranging bridging, development, commercial and HMO lending. Jamie runs the weekly Funding Clinic, where investors bring live deals and he stacks them in front of everyone.</p>
+        <blockquote>"I'd rather tell you a deal doesn't work on day one than find out at valuation."</blockquote></div>
+    </div>
+    <div class="fp rv" style="margin-top:90px">
+      <img src="/assets/img/james-naughalty.webp" alt="James Naughalty, Operations and Technology Director" width="800" height="800" loading="lazy" />
+      <div><small>Operations and Technology Director</small><h3>James Naughalty</h3><p>First Class degree in Civil and Structural Engineering. Started as a groundworker, then setting out engineer, foreman and structural consultant. Has delivered HMO conversions across the North West, and builds the systems that keep every Edgehill deal moving.</p><blockquote>"I've stood on site with the drawings. I know where the money really goes."</blockquote></div>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="w"><span class="lab">The team</span>
+    <div class="tm">{team.map((t) => <div class="rv"><img class="av" src={`/assets/img/${t.img}.webp`} alt="" width="64" height="64" loading="lazy" /><b>{t.name}</b><span>{t.role}</span></div>)}</div>
+    <p class="mut" style="margin-top:24px;font-size:15px">We are growing. Interested in joining? Email <a href="mailto:enquiries@edgehillpf.com" style="color:var(--em)">enquiries@edgehillpf.com</a>.</p>
+  </div></section>
+  <section class="sec dk"><div class="w"><span class="lab">What we stand for</span><h2 class="h2">Speed. Clarity. Control.</h2>
+    <div class="vals"><div class="rv"><b>Speed</b><p class="mut">We answer fast and say what happens next and when. Deals do not wait.</p></div><div class="rv d1"><b>Clarity</b><p class="mut">We tell you early whether a deal works, what it costs and what the lender needs.</p></div><div class="rv d2"><b>Control</b><p class="mut">You stay in charge of your deal. We give you the facts and run the process.</p></div></div>
+    <p class="big mut" style="margin-top:70px;max-width:38em">Our mission: build the ultimate property finance system for clients across the UK, working side by side with developers, investors and businesses as they grow their wealth.</p>
+  </div></section>
+</Base>

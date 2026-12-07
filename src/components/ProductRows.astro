@@ -1,0 +1,11 @@
+---
+import { PRODUCTS, STONES } from '../data/products.js';
+interface Props { only?: string[] }
+const { only } = Astro.props;
+const list = only ? only.map((s) => PRODUCTS.findIndex((p) => p.slug === s)) : PRODUCTS.map((_, i) => i);
+---
+<div class="rows">
+  {list.map((i, n) => { const p = PRODUCTS[i]; return (
+    <a class="r rv" href={`/products/${p.slug}`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="nm">{p.name}</span><span class="ds">{p.line}</span></span><span class="st" style={`--s:${22 + i * 9}px;--c:${STONES[i]}`}></span></a>
+  ); })}
+</div>
