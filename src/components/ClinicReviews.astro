@@ -1,0 +1,32 @@
+---
+// Verbatim attendee comments from Funding Clinic Zoom polls (source: AI_Brain 04_Resources/2026_11_04_FundingClinic_PollLog_WIP.xlsx).
+// Shown without names until attendee consent is confirmed. Ratings summary covers every rating in the log, not just the good ones.
+const RATINGS = { total: 170, five: 134, four: 35, three: 1, two: 0, one: 0, from: 'April', to: 'November 2026' };
+const avg = ((RATINGS.five * 5 + RATINGS.four * 4 + RATINGS.three * 3 + RATINGS.two * 2 + RATINGS.one) / RATINGS.total).toFixed(1);
+const QUOTES = [
+  ['Think it couldn\'t be better. Very relevant and great information', 'October 2026'],
+  ['Jamie is giving a lot of great information i cant think of anything to make things better.', 'November 2026'],
+  ['Life examples I\'m listening to; the free support you are providing; the current lending environment inputs - very good for me already', 'November 2026'],
+  ['I think it is great as it allows attendees to ask questions that many have and to learn from others questions.', 'May 2026'],
+  ['...what jamie does is top tier and very easy to follow', 'November 2026'],
+  ['Really enjoying Jamie\'s funding clinic, thank-you', 'November 2026'],
+];
+const star = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>';
+const bars = [['5', RATINGS.five], ['4', RATINGS.four], ['3', RATINGS.three], ['2', RATINGS.two], ['1', RATINGS.one]];
+---
+<section class="sec cfr"><div class="w">
+  <span class="lab">What attendees say</span>
+  <h2 class="h2" style="max-width:14em">Rated by the people in the room.</h2>
+  <div class="cfr-grid">
+    <div class="cfr-score rv">
+      <b>{avg}<small> out of 5</small></b>
+      <span class="stars" role="img" aria-label={`Average ${avg} out of 5`} set:html={star.repeat(5)} />
+      <p>From {RATINGS.total} ratings in our Zoom polls, {RATINGS.from} to {RATINGS.to}.</p>
+      <ul class="cfr-bars">{bars.map(([s, n]) => <li><span>{s}</span><i><em style={`width:${(n / RATINGS.total) * 100}%`}></em></i><span>{n}</span></li>)}</ul>
+    </div>
+    <ul class="cfr-q">
+      {QUOTES.map(([q, when]) => <li class="rv"><p>"{q}"</p><span>Funding Clinic attendee, {when}</span></li>)}
+    </ul>
+  </div>
+  <p class="note">Comments copied word for word from anonymous Zoom poll answers. Ratings include every score we received.</p>
+</div></section>
