@@ -502,3 +502,16 @@ body.menu-open .mbar{display:none}
 /* mobile bar: buttons never wrap */
 .mbar .btn{white-space:nowrap;min-height:48px;padding-left:12px;padding-right:12px}
 .mbar{grid-template-columns:1fr 1fr 1.2fr!important}
+/* circle portrait v2: one clean ring, stones sit exactly on it like the logo */
+.pt-circle{padding:22px;max-width:460px}
+.pt-circle .pt-bg{border:1.5px solid rgba(16,130,87,.28)}
+.pt-circle .pt-bg::after{display:none}
+.dk .pt-circle .pt-bg{border-color:rgba(255,255,255,.22)}
+.pt-circle img{box-shadow:0 30px 60px -34px rgba(10,22,48,.55)}
+.pt-circle .pt-st{--a:0deg;--d:20px;width:var(--d);height:var(--d);top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;transform:translate(-50%,-50%) scale(.3);box-shadow:0 0 0 5px var(--ring,#F4F6FA)}
+.pt-circle .pt-st.s1{--a:28deg;--d:14px;--c:#DCE5F5;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
+.pt-circle .pt-st.s2{--a:48deg;--d:22px;--c:#7FC8A8;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
+.pt-circle .pt-st.s3{--a:70deg;--d:32px;--c:#36B077;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
+.pt-circle.on .pt-st{transform:translate(-50%,-50%)}
+.pt-circle .pt-tag{right:0;bottom:6%}
+.dk .pt-circle .pt-st{--ring:var(--deep)}
