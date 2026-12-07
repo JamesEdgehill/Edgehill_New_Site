@@ -566,3 +566,15 @@ html,body{overflow-x:clip;max-width:100%}
 .tbl-wrap table{min-width:520px}
 @media(max-width:560px){.cr a,.cr>div{grid-template-columns:1fr!important;gap:6px;padding:18px 0}.cr b{font-size:20px!important;overflow-wrap:normal}.cr>div b{font-size:16px!important}}
 @media(max-width:340px){.cr b{font-size:17px!important}}
+/* Jamie sign-off: small photo, name, role, signature */
+.jsig{display:flex;align-items:center;gap:clamp(20px,3vw,32px);margin:0;align-self:center;justify-self:center}
+.jsig-ph{position:relative;flex:none;width:clamp(120px,16vw,200px);aspect-ratio:1;border-radius:50%;padding:6px;background:#fff;box-shadow:0 0 0 1.5px rgba(16,130,87,.3),0 24px 44px -26px rgba(10,22,48,.55)}
+.jsig-ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.jsig-ph::after{content:"";position:absolute;right:4%;top:6%;width:18%;height:18%;border-radius:50%;background:var(--em2);box-shadow:0 0 0 4px var(--cloud)}
+.jsig figcaption b{display:block;font-size:clamp(18px,1.6vw,22px);font-weight:600;color:var(--navy)}
+.jsig figcaption span{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.jsig-hand{display:block;font-family:'Mrs Saint Delafield',cursive;font-style:normal;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--navy);margin-top:10px;transform:rotate(-4deg);transform-origin:left;white-space:nowrap}
+@media(max-width:900px){.jsig{justify-self:start;margin-bottom:8px}}
+.jsig{flex-wrap:nowrap}
+@media(max-width:900px){.jsig{justify-self:stretch}}
+@media(max-width:560px){.jsig-ph{width:112px}.jsig-hand{font-size:40px}}
