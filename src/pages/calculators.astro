@@ -7,7 +7,7 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
 <Base title="Property finance calculators" description="Free bridging, development finance, buy-to-let, stamp duty and BRR HMO calculators. Stack your deal before you spend money on it." crumbs={[['Calculators', '/calculators']]} schema={[app]}>
   <PageHead title="Run your numbers." lead="Five free calculators for property investors and developers. Change any figure and the results update as you type." />
 
-  <section class="sec"><div class="w">
+  <section class="sec csec"><div class="w">
     <div class="ctabs" role="tablist" aria-label="Calculators">
       {CALCS.map((c, i) => <button type="button" role="tab" id={`t-${c.id}`} aria-controls={`p-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={c.id}>{c.name}</button>)}
     </div>
@@ -23,7 +23,9 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
                 {f.type === 'select' ? (
                   <select id={`${c.id}-${f.k}`} name={f.k}>{f.options.map(([v, l]) => <option value={v} selected={v === f.v}>{l}</option>)}</select>
                 ) : (
-                  <div class={`cin-w cin-${f.type}`}><input id={`${c.id}-${f.k}`} name={f.k} type="number" inputmode="decimal" value={f.v} step={f.step ?? (f.type === 'money' ? 1000 : 1)} min="0" data-num /></div>
+                  f.type === 'money'
+                    ? <div class="cin-w cin-money"><input id={`${c.id}-${f.k}`} name={f.k} type="text" inputmode="numeric" autocomplete="off" value={Number(f.v).toLocaleString('en-GB')} data-money /></div>
+                    : <div class={`cin-w cin-${f.type}`}><input id={`${c.id}-${f.k}`} name={f.k} type="number" inputmode="decimal" value={f.v} step={f.step ?? 1} min="0" data-num /></div>
                 )}
                 {'hint' in f && f.hint && <small>{f.hint}</small>}
               </div>
@@ -41,6 +43,7 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
       </div>
     ))}
 
+    <div class="cpeek" id="cpeek" hidden><div><span></span><b></b></div><button type="button">See breakdown <i>&darr;</i></button></div>
     <p class="disc">These calculators are illustrations only. The figures in them are examples you can change, not rates or terms Edgehill offers or recommends. Real terms depend on the lender, the property and you. Finance is subject to status and lender criteria.</p>
   </div></section>
 </Base>
@@ -48,6 +51,27 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
 <script>
   import { CALCS } from '../calc/ui';
   const COLORS = ['#1F2546', '#2B476A', '#108257', '#9AD0C3', '#36B077'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Smoothly count a figure from its old value to the new one, keeping £, %, x and text around it
+  const tween = (el: HTMLElement, next: string) => {
+    const prev = el.dataset.v ?? '';
+    el.dataset.v = next;
+    const num = (t: string) => { const m = t.match(/-?[\d,]+(\.\d+)?/); return m ? { n: parseFloat(m[0].replace(/,/g, '')), d: (m[1] || '').length - (m[1] ? 1 : 0), m } : null; };
+    const a = num(prev), b = num(next);
+    if (reduce || !a || !b || prev.replace(a.m[0], '') !== next.replace(b.m[0], '')) { el.textContent = next; return; }
+    const t0 = performance.now(), dur = 320;
+    const fmt = (n: number) => n.toLocaleString('en-GB', { minimumFractionDigits: b.d, maximumFractionDigits: b.d });
+    const step = (t: number) => {
+      if (el.dataset.v !== next) return;
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = next.replace(b.m[0], fmt(a.n + (b.n - a.n) * e));
+      if (k < 1) requestAnimationFrame(step); else el.textContent = next;
+    };
+    requestAnimationFrame(step);
+  };
+  // Mobile: a slim bar with the headline result while you edit the figures
+  const pk = document.getElementById('cpeek')!;
+  const peek = (h: [string, string]) => { pk.querySelector('span')!.textContent = h[0]; tween(pk.querySelector('b')!, h[1]); };
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
   document.querySelectorAll<HTMLElement>('.cpanel').forEach((panel) => {
@@ -61,11 +85,14 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
       const v: Record<string, any> = {};
       calc.fields.forEach((f) => {
         const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
-        v[f.k] = f.type === 'select' ? el.value : Math.max(0, parseFloat(el.value) || 0);
+        v[f.k] = f.type === 'select' ? el.value : Math.max(0, parseFloat(String(el.value).replace(/[^0-9.]/g, '')) || 0);
       });
       let r;
       try { r = calc.run(v); } catch { return; }
-      out.querySelector('.chead')!.innerHTML = r.headline.map(([k, val], i) => `<div class="${i === 0 ? 'big1' : ''}"><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join('');
+      const ch = out.querySelector('.chead')!;
+      if (ch.children.length !== r.headline.length) ch.innerHTML = r.headline.map((_, i) => `<div class="${i === 0 ? 'big1' : ''}"><span></span><b></b></div>`).join('');
+      r.headline.forEach(([k, val], i) => { const d = ch.children[i]; d.querySelector('span')!.textContent = k; tween(d.querySelector('b')!, val); });
+      if (!panel.hidden) peek(r.headline[0]);
       const vd = out.querySelector<HTMLElement>('.cverdict')!;
       if (r.verdict) { vd.hidden = false; vd.className = 'cverdict ' + r.verdict[1]; vd.textContent = r.verdict[0]; } else vd.hidden = true;
       const bar = out.querySelector<HTMLElement>('.cbar')!;
@@ -84,7 +111,22 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
       }).join('; ');
       send.href = `${base}&desc=${encodeURIComponent(summary.slice(0, 1200))}`;
     };
+    form.querySelectorAll<HTMLInputElement>('[data-money]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const pos = inp.selectionStart ?? inp.value.length;
+        const digitsBefore = inp.value.slice(0, pos).replace(/\D/g, '').length;
+        const raw = inp.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+        const f = raw ? Number(raw).toLocaleString('en-GB') : '';
+        inp.value = f;
+        let i = 0, seen = 0;
+        while (i < f.length && seen < digitsBefore) { if (/\d/.test(f[i])) seen++; i++; }
+        inp.setSelectionRange(i, i);
+      });
+      inp.addEventListener('focus', () => setTimeout(() => inp.select(), 0));
+    });
+    form.querySelectorAll<HTMLInputElement>('[data-num]').forEach((inp) => inp.addEventListener('focus', () => setTimeout(() => inp.select(), 0)));
     form.addEventListener('input', update);
+    form.addEventListener('change', update);
     form.addEventListener('submit', (e) => e.preventDefault());
     update();
   });
@@ -98,17 +140,48 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
       t.tabIndex = on ? 0 : -1;
       document.getElementById('p-' + t.dataset.tab)!.hidden = !on;
       if (on && focus) t.focus();
+      if (on) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
     });
+    const p = document.getElementById('p-' + id)!;
+    p.querySelector('form')!.dispatchEvent(new Event('input'));
     history.replaceState(null, '', '#' + id);
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(t.dataset.tab!));
+    t.addEventListener('click', () => {
+      show(t.dataset.tab!);
+      // if the tab bar is stuck to the top, bring the new calculator into view from its start
+      const bar = document.querySelector<HTMLElement>('.ctabs')!;
+      const panel = document.getElementById('p-' + t.dataset.tab)!;
+      if (panel.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) {
+        window.scrollTo({ top: panel.getBoundingClientRect().top + scrollY - bar.getBoundingClientRect().bottom + 8, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    });
     t.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
         show(n.dataset.tab!, true);
       }
     });
+  });
+  // Show the peek bar on phones while you are in the calculator but the results card is off screen
+  // keep the sticky tab bar tucked exactly under the header as it changes height
+  const nav = document.getElementById('nav');
+  const setNav = () => nav && document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
+  setNav(); addEventListener('scroll', setNav, { passive: true }); addEventListener('resize', setNav);
+  const mq = matchMedia('(max-width: 900px)');
+  let inCalc = false, outSeen = false;
+  const sync = () => { pk.hidden = !(mq.matches && inCalc && !outSeen); };
+  new IntersectionObserver((es) => { inCalc = es[0].isIntersecting; sync(); }).observe(document.querySelector('.csec')!);
+  const seen = new Set<Element>();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    outSeen = [...seen].some((o) => !(o.closest('.cpanel') as HTMLElement).hidden);
+    sync();
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.cout').forEach((o) => io.observe(o));
+  mq.addEventListener('change', sync);
+  pk.querySelector('button')!.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('.cpanel:not([hidden]) .cout')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
   const h = location.hash.slice(1);
   if (tabs.some((t) => t.dataset.tab === h)) show(h);
