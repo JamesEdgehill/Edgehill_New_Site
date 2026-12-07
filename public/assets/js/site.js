@@ -45,14 +45,25 @@
     $$('.rv').forEach(function (el) { io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('on'); }); }
 
-  /* ---------- hero rotating lines ---------- */
-  var rot = $$('.rot span');
-  if (rot.length > 1 && !reduce) {
+  /* ---------- hero lines: written in word by word, then out ---------- */
+  var lines = $$('.rot .ln');
+  if (lines.length && reduce) lines[0].classList.add('on');
+  if (lines.length > 1 && !reduce) {
     var k = 0;
-    setInterval(function () {
-      if (document.hidden) return;
-      rot[k].classList.remove('on'); k = (k + 1) % rot.length; rot[k].classList.add('on');
-    }, 4200);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { lines[0].classList.add('on'); }); });
+    var hold = function (el) { return 2600 + el.querySelectorAll('.wd2').length * 140; };
+    var next = function () {
+      if (document.hidden) { setTimeout(next, 1000); return; }
+      var cur = lines[k], n = cur.querySelectorAll('.wd2').length;
+      cur.classList.add('out');
+      setTimeout(function () {
+        cur.classList.remove('on', 'out');
+        k = (k + 1) % lines.length;
+        lines[k].classList.add('on');
+        setTimeout(next, hold(lines[k]));
+      }, 550 + n * 70);
+    };
+    setTimeout(next, hold(lines[0]));
   }
 
   /* ---------- roadmap: stones light up as you scroll ---------- */
