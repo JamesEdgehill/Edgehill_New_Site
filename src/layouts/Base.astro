@@ -12,7 +12,7 @@ interface Props {
 }
 const { title, description, schema = [], closer = true, crumbs = [] } = Astro.props;
 const site = 'https://edgehillpf.com';
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = site + (path === '/' ? '' : path);
 const fullTitle = path === '/' ? title : `${title} | Edgehill Property Finance`;
 const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'cur' : undefined);
