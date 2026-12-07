@@ -438,6 +438,7 @@ body.menu-open .mbar{display:none}
 @media(max-width:1180px){.nr .tel{display:none!important}}
 .nav .w{max-width:1320px;gap:24px}.menu{gap:clamp(16px,1.5vw,26px)}
 .lg svg{margin-right:-2px}.lg div{transform:translateY(.25px)}
+.lg span{margin-left:.57px}
 /* statement: fully readable, question in emerald */
 .stm-static{color:var(--navy)}.stm-static em{font-style:normal;color:var(--em)}
 /* circle portrait with orbiting stepping stones */
