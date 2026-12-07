@@ -9,7 +9,7 @@ import { TRUSTPILOT } from '../config.js';
     </div>
   </div>
   <ul class="rlist">
-    {REVIEWS.map(([t, n]) => <li class="rv"><span class="q">{t}</span><span class="by">{n} <small>on Trustpilot</small></span></li>)}
+    {REVIEWS.map(([t, n]) => <li class="rv"><span class="qw"><span class="stars" role="img" aria-label="Rated 5 out of 5">{[1,2,3,4,5].map(() => <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>)}</span><span class="q">{t}</span></span><span class="by">{n} <small>on Trustpilot</small></span></li>)}
   </ul>
 </div>
 <p class="note">Review titles copied from Trustpilot. Every review, good or bad, is on <a href={TRUSTPILOT.url} target="_blank" rel="noopener">our Trustpilot page</a>.</p>

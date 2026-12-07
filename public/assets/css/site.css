@@ -366,3 +366,4 @@ body.menu-open .mbar{display:none}
 .split .when{line-height:1.02;margin-bottom:6px}
 .split>div{min-width:0}
 .tops span{white-space:nowrap;display:inline-block}
+.qw{display:block}.stars{display:flex;gap:3px;color:var(--em2);margin-bottom:8px}

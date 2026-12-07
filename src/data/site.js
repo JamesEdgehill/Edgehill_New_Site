@@ -30,7 +30,7 @@ export const TEAM = [
   { name: 'Susy Still', role: 'Packager', img: 'susy-still' },
 ];
 
-// Real Trustpilot review titles, checked 7 Dec 2026. Names as first name and surname initial.
+// Real Trustpilot review titles, checked 7 Dec 2026. All five are 5-star reviews on Trustpilot. Names as first name and surname initial.
 // The live score comes from the Trustpilot widget, never typed in here.
 export const REVIEWS = [
   ['Professional, friendly and always going the extra mile', 'Tony G.'],
