@@ -8,13 +8,13 @@
   /* ---------- intro: remove once played, tap to skip ---------- */
   var intro = $('#intro'), introWait = 0;
   if (intro) {
-    if (!document.documentElement.classList.contains('no-intro')) introWait = 2900;
+    if (!document.documentElement.classList.contains('no-intro')) introWait = 1150;
     if (document.documentElement.classList.contains('no-intro')) intro.remove();
     else {
       var done = function () { if (intro && intro.parentNode) intro.remove(); };
       intro.addEventListener('animationend', function (e) { if (e.target === intro) done(); });
       intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(done, 400); });
-      setTimeout(done, 4000);
+      setTimeout(done, 2000);
     }
   }
 
