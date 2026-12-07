@@ -95,6 +95,8 @@
       var o = sel && sel.querySelector('option[data-slug="' + preset.replace(/[^a-z-]/g, '') + '"]');
       if (o) sel.value = o.value;
     }
+    var dsc = qs.get('desc'), ta = $('textarea[name=description]', f);
+    if (dsc && ta) ta.value = dsc;
     function show(i) {
       steps.forEach(function (s, n) { s.hidden = n !== i; s.classList.toggle('on', n === i); });
       dots.forEach(function (d, n) { d.classList.toggle('on', n <= i); });

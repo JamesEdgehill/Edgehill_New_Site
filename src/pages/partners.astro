@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+---
+<Base title="Partners and introducers" description="Refer property investors and developers to Edgehill Property Finance. Training providers, networks, estate agents, accountants and solicitors: we look after your clients and keep you updated." crumbs={[['Partners', '/partners']]}>
+  <PageHead title="Partners and introducers." lead="Training providers, property networks, sourcers, agents, accountants and solicitors. Send us your clients' deals and we look after them from first question to completion." />
+
+  <section class="sec"><div class="w split">
+    <Portrait src="/assets/img/clients/meeting.webp" alt="Jamie with partners" side="left" tag="Partnerships" sub="Run by Jamie Gillespie" />
+    <div>
+      <span class="lab rv">Why partners work with us</span>
+      <h2 class="h2 rv" style="max-width:10em">Your clients, looked after properly.</h2>
+      <ul class="nd" style="columns:1;margin-top:30px">
+        <li>A straight answer on whether the deal works, before your client spends money</li>
+        <li>Updates to you at each stage, if your client agrees</li>
+        <li>Your members can join the free weekly Funding Clinic</li>
+        <li>Co-branded Funding Clinic sessions and landing pages for your community</li>
+        <li>Any referral fee is agreed in writing and disclosed to your client</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec dk"><div class="w">
+    <span class="lab">How it works</span><h2 class="h2" style="max-width:12em">Three steps.</h2>
+    <div class="lad lad-dk">
+      <div class="rv"><span class="stn" style="--s:34px;--c:#C9D8EE"></span><small>Step 1</small><h3>Agree terms</h3><p>We sign an introducer agreement so everything is clear and above board.</p></div>
+      <div class="rv d1"><span class="stn" style="--s:48px;--c:#7FC8A8"></span><small>Step 2</small><h3>Refer a client</h3><p>Use the form below, WhatsApp or email. We contact your client and keep you posted.</p></div>
+      <div class="rv d2"><span class="stn" style="--s:64px;--c:#36B077"></span><small>Step 3</small><h3>We run the deal</h3><p>From fact find to completion, with updates along the way.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="w two">
+    <div><span class="lab">Become a partner</span><h2 class="h2" style="max-width:9em">Let's talk.</h2>
+      <p class="big mut" style="margin-top:24px;max-width:26em">Tell us about you and your clients. Jamie will be in touch to talk it through.</p></div>
+    <form class="wz wz-one" data-form="partner" novalidate>
+      <fieldset class="wz-step on" data-step="1">
+        <legend>About you</legend>
+        <div class="f"><label for="pt-name">Name</label><input id="pt-name" name="name" autocomplete="name" required /></div>
+        <div class="f"><label for="pt-co">Company or community</label><input id="pt-co" name="company" autocomplete="organization" required /></div>
+        <div class="f"><label for="pt-email">Email</label><input id="pt-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="f"><label for="pt-phone">Phone</label><input id="pt-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="f"><label for="pt-type">What best describes you?</label>
+          <select id="pt-type" name="partnerType" required><option value="">Choose one</option><option>Property training provider or network</option><option>Deal sourcer</option><option>Estate or letting agent</option><option>Accountant</option><option>Solicitor</option><option>Mortgage or finance broker</option><option>Other</option></select></div>
+        <div class="f"><label for="pt-vol">Roughly how many clients could you refer a month?</label>
+          <select id="pt-vol" name="referralVolume" required><option value="">Choose one</option><option>1 to 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option><option>Not sure yet</option></select></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit" class="btn b1">Send <i>&rarr;</i></button>
+        <p class="lock">We only use your details to talk to you about partnering. <a href="/privacy-policy">Privacy notice</a></p>
+      </fieldset>
+      <div class="wz-done" hidden tabindex="-1"><span class="tick" aria-hidden="true"></span><h3>Thanks. We'll be in touch.</h3><p>Want to talk sooner? <a href="https://wa.me/447450343757">WhatsApp us</a> or call <a href="tel:+441619388146">0161 938 8146</a>.</p><p class="wz-pv" hidden>Preview: the GoHighLevel connection is not switched on yet, so this was not sent.</p></div>
+      <p class="wz-err" role="alert" hidden></p>
+    </form>
+  </div></section>
+</Base>

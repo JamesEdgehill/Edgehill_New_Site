@@ -5,7 +5,7 @@
 const FIELDS = [
   'form', 'name', 'firstName', 'email', 'phone', 'financeType', 'dealStage',
   'propertiesOwned', 'timescale', 'propertyValue', 'loanNeeded', 'description',
-  'experience', 'consentMarketing', 'page', 'source',
+  'experience', 'consentMarketing', 'page', 'source', 'company', 'partnerType', 'referralVolume',
 ];
 
 export default async function handler(req, res) {

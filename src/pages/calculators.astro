@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { CALCS } from '../calc/ui';
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Edgehill property finance calculators', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } };
+---
+<Base title="Property finance calculators" description="Free bridging, development finance, buy-to-let, stamp duty and BRR HMO calculators. Stack your deal before you spend money on it." crumbs={[['Calculators', '/calculators']]} schema={[app]}>
+  <PageHead title="Run your numbers." lead="Five free calculators for property investors and developers. Change any figure and the results update as you type." />
+
+  <section class="sec"><div class="w">
+    <div class="ctabs" role="tablist" aria-label="Calculators">
+      {CALCS.map((c, i) => <button type="button" role="tab" id={`t-${c.id}`} aria-controls={`p-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={c.id}>{c.name}</button>)}
+    </div>
+
+    {CALCS.map((c, i) => (
+      <div class="cpanel" role="tabpanel" id={`p-${c.id}`} aria-labelledby={`t-${c.id}`} data-calc={c.id} hidden={i !== 0}>
+        <form class="cin" novalidate>
+          <p class="cintro">{c.intro}</p>
+          <div class="cfields">
+            {c.fields.map((f) => (
+              <div class="cf">
+                <label for={`${c.id}-${f.k}`}>{f.label}</label>
+                {f.type === 'select' ? (
+                  <select id={`${c.id}-${f.k}`} name={f.k}>{f.options.map(([v, l]) => <option value={v} selected={v === f.v}>{l}</option>)}</select>
+                ) : (
+                  <div class={`cin-w cin-${f.type}`}><input id={`${c.id}-${f.k}`} name={f.k} type="number" inputmode="decimal" value={f.v} step={f.step ?? (f.type === 'money' ? 1000 : 1)} min="0" data-num /></div>
+                )}
+                {'hint' in f && f.hint && <small>{f.hint}</small>}
+              </div>
+            ))}
+          </div>
+        </form>
+        <div class="cout" aria-live="polite">
+          <div class="chead"></div>
+          <p class="cverdict" hidden></p>
+          <div class="cbar" hidden></div>
+          <dl class="crows"></dl>
+          <p class="cnote"></p>
+          <a class="btn b1 csend" href={`/contact?type=${c.product}`}>Send these numbers to a broker <i>&rarr;</i></a>
+        </div>
+      </div>
+    ))}
+
+    <p class="disc">These calculators are illustrations only. The figures in them are examples you can change, not rates or terms Edgehill offers or recommends. Real terms depend on the lender, the property and you. Finance is subject to status and lender criteria.</p>
+  </div></section>
+</Base>
+
+<script>
+  import { CALCS } from '../calc/ui';
+  const COLORS = ['#1F2546', '#2B476A', '#108257', '#7FC8A8', '#36B077'];
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  document.querySelectorAll<HTMLElement>('.cpanel').forEach((panel) => {
+    const calc = CALCS.find((c) => c.id === panel.dataset.calc)!;
+    const form = panel.querySelector('form')!;
+    const out = panel.querySelector('.cout')!;
+    const send = out.querySelector<HTMLAnchorElement>('.csend')!;
+    const base = send.getAttribute('href')!;
+
+    const update = () => {
+      const v: Record<string, any> = {};
+      calc.fields.forEach((f) => {
+        const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
+        v[f.k] = f.type === 'select' ? el.value : Math.max(0, parseFloat(el.value) || 0);
+      });
+      let r;
+      try { r = calc.run(v); } catch { return; }
+      out.querySelector('.chead')!.innerHTML = r.headline.map(([k, val], i) => `<div class="${i === 0 ? 'big1' : ''}"><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join('');
+      const vd = out.querySelector<HTMLElement>('.cverdict')!;
+      if (r.verdict) { vd.hidden = false; vd.className = 'cverdict ' + r.verdict[1]; vd.textContent = r.verdict[0]; } else vd.hidden = true;
+      const bar = out.querySelector<HTMLElement>('.cbar')!;
+      const parts = (r.bar || []).filter(([, n]) => n > 0);
+      const tot = parts.reduce((a, [, n]) => a + n, 0);
+      if (parts.length && tot > 0) {
+        bar.hidden = false;
+        bar.innerHTML = `<div class="cb">${parts.map(([k, n], i) => `<i style="flex:${n};background:${COLORS[i % COLORS.length]}" title="${esc(k)}"></i>`).join('')}</div><ul>${parts.map(([k, n], i) => `<li><span style="background:${COLORS[i % COLORS.length]}"></span>${esc(k)} ${Math.round((n / tot) * 100)}%</li>`).join('')}</ul>`;
+      } else bar.hidden = true;
+      out.querySelector('.crows')!.innerHTML = r.rows.map(([k, val, t]) => `<div class="${t || ''}"><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('');
+      out.querySelector('.cnote')!.textContent = r.note || '';
+      const summary = `${calc.name} calculator: ` + calc.fields.map((f) => {
+        const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
+        const txt = f.type === 'select' ? (el as HTMLSelectElement).selectedOptions[0].text : el.value;
+        return `${f.label}: ${txt}`;
+      }).join('; ');
+      send.href = `${base}&desc=${encodeURIComponent(summary.slice(0, 1200))}`;
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  });
+
+  // Tabs, with arrow-key support and a shareable #hash
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.ctabs [role=tab]'));
+  const show = (id: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('p-' + t.dataset.tab)!.hidden = !on;
+      if (on && focus) t.focus();
+    });
+    history.replaceState(null, '', '#' + id);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.tab!));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        show(n.dataset.tab!, true);
+      }
+    });
+  });
+  const h = location.hash.slice(1);
+  if (tabs.some((t) => t.dataset.tab === h)) show(h);
+</script>

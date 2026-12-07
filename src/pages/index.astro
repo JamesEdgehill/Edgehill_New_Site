@@ -8,6 +8,8 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import Portrait from '../components/Portrait.astro';
 import TeamMosaic from '../components/TeamMosaic.astro';
 import DealPerson from '../components/DealPerson.astro';
+import TrustBar from '../components/TrustBar.astro';
+import ClientPhotos from '../components/ClientPhotos.astro';
 import { GUIDES } from '../data/guides.js';
 import { PRODUCTS } from '../data/products.js';
 import { HERO_VIDEO } from '../config.js';
@@ -42,6 +44,8 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
   </div>
 </section>
 
+<TrustBar />
+
 <div class="mq" aria-hidden="true"><div class="tr">{[...PRODUCTS, ...PRODUCTS].map((p) => <span>{p.name}</span>)}</div></div>
 
 <section class="sec"><div class="w ix">
@@ -59,6 +63,8 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
     <p class="rv" style="margin-top:28px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p>
   </div>
 </div></section>
+
+<ClientPhotos />
 
 <section class="sec"><div class="w">
   <span class="lab rv">Who we help</span><h2 class="h2 rv" style="max-width:13em">Wherever you are on the ladder.</h2>

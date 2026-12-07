@@ -53,8 +53,10 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <meta property="og:image" content={site + '/assets/img/og.png'} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A1630" />
-  <link rel="icon" href="/assets/img/icon-512.png" />
-  <link rel="apple-touch-icon" href="/assets/img/icon-512.png" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -65,11 +67,12 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"><div class="w">
-  <a href="/" class="lg" aria-label="Edgehill Property Finance home"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
+  <a href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
   <nav class="menu" aria-label="Main">
     <a href="/products" class={cur('/products')}>Finance</a>
     <a href="/how-it-works" class={cur('/how-it-works')}>How it works</a>
     <a href="/funding-clinic" class={cur('/funding-clinic')}>Funding Clinic</a>
+    <a href="/calculators" class={cur('/calculators')}>Calculators</a>
     <a href="/guides" class={cur('/guides')}>Guides</a>
     <a href="/about" class={cur('/about')}>About</a>
   </nav>
@@ -89,8 +92,10 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     </details>
     <a href="/how-it-works" class={cur('/how-it-works')}>How it works<i>&rarr;</i></a>
     <a href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
+    <a href="/calculators" class={cur('/calculators')}>Calculators<i>&rarr;</i></a>
     <a href="/guides" class={cur('/guides')}>Guides<i>&rarr;</i></a>
     <a href="/about" class={cur('/about')}>About us<i>&rarr;</i></a>
+    <a href="/partners" class={cur('/partners')}>Partners and introducers<i>&rarr;</i></a>
     <a href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
   </nav>
   <div class="ov-cta">
@@ -118,14 +123,14 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 <footer class="ft"><div class="w">
   <div class="fg">
     <div>
-      <a href="/" class="lg" style="color:#fff" aria-label="Edgehill Property Finance home"><Mark id="f" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
+      <a href="/" class="lg" style="color:#fff"><Mark id="f" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
       <p class="tag">SPEED <i>·</i> CLARITY <i>·</i> CONTROL</p>
       <p style="margin-top:18px;max-width:22em">Specialist property finance for investors and developers.</p>
       <p style="margin-top:18px"><a href={CONTACT.phoneHref}>{CONTACT.phone}</a><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.whatsapp}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
     </div>
-    <div><h4>Finance</h4>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div>
-    <div><h4>Edgehill</h4><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/guides">Guides</a><a href="/glossary">Glossary</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><span class="soon">Client Hub <em>coming soon</em></span></div>
-    <div><h4>Legal</h4><a href="/privacy-policy">Privacy notice</a><a href="/terms-of-use">Terms of use</a><a href="/cookie-notice">Cookie notice</a><a href="/complaints">Complaints</a><a href="/disclosures">Disclosures</a><button type="button" class="lnk" data-cookie-settings>Cookie settings</button>
+    <div><p class="fh">Finance</p>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div>
+    <div><p class="fh">Edgehill</p><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/calculators">Calculators</a><a href="/guides">Guides</a><a href="/glossary">Glossary</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/partners">Partners</a><a href="/contact">Contact</a><span class="soon">Client Hub <em>coming soon</em></span></div>
+    <div><p class="fh">Legal</p><a href="/privacy-policy">Privacy notice</a><a href="/terms-of-use">Terms of use</a><a href="/cookie-notice">Cookie notice</a><a href="/complaints">Complaints</a><a href="/disclosures">Disclosures</a><button type="button" class="lnk" data-cookie-settings>Cookie settings</button>
       <a class="tp" href={TRUSTPILOT.url} target="_blank" rel="noopener">Read our reviews on Trustpilot</a></div>
   </div>
   <div class="legal">
