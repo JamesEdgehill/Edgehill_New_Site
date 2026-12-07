@@ -19,14 +19,14 @@ export const PRODUCTS = [
     how: [
       ['Send us the lot', 'Catalogue link, guide price and your plan for it.'],
       ['We read the legal pack with you', 'Special conditions, extra fees and anything a lender will query.'],
-      ['Agreement in principle', 'We line up a lender before auction day, so you bid knowing where the money is coming from.'],
+      ['Agreement in principle', 'We line up a lender before auction day, so you bid knowing which lender is ready. An agreement in principle is not a formal offer: the lender still needs a valuation and its usual checks.'],
       ['Win, then we run it', 'Valuation, legals and drawdown managed against the completion date.'],
     ],
     need: ['The lot number and legal pack', 'Your deposit and costs in place', 'Builder quotes if works are planned', 'Your exit: refinance or sale', 'ID and proof of address for each borrower'],
     looks: ['The legal pack, read before you bid', 'Your maximum bid worked out from end value, costs and finance', 'A clear exit', 'Your deposit and costs in place'],
     glance: [['Used for', 'Buying at auction'], ['Speed', 'Funding lined up before you bid'], ['Exit', 'Refinance or sale'], ['Borrower', 'Personal or limited company']],
     faqs: [
-      ['Can I get finance arranged before the auction?', 'Yes, and you should. We can get agreement in principle on the lot before auction day so you bid knowing the money is there.'],
+      ['Can I get finance arranged before the auction?', 'Yes, and you should. We can usually get agreement in principle on the lot before auction day, so you know which lender is lined up before you bid. It is not a formal offer: the loan still depends on the valuation and the lender checks.'],
       ['How do I work out my maximum bid?', 'Start with the end value, then take off your purchase costs, refurbishment, finance costs and the profit you need. Whatever is left is your ceiling. Never bid above it.'],
     ],
     related: ['refurbishment-finance', 'bridging-finance', 'btl-mortgages'],

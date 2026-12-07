@@ -1,6 +1,6 @@
 export const FAQ = [
   ['Is the Funding Clinic really free?', 'Yes. It runs every Wednesday at 1:30pm on Zoom. There is no charge and no sales pitch.'],
-  ['Are you a lender?', 'No. We are a credit broker. We find and arrange finance from lenders and manage the process to completion.'],
+  ['Are you a lender?', 'No. We are a broker. We find and arrange finance from lenders and manage the process to completion. The loan itself comes from the lender.'],
   ['Do you charge a fee?', 'We may charge a broker fee, and we may receive commission from the lender. If a fee is payable, we tell you the amount and when it is due before you proceed.'],
   ['Can you help if I have done no deals before?', 'Yes. Some lenders work with first-time investors. Experience changes the terms, so we will tell you straight what is realistic.'],
   ['How quickly can a bridge complete?', 'It depends on the lender, the valuation and the legal work. We give you a realistic timetable for your deal at the start, and auction deadlines can be met when the finance is lined up before you bid.'],
@@ -14,7 +14,7 @@ export const FAQ = [
 // Roadmap stages. No timings shown until signed off.
 export const STAGES = [
   ['Enquiry', 'Tell us the deal', 'Fact find and first view'],
-  ['Deal review', 'Answer a few questions', 'Straight answer, best lender'],
+  ['Deal review', 'Answer a few questions', 'Straight answer, the right lender'],
   ['Terms', 'Agree the terms', 'Indicative terms in writing'],
   ['Application', 'Send ID, bank and company documents', 'Package and submit'],
   ['Valuation', 'Give the surveyor access', 'Book it and chase the report'],
