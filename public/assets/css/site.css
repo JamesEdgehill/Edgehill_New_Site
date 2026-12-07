@@ -497,3 +497,8 @@ body.menu-open .mbar{display:none}
 @keyframes wordIn{to{opacity:1;transform:none}}
 @keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
 @media(max-width:600px){.intro-in{flex-direction:column;text-align:center}.intro .im{margin:0 0 18px}.iw{transform:translateY(10px)}}
+/* trust bar: Trustpilot lines up with the other items */
+.tb-tp{min-width:0}.tb-tp .trustpilot-widget{width:250px;max-width:100%;margin-left:-6px}
+/* mobile bar: buttons never wrap */
+.mbar .btn{white-space:nowrap;min-height:48px;padding-left:12px;padding-right:12px}
+.mbar{grid-template-columns:1fr 1fr 1.2fr!important}
