@@ -80,7 +80,8 @@ const SDLT_FTB: TaxBand[] = [
 
 function calcEnglandSDLT(input: PropertyTaxInput): PropertyTaxResult {
   const { price, buyerType, firstTimeBuyer, nonResident } = input;
-  const isHRAD = buyerType === 'additional' || buyerType === 'company';
+  // Higher rates do not apply to purchases under £40,000
+  const isHRAD = (buyerType === 'additional' || buyerType === 'company') && price >= 40_000;
   const nrSurcharge = nonResident ? 0.02 : 0;
 
   let bands: TaxBand[];
@@ -128,7 +129,7 @@ const ADS_RATE = 0.08; // 8% flat on full price (from 5 Dec 2024)
 
 function calcScotlandLBTT(input: PropertyTaxInput): PropertyTaxResult {
   const { price, buyerType, firstTimeBuyer } = input;
-  const isADS = buyerType === 'additional' || buyerType === 'company';
+  const isADS = (buyerType === 'additional' || buyerType === 'company') && price >= 40_000;
   const isFTB = firstTimeBuyer && !isADS;
 
   const bands = isFTB ? LBTT_FTB : LBTT_STANDARD;
@@ -169,7 +170,7 @@ const LTT_HIGHER: TaxBand[] = [
 
 function calcWalesLTT(input: PropertyTaxInput): PropertyTaxResult {
   const { price, buyerType } = input;
-  const isHigher = buyerType === 'additional' || buyerType === 'company';
+  const isHigher = (buyerType === 'additional' || buyerType === 'company') && price >= 40_000;
   const bands = isHigher ? LTT_HIGHER : LTT_MAIN;
   const { breakdown, total } = applyBands(price, bands);
   return {

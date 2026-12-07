@@ -6,8 +6,8 @@ import { PHOTOS } from '../data/photos.js';
 import { TEAM } from '../data/site.js';
 const team = TEAM;
 ---
-<Base title="About us: finance and build under one roof" description="Edgehill Property Finance is a specialist brokerage built by a broker and an engineer who invest in property themselves. Meet Jamie, James and the team." crumbs={[['About', '/about']]}>
-  <PageHead title="Finance and build, under one roof." lead="A specialist property finance brokerage, trading since January 2024, built by a broker and an engineer who invest in property themselves." />
+<Base title="About us: finance and building experience under one roof" description="Edgehill Property Finance is a specialist brokerage built by a broker and an engineer who invest in property themselves. Meet Jamie, James and the team." crumbs={[['About', '/about']]}>
+  <PageHead title="Finance and building experience, under one roof." lead="A specialist property finance brokerage, trading since January 2024, built by a broker and an engineer who invest in property themselves." />
   <section class="sec"><div class="w"><span class="lab">The team</span><h2 class="h2" style="max-width:14em">The people on your deal.</h2>
     <div class="crew">{team.map((t) => <article class="crew-c rv"><span class="crew-ph"><img src={`/assets/img/${t.img}.webp?v=3`} alt={t.name} width="800" height="800" loading="lazy" /></span><div><small class="kick">{t.role}</small><h3>{t.name}</h3><p>{t.bio}</p></div></article>)}</div>
     <p class="mut" style="margin-top:32px;font-size:15px">We are growing. Interested in joining? Email <a href="mailto:enquiries@edgehillpf.com" style="color:var(--em)">enquiries@edgehillpf.com</a>.</p>
