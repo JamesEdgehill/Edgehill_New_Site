@@ -603,3 +603,10 @@ html,body{overflow-x:clip;max-width:100%}
 .tm-t b{line-height:1.25}
 .tm-t span{line-height:1.4}
 @media(max-width:700px){.tm div{grid-template-columns:56px 1fr;gap:16px}.tm .av{width:56px;height:56px}.tm-t{display:block}.tm-t b{display:block;font-size:18px}.tm-t span{display:block;font-size:14px;margin-top:3px}}
+/* About: directors as smaller circles, staggered left and right */
+.lead-dir .pt-circle{max-width:340px;width:100%;justify-self:start}
+.lead-dir.lead-r .pt-circle{justify-self:end}
+@media(max-width:900px){
+  .lead-dir .pt-circle{max-width:250px;justify-self:start;margin-bottom:8px}
+  .lead-dir.lead-r .pt-circle{justify-self:end}
+}
