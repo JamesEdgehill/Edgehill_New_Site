@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import ProductRows from '../components/ProductRows.astro';
-import Roadmap from '../components/Roadmap.astro';
+import RoadmapStatic from '../components/RoadmapStatic.astro';
 import Reviews from '../components/Reviews.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { GUIDES } from '../data/guides.js';
@@ -26,7 +26,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
       {HERO_VIDEO.mp4 && <source src={HERO_VIDEO.mp4} type="video/mp4" />}
     </video>
   ) : (
-    <div class="hv hv-ph" aria-hidden="true"><span class="hint">Hero video placeholder: footage of sites and desks goes here</span></div>
+    <div class="hv hv-ph" aria-hidden="true"></div>
   )}
   <div class="hshade" aria-hidden="true"></div>
   <div class="hmk" aria-hidden="true"><Mark id="hero" width={541} height={560} /></div>
@@ -69,8 +69,8 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
 
 <section class="sec dk" style="padding-bottom:40px"><div class="w">
   <span class="lab rv">How it works</span><h2 class="h2 rv" style="max-width:12em">You always know where your deal is.</h2>
-  <p class="big mut rv" style="max-width:36em;margin-top:26px">Seven stages, the same seven stones as our logo. Scroll through a typical bridging purchase.</p>
-  <div style="margin-top:60px"><Roadmap id="home" /></div>
+  <p class="big mut rv" style="max-width:36em;margin-top:26px">Seven stages, the same seven stones as our logo. This is a typical bridging purchase.</p>
+  <div style="margin-top:60px"><RoadmapStatic /></div>
   <p style="margin-top:20px"><a class="tl" href="/how-it-works" style="color:#fff">See how it works in full <i>&rarr;</i></a></p>
 </div></section>
 
