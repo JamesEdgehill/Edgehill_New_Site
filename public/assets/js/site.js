@@ -2,6 +2,8 @@
    The site navigates app-style (Astro ClientRouter): page parts are set up again after every page swap
    (astro:page-load), while window/document listeners are added once. */
 (function () {
+  /* the router may run this file again on page swaps: set everything up only once */
+  if (window.__ehSite) return; window.__ehSite = true;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
