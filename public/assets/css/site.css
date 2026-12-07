@@ -402,15 +402,6 @@ body.menu-open .mbar{display:none}
 .csend{margin-top:22px;width:100%;justify-content:center}
 @media(max-width:900px){.cpanel{grid-template-columns:1fr}.cout{position:static}}
 @media(max-width:520px){.cfields{grid-template-columns:1fr}.ctabs{flex-wrap:nowrap;overflow-x:auto}.ctabs button{white-space:nowrap}}
-/* Page change: a true crossfade where the browser supports it (Chrome, Edge, Safari 18.2+).
-   Elsewhere pages change instantly, with no fade to colour and no blank moment */
-html{background:#0A1630}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .35s ease both}
-::view-transition-new(root){animation:vt-in .35s ease both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 /* trust bar */
 .tb{background:#fff;border-bottom:1px solid var(--line)}
 .tb .w{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 30px;padding-top:20px;padding-bottom:20px}
