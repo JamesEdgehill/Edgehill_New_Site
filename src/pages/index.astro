@@ -111,7 +111,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
 
 <section class="sec" style="background:var(--cloud)"><div class="w ix">
   <div class="side"><span class="lab rv">Guides</span><h2 class="h2 rv">What investors ask us every week.</h2><p class="rv" style="margin-top:30px"><a class="tl" href="/guides">All guides <i>&rarr;</i></a></p></div>
-  <div class="gr">{GUIDES.slice(0, 4).map((g) => <a class="g rv" href={`/guides/${g.slug}`}><small>{g.topic}</small><span><b>{g.title}</b><span>{g.summary}</span></span><i>&rarr;</i></a>)}</div>
+  <div class="gr">{GUIDES.slice(0, 4).map((g) => <a class="g rv" href={`/guides/${g.slug}`}><small>{g.topic}</small><span><b style={`view-transition-name:g-${g.slug}-t`}>{g.title}</b><span>{g.summary}</span></span><i>&rarr;</i></a>)}</div>
 </div></section>
 
 <section class="sec" id="enquire"><div class="w two">

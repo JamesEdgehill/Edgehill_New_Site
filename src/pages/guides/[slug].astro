@@ -9,7 +9,7 @@ const art = { '@context': 'https://schema.org', '@type': 'Article', headline: g.
 const more = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
 ---
 <Base title={g.title} description={g.summary} crumbs={[['Guides', '/guides'], [g.title, `/guides/${g.slug}`]]} schema={[art]}>
-  <PageHead title={g.title} lead={g.summary} crumbs={[['Guides', '/guides']]} />
+  <PageHead title={g.title} lead={g.summary} crumbs={[['Guides', '/guides']]} vt={`g-${g.slug}`} />
   <section class="sec"><div class="w">
     <article class="art" set:html={g.html} />
     <p class="disc">This guide is general information, not a recommendation for your circumstances. Every deal is different and lender criteria change.</p>

@@ -88,6 +88,18 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     /* Intro plays once per visit; skipped for reduced motion */
     try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
+  <script is:inline type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
+  <script is:inline>
+    /* Page transitions: mark back/forward so the slide runs the other way, and skip the hero stone pop when it morphs in */
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      document.documentElement.classList.add('vt');
+      try { var a = navigation.activation, f = a && a.from && a.from.url ? new URL(a.from.url).pathname : '', t = location.pathname;
+        if (a && a.navigationType === 'traverse') e.viewTransition.types.add('back');
+        else if (f && t.length < f.length && f.indexOf(t.replace(/\/$/, '')) === 0) e.viewTransition.types.add('back');
+      } catch (_) {}
+    });
+  </script>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">

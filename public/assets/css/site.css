@@ -404,7 +404,24 @@ body.menu-open .mbar{display:none}
 @media(max-width:520px){.cfields{grid-template-columns:1fr}.ctabs{flex-wrap:nowrap;overflow-x:auto}.ctabs button{white-space:nowrap}}
 /* page-to-page fade (browsers that support it) */
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* Page transitions: header and phone bar stay put, the page slides softly, stones and titles morph between list and detail */
+.nav{view-transition-name:site-nav}
+.mbar{view-transition-name:site-mbar}
+::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .46s cubic-bezier(.2,.7,.2,1) both}
+html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-back}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-back}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-group(site-nav),::view-transition-group(site-mbar){animation-duration:.3s}
+::view-transition-old(site-nav),::view-transition-old(site-mbar){animation:vt-fo .12s linear both}
+::view-transition-new(site-nav),::view-transition-new(site-mbar){animation:vt-fi .2s .1s linear both}
+@keyframes vt-fo{to{opacity:0}}@keyframes vt-fi{from{opacity:0}}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes vt-out-back{to{opacity:0;transform:translateY(10px)}}
+@keyframes vt-in-back{from{opacity:0;transform:translateY(-16px)}}
+.vt .ph .pst{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* trust bar */
 .tb{background:#fff;border-bottom:1px solid var(--line)}
 .tb .w{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 30px;padding-top:20px;padding-bottom:20px}

@@ -16,7 +16,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 const svc = { '@context': 'https://schema.org', '@type': 'Service', name: p.name, serviceType: p.name, provider: { '@type': 'FinancialService', name: 'Edgehill Property Finance' }, areaServed: 'GB', description: p.line };
 ---
 <Base title={p.name} description={`${p.line} Who it is for, how it works and what we need from you.`} crumbs={[['Finance', '/products'], [p.name, `/products/${p.slug}`]]} schema={[svc, faqSchema]}>
-  <PageHead title={p.name} lead={p.line} crumbs={[['Finance', '/products']]} stone={{ s: 90 + i * 22, c: STONES[i] }}>
+  <PageHead title={p.name} lead={p.line} crumbs={[['Finance', '/products']]} stone={{ s: 90 + i * 22, c: STONES[i] }} vt={`p-${p.slug}`}>
     <div class="cta" style="margin-top:36px"><a class="btn b1" href={`/contact?type=${p.slug}`}>Get your deal looked at <i>&rarr;</i></a><a class="btn b2" href="/funding-clinic">Ask at the Funding Clinic</a></div>
   </PageHead>
 

@@ -6,6 +6,6 @@ const list = only ? only.map((s) => PRODUCTS.findIndex((p) => p.slug === s)) : P
 ---
 <div class="rows">
   {list.map((i, n) => { const p = PRODUCTS[i]; return (
-    <a class="r rv" href={`/products/${p.slug}`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="nm">{p.name}</span><span class="ds">{p.line}</span></span><span class="st" style={`--s:${22 + i * 9}px;--c:${STONES[i]}`}></span></a>
+    <a class="r rv" href={`/products/${p.slug}`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span><span class="nm" style={`view-transition-name:p-${p.slug}-t`}>{p.name}</span><span class="ds">{p.line}</span></span><span class="st" style={`--s:${22 + i * 9}px;--c:${STONES[i]};view-transition-name:p-${p.slug}-s`}></span></a>
   ); })}
 </div>

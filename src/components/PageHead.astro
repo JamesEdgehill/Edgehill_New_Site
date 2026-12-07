@@ -1,10 +1,10 @@
 ---
-interface Props { title: string; lead?: string; crumbs?: [string, string][]; stone?: { s: number; c: string } }
-const { title, lead, crumbs = [], stone } = Astro.props;
+interface Props { title: string; lead?: string; crumbs?: [string, string][]; stone?: { s: number; c: string }; vt?: string }
+const { title, lead, crumbs = [], stone, vt } = Astro.props;
 ---
 <div class="ph"><div class="w">
   <div class="crumb"><a href="/">Home</a>{crumbs.map(([n, u]) => <> / <a href={u}>{n}</a></>)}</div>
-  <h1>{title}</h1>
+  <h1 style={vt ? `view-transition-name:${vt}-t` : undefined}>{title}</h1>
   {lead && <p class="big">{lead}</p>}
   <slot />
-</div>{stone && <span class="pst" style={`--s:${stone.s}px;--c:${stone.c}`}></span>}</div>
+</div>{stone && <span class="pst" style={`--s:${stone.s}px;--c:${stone.c}${vt ? `;view-transition-name:${vt}-s` : ''}`}></span>}</div>
