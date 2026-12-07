@@ -310,10 +310,10 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .pt-dk .pt-bg{background:var(--slate)}
 .pt-st{position:absolute;z-index:2;border-radius:50%;background:var(--c);box-shadow:0 10px 20px -8px rgba(10,22,48,.4)}
 .pt-st.s1{--c:#DCE5F5;width:18px;height:18px;top:-30px;right:22%}
-.pt-st.s2{--c:#7FC8A8;width:28px;height:28px;top:-22px;right:calc(22% - 44px)}
+.pt-st.s2{--c:#57BB90;width:28px;height:28px;top:-22px;right:calc(22% - 44px)}
 .pt-st.s3{--c:#36B077;width:42px;height:42px;top:-6px;right:calc(22% - 100px)}
 .pt-left .pt-st.s3{right:-21px}.pt-left .pt-st.s2{right:20px}.pt-left .pt-st.s1{right:66px}
-.pt-right .pt-st.s1{left:66px;right:auto}.pt-right .pt-st.s2{left:20px;right:auto}.pt-right .pt-st.s3{left:-21px;right:auto;--c:#C9D8EE}.pt-right .pt-st.s1{--c:#36B077;width:42px;height:42px;top:-6px;left:-21px}
+.pt-right .pt-st.s1{left:66px;right:auto}.pt-right .pt-st.s2{left:20px;right:auto}.pt-right .pt-st.s3{left:-21px;right:auto;--c:#9AD0C3}.pt-right .pt-st.s1{--c:#36B077;width:42px;height:42px;top:-6px;left:-21px}
 .pt-right .pt-st.s3{width:18px;height:18px;top:-30px;left:76px}
 .pt-st{opacity:0;transform:scale(.3);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.3,1.3)}
 .pt.on .pt-st{opacity:1;transform:none}.pt.on .s2{transition-delay:.2s}.pt.on .s3{transition-delay:.4s}
@@ -392,7 +392,7 @@ body.menu-open .mbar{display:none}
 .chead div b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
 .chead .big1{grid-column:1/-1}.chead .big1 b{font-size:clamp(34px,3.6vw,48px);color:var(--em2)}
 .cverdict{margin-top:18px;padding:12px 14px;border-radius:4px;font-size:14px;font-weight:600}
-.cverdict.good{background:rgba(54,176,119,.14);color:#7FE0B0}.cverdict.bad{background:rgba(255,154,139,.12);color:#FFB4A8}
+.cverdict.good{background:rgba(54,176,119,.14);color:#36B077}.cverdict.bad{background:rgba(255,154,139,.12);color:#FFB4A8}
 .cbar{margin-top:20px}.cb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}.cb i{display:block;min-width:4px}
 .cbar ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ice)}.cbar li span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .cbar .cb i:first-child{background:#DCE5F5!important}.cbar li:first-child span{background:#DCE5F5!important}
@@ -445,8 +445,8 @@ body.menu-open .mbar{display:none}
 .pt-circle img{aspect-ratio:1;border-radius:50%;box-shadow:0 40px 80px -40px rgba(10,22,48,.6)}
 .pt-circle .pt-bg{inset:0;width:auto;height:auto;border-radius:50%;background:none;border:1.5px dashed rgba(31,37,70,.22)}
 .pt-circle .pt-bg::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 70% 25%,rgba(54,176,119,.16),transparent 60%)}
-.pt-circle .pt-st.s1{--c:#C9D8EE;width:16px;height:16px;top:13%;right:4%;left:auto}
-.pt-circle .pt-st.s2{--c:#7FC8A8;width:26px;height:26px;top:2%;right:19%;left:auto}
+.pt-circle .pt-st.s1{--c:#9AD0C3;width:16px;height:16px;top:13%;right:4%;left:auto}
+.pt-circle .pt-st.s2{--c:#57BB90;width:26px;height:26px;top:2%;right:19%;left:auto}
 .pt-circle .pt-st.s3{--c:#36B077;width:40px;height:40px;top:-3%;right:39%;left:auto}
 .pt-circle .pt-tag{left:auto;right:-6px;bottom:12%}
 .dk .pt-circle .pt-bg{border-color:rgba(255,255,255,.2)}
@@ -510,7 +510,7 @@ body.menu-open .mbar{display:none}
 .pt-circle img{box-shadow:0 30px 60px -34px rgba(10,22,48,.55)}
 .pt-circle .pt-st{--a:0deg;--d:20px;width:var(--d);height:var(--d);top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;transform:translate(-50%,-50%) scale(.3);box-shadow:0 0 0 5px var(--ring,#F4F6FA)}
 .pt-circle .pt-st.s1{--a:28deg;--d:14px;--c:#DCE5F5;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
-.pt-circle .pt-st.s2{--a:48deg;--d:22px;--c:#7FC8A8;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
+.pt-circle .pt-st.s2{--a:48deg;--d:22px;--c:#57BB90;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
 .pt-circle .pt-st.s3{--a:70deg;--d:32px;--c:#36B077;top:calc(50% - 50% * cos(var(--a)));left:calc(50% + 50% * sin(var(--a)));right:auto;width:var(--d);height:var(--d)}
 .pt-circle.on .pt-st{transform:translate(-50%,-50%)}
 .pt-circle .pt-tag{right:0;bottom:6%}

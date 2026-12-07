@@ -3,7 +3,7 @@
 import { STAGES } from '../data/site.js';
 interface Props { id: string }
 const { id } = Astro.props;
-const STN = ['#FFFFFF', '#E6ECF7', '#C9D8EE', '#A6C7DE', '#7FC8A8', '#53BA87', '#36B077'];
+const STN = ['#FFFFFF', '#DCE5F5', '#BBDADC', '#9AD0C3', '#78C5A9', '#57BB90', '#36B077'];
 const cx = 300, cy = 300, R = 230, rad = [13, 15, 17, 20, 23, 26, 30];
 const pts = rad.map((r, i) => { const a = Math.PI - (i * Math.PI) / 6; return { x: cx + R * Math.cos(a), y: cy - R * Math.sin(a), r }; });
 const arc = `M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}`;

@@ -207,5 +207,5 @@ export const PRODUCTS = [
   },
 ];
 
-export const STONES = ['#E6ECF7', '#DCE5F5', '#C9D8EE', '#A6C7DE', '#7FC8A8', '#53BA87', '#36B077'];
+export const STONES = ['#DCE5F5', '#BBDADC', '#9AD0C3', '#78C5A9', '#57BB90', '#36B077', '#108257'];
 export const bySlug = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
