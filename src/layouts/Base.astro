@@ -15,6 +15,26 @@ const site = 'https://edgehillpf.com';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = site + (path === '/' ? '' : path);
 const fullTitle = path === '/' ? title : `${title} | Edgehill Property Finance`;
+const bySlug = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
+const FUND = [
+  { h: 'Buying fast', s: ['auction-finance', 'bridging-finance'] },
+  { h: 'Doing it up', s: ['refurbishment-finance'] },
+  { h: 'Holding and renting', s: ['btl-mortgages', 'hmo-mortgages', 'commercial-finance'] },
+  { h: 'Building', s: ['development-finance'] },
+].map((g) => ({ h: g.h, items: g.s.map((s) => ({ href: `/products/${s}`, t: bySlug[s].name })) }));
+const KIT = [
+  { href: '/calculators', t: 'Deal calculators', d: 'Bridging, development, buy-to-let, stamp duty and BRR' },
+  { href: '/guides', t: 'Investor guides', d: 'How each type of finance works in practice' },
+  { href: '/faq', t: 'Questions answered', d: 'The things investors ask us most' },
+  { href: '/glossary', t: 'Jargon buster', d: 'Lending terms in plain English' },
+];
+const ABOUT = [
+  { href: '/about', t: 'Our story', d: 'Who we are and the team behind your deal' },
+  { href: '/how-it-works', t: 'How we work', d: 'From first call to completion, step by step' },
+  { href: '/clients-and-partners', t: 'Clients and partners', d: 'Reviews and the people we work with' },
+  { href: '/partners', t: 'Become a partner', d: 'For educators, agents and introducers' },
+];
+const inG = (list: { href: string }[]) => list.some((i) => path === i.href || path.startsWith(i.href + '/'));
 const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'cur' : undefined);
 
 const org = {
@@ -79,12 +99,22 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 <header class="nav" id="nav"><div class="w">
   <a href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
   <nav class="menu" aria-label="Main">
-    <a href="/products" class={cur('/products')}>Finance</a>
-    <a href="/how-it-works" class={cur('/how-it-works')}>How it works</a>
+    <div class="dd dd-fund">
+      <a href="/products" class={path.startsWith('/products') ? 'cur' : undefined} aria-haspopup="true">What we fund<span class="car" aria-hidden="true"></span></a>
+      <div class="ddp"><div class="ddp-in fund">
+        {FUND.map((g) => <div class="ddg"><p>{g.h}</p>{g.items.map((i) => <a href={i.href}>{i.t}</a>)}</div>)}
+        <a class="ddall" href="/products">Not sure which? See all finance types <i>&rarr;</i></a>
+      </div></div>
+    </div>
     <a href="/funding-clinic" class={cur('/funding-clinic')}>Funding Clinic</a>
-    <a href="/calculators" class={cur('/calculators')}>Calculators</a>
-    <a href="/guides" class={cur('/guides')}>Guides</a>
-    <a href="/about" class={cur('/about')}>About</a>
+    <div class="dd">
+      <a href="/calculators" class={inG(KIT) ? 'cur' : undefined} aria-haspopup="true">Investor toolkit<span class="car" aria-hidden="true"></span></a>
+      <div class="ddp"><div class="ddp-in">{KIT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
+    </div>
+    <div class="dd">
+      <a href="/about" class={inG(ABOUT) ? 'cur' : undefined} aria-haspopup="true">About<span class="car" aria-hidden="true"></span></a>
+      <div class="ddp"><div class="ddp-in">{ABOUT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div></div>
+    </div>
   </nav>
   <div class="nr">
     <a class="tel" href={CONTACT.phoneHref} aria-label={`Call ${CONTACT.phone}`} title={`Call ${CONTACT.phone}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></a>
@@ -97,16 +127,18 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <nav class="ov-nav" aria-label="Mobile">
     <a href="/" class={path === '/' ? 'cur' : undefined}>Home<i>&rarr;</i></a>
     <details class="ov-fin"{...(path.startsWith('/products') ? { open: true } : {})}>
-      <summary>Finance<span class="pm" aria-hidden="true"></span></summary>
-      <div>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}<a href="/products" class="all">All finance types</a></div>
+      <summary>What we fund<span class="pm" aria-hidden="true"></span></summary>
+      <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a href={i.href}>{i.t}</a>)}</>)}<a href="/products" class="all">Not sure? See all finance types</a></div>
     </details>
-    <a href="/how-it-works" class={cur('/how-it-works')}>How it works<i>&rarr;</i></a>
     <a href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
-    <a href="/calculators" class={cur('/calculators')}>Calculators<i>&rarr;</i></a>
-    <a href="/guides" class={cur('/guides')}>Guides<i>&rarr;</i></a>
-    <a href="/about" class={cur('/about')}>About us<i>&rarr;</i></a>
-    <a href="/clients-and-partners" class={cur('/clients-and-partners')}>Clients and partners<i>&rarr;</i></a>
-    <a href="/partners" class={cur('/partners')}>Become a partner<i>&rarr;</i></a>
+    <details class="ov-fin"{...(inG(KIT) ? { open: true } : {})}>
+      <summary>Investor toolkit<span class="pm" aria-hidden="true"></span></summary>
+      <div class="ov-list">{KIT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
+    </details>
+    <details class="ov-fin"{...(inG(ABOUT) ? { open: true } : {})}>
+      <summary>About<span class="pm" aria-hidden="true"></span></summary>
+      <div class="ov-list">{ABOUT.map((i) => <a href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
+    </details>
     <a href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
   </nav>
   <div class="ov-cta">
