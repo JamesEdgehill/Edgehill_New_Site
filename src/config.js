@@ -4,10 +4,10 @@
 
 // FCA SWITCH. Leave false until the FCA grants direct authorisation.
 // Flip to true and push: every footer and legal line updates at once.
-export const DA_GRANTED = false;
+export const DA_GRANTED = true;
 
 // FRN to show once directly authorised. Replace the placeholder when the FCA confirms it.
-export const DA_FRN = '[FRN to be confirmed]';
+export const DA_FRN = '1045936';
 
 export const FCA_LINE = DA_GRANTED
   ? `Edgehill Property Finance Ltd is authorised and regulated by the Financial Conduct Authority (FRN ${DA_FRN}).`
