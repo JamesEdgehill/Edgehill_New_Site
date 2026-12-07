@@ -1,26 +1,14 @@
-/* Edgehill Property Finance site script. No framework, no build step. */
+/* Edgehill Property Finance site script. No framework, no build step.
+   The site navigates app-style (Astro ClientRouter): page parts are set up again after every page swap
+   (astro:page-load), while window/document listeners are added once. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EH = window.EH || {};
-
-  /* ---------- intro: remove once played, tap to skip ---------- */
-  var intro = $('#intro'), introWait = 0;
-  if (intro) {
-    if (!document.documentElement.classList.contains('no-intro')) introWait = 1150;
-    if (document.documentElement.classList.contains('no-intro')) intro.remove();
-    else {
-      var done = function () { if (intro && intro.parentNode) intro.remove(); };
-      intro.addEventListener('animationend', function (e) { if (e.target === intro) done(); });
-      intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(done, 400); });
-      setTimeout(done, 2000);
-    }
-  }
-
-  /* ---------- menu ---------- */
-  var nav = $('#nav'), ov = $('#ov'), burg = $('#burg');
+  var nav, ov, burg, mbar, stm, hmk, pageObservers = [], firstLoad = true;
   function menu(open) {
+    if (!ov || !burg) return;
     ov.classList.toggle('open', open);
     ov.setAttribute('aria-hidden', !open);
     document.body.classList.toggle('menu-open', open);
@@ -28,13 +16,6 @@
     burg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
   }
-  if (burg) burg.addEventListener('click', function () { menu(!ov.classList.contains('open')); });
-  if (ov) ov.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && ov.classList.contains('open')) menu(false); });
-
-  /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */
-  var mbar = $('#mbar'), stm = $('#stm'), hmk = $('.hmk');
-  if (stm) stm.innerHTML = stm.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g, function (m, a, b, w) { return a || b || '<span class="wd">' + w + '</span>'; });
   function onScroll() {
     var y = window.scrollY;
     if (nav) nav.classList.toggle('sc', y > 30);
@@ -47,7 +28,62 @@
     }
     if (hmk && y < innerHeight && !reduce) hmk.style.translate = '0 ' + y * 0.18 + 'px';
   }
-  addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });
+  /* ---------- cookie consent: non-essential OFF until accepted ---------- */
+  var KEY = 'eh_consent', ck = $('#ck');
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load(src, attrs) { var s = document.createElement('script'); s.src = src; s.async = true; for (var k in attrs || {}) s.setAttribute(k, attrs[k]); document.head.appendChild(s); return s; }
+  var loaded = false;
+  function enable() {
+    if (loaded) return; loaded = true;
+    // Trustpilot TrustBox
+    if ($('.trustpilot-widget')) load('https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js');
+    // Analytics and chat only on the live domain
+    var live = location.hostname === EH.liveHost || location.hostname === 'www.' + EH.liveHost;
+    if (live && EH.ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', EH.ga4, { anonymize_ip: true });
+      load('https://www.googletagmanager.com/gtag/js?id=' + EH.ga4);
+    }
+    if (live && EH.chat) load('https://widgets.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': EH.chat });
+  }
+  function consentPage() {
+  ck = $('#ck');
+  var c = get();
+  if (c === 'yes') enable(); else if (!c && ck) ck.hidden = false;
+  $$('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-consent'); put(v); ck.hidden = true;
+      if (v === 'yes') enable(); else if (loaded) location.reload();
+    });
+  });
+  $$('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', function () { ck.hidden = false; }); });
+  }
+
+  function init() {
+  /* ---------- intro: remove once played, tap to skip ---------- */
+  var intro = firstLoad ? $('#intro') : null, introWait = 0;
+  if (!firstLoad) { var oldIntro = $('#intro'); if (oldIntro) oldIntro.remove(); }
+  if (intro) {
+    if (!document.documentElement.classList.contains('no-intro')) introWait = 1150;
+    if (document.documentElement.classList.contains('no-intro')) intro.remove();
+    else {
+      var done = function () { if (intro && intro.parentNode) intro.remove(); };
+      intro.addEventListener('animationend', function (e) { if (e.target === intro) done(); });
+      intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(done, 400); });
+      setTimeout(done, 2000);
+    }
+  }
+
+  /* ---------- menu ---------- */
+  nav = $('#nav'); ov = $('#ov'); burg = $('#burg');
+  if (burg) burg.addEventListener('click', function () { menu(!ov.classList.contains('open')); });
+  if (ov) ov.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+
+  /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */
+  mbar = $('#mbar'); stm = $('#stm'); hmk = $('.hmk');
+  if (stm) stm.innerHTML = stm.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g, function (m, a, b, w) { return a || b || '<span class="wd">' + w + '</span>'; });
   onScroll();
 
   /* ---------- reveal on scroll ---------- */
@@ -55,6 +91,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    pageObservers.push(io);
     $$('.rv').forEach(function (el) { io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('on'); }); }
 
@@ -67,6 +104,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { lines[0].classList.add('on'); }); });
     var hold = function (el) { return 2600 + el.querySelectorAll('.wd2').length * 140; };
     var next = function () {
+      if (!lines[0].isConnected) return;
       if (document.hidden) { setTimeout(next, 1000); return; }
       var cur = lines[k], n = cur.querySelectorAll('.wd2').length;
       cur.classList.add('out');
@@ -99,6 +137,7 @@
     set(0);
     if ('IntersectionObserver' in window) {
       var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.i); }); }, { rootMargin: '-45% 0px -45% 0px' });
+      pageObservers.push(o);
       steps.forEach(function (s) { o.observe(s); });
     }
   });
@@ -172,33 +211,28 @@
     });
   });
 
-  /* ---------- cookie consent: non-essential OFF until accepted ---------- */
-  var KEY = 'eh_consent', ck = $('#ck');
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  function load(src, attrs) { var s = document.createElement('script'); s.src = src; s.async = true; for (var k in attrs || {}) s.setAttribute(k, attrs[k]); document.head.appendChild(s); return s; }
-  var loaded = false;
-  function enable() {
-    if (loaded) return; loaded = true;
-    // Trustpilot TrustBox
-    if ($('.trustpilot-widget')) load('https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js');
-    // Analytics and chat only on the live domain
-    var live = location.hostname === EH.liveHost || location.hostname === 'www.' + EH.liveHost;
-    if (live && EH.ga4) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-      gtag('js', new Date()); gtag('config', EH.ga4, { anonymize_ip: true });
-      load('https://www.googletagmanager.com/gtag/js?id=' + EH.ga4);
-    }
-    if (live && EH.chat) load('https://widgets.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': EH.chat });
+  consentPage();
   }
-  var c = get();
-  if (c === 'yes') enable(); else if (!c && ck) ck.hidden = false;
-  $$('[data-consent]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-consent'); put(v); ck.hidden = true;
-      if (v === 'yes') enable(); else if (loaded) location.reload();
-    });
+
+  /* once: window and document listeners */
+  addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && ov.classList.contains('open')) menu(false); });
+
+  /* before a page swap: close the menu, stop this page's observers, keep the chat widget */
+  document.addEventListener('astro:before-swap', function (e) {
+    if (ov && ov.classList.contains('open')) menu(false);
+    document.body.style.overflow = '';
+    pageObservers.forEach(function (o) { o.disconnect(); }); pageObservers = [];
+    $$('chat-widget, [id^="lc_"], [class*="lc_text-widget"]', document.body).forEach(function (el) { if (el.parentNode === document.body) e.newDocument.body.appendChild(el); });
   });
-  $$('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', function () { ck.hidden = false; }); });
+
+  /* every page, including the first */
+  document.addEventListener('astro:page-load', function () {
+    init();
+    if (!firstLoad) {
+      if (window.gtag && EH.ga4) gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+      if (window.Trustpilot) $$('.trustpilot-widget').forEach(function (el) { Trustpilot.loadFromElement(el, true); });
+    }
+    firstLoad = false;
+  });
 })();
