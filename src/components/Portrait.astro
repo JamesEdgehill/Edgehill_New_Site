@@ -1,9 +1,9 @@
 ---
 // Framed photo with an offset colour block and stepping stones in the corner.
-interface Props { src: string; alt: string; side?: 'left' | 'right'; tag?: string; sub?: string; dark?: boolean; eager?: boolean }
-const { src, alt, side = 'left', tag, sub, dark = false, eager = false } = Astro.props;
+interface Props { src: string; alt: string; side?: 'left' | 'right'; tag?: string; sub?: string; dark?: boolean; eager?: boolean; circle?: boolean }
+const { src, alt, side = 'left', tag, sub, dark = false, eager = false, circle = false } = Astro.props;
 ---
-<figure class={`pt pt-${side} ${dark ? 'pt-dk' : ''} rv`}>
+<figure class={`pt pt-${side} ${dark ? 'pt-dk' : ''} ${circle ? 'pt-circle' : ''} rv`}>
   <span class="pt-bg" aria-hidden="true"></span>
   <img src={src} alt={alt} width="900" height="1125" loading={eager ? 'eager' : 'lazy'} />
   <span class="pt-st s1" aria-hidden="true"></span><span class="pt-st s2" aria-hidden="true"></span><span class="pt-st s3" aria-hidden="true"></span>

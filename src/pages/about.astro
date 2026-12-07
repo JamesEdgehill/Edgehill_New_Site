@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Portrait from '../components/Portrait.astro';
+import Gallery from '../components/Gallery.astro';
+import { PHOTOS } from '../data/photos.js';
 import { TEAM } from '../data/site.js';
 const team = TEAM.slice(2);
 ---
@@ -22,6 +24,10 @@ const team = TEAM.slice(2);
   <section class="sec" style="padding-top:0"><div class="w"><span class="lab">The team</span>
     <div class="tm">{team.map((t) => <div class="rv"><img class="av" src={`/assets/img/${t.img}.webp`} alt="" width="64" height="64" loading="lazy" /><b>{t.name}</b><span>{t.role}</span></div>)}</div>
     <p class="mut" style="margin-top:24px;font-size:15px">We are growing. Interested in joining? Email <a href="mailto:enquiries@edgehillpf.com" style="color:var(--em)">enquiries@edgehillpf.com</a>.</p>
+  </div></section>
+  <section class="sec" style="background:var(--cloud)"><div class="w"><span class="lab">Out of the office</span><h2 class="h2" style="max-width:12em">Same team, every deal.</h2>
+    <Gallery items={[...PHOTOS.team, PHOTOS.award]} id="about" />
+    <p style="margin-top:36px"><a class="tl" href="/clients-and-partners">See our clients and partners <i>&rarr;</i></a></p>
   </div></section>
   <section class="sec dk"><div class="w"><span class="lab">What we stand for</span><h2 class="h2">Speed. Clarity. Control.</h2>
     <div class="vals"><div class="rv"><b>Speed</b><p class="mut">We answer fast and say what happens next and when. Deals do not wait.</p></div><div class="rv d1"><b>Clarity</b><p class="mut">We tell you early whether a deal works, what it costs and what the lender needs.</p></div><div class="rv d2"><b>Control</b><p class="mut">You stay in charge of your deal. We give you the facts and run the process.</p></div></div>

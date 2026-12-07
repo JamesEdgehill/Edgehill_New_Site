@@ -95,7 +95,8 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     <a href="/calculators" class={cur('/calculators')}>Calculators<i>&rarr;</i></a>
     <a href="/guides" class={cur('/guides')}>Guides<i>&rarr;</i></a>
     <a href="/about" class={cur('/about')}>About us<i>&rarr;</i></a>
-    <a href="/partners" class={cur('/partners')}>Partners and introducers<i>&rarr;</i></a>
+    <a href="/clients-and-partners" class={cur('/clients-and-partners')}>Clients and partners<i>&rarr;</i></a>
+    <a href="/partners" class={cur('/partners')}>Become a partner<i>&rarr;</i></a>
     <a href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
   </nav>
   <div class="ov-cta">
@@ -129,7 +130,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
       <p style="margin-top:18px"><a href={CONTACT.phoneHref}>{CONTACT.phone}</a><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.whatsapp}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
     </div>
     <div><p class="fh">Finance</p>{PRODUCTS.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}</div>
-    <div><p class="fh">Edgehill</p><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/calculators">Calculators</a><a href="/guides">Guides</a><a href="/glossary">Glossary</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/partners">Partners</a><a href="/contact">Contact</a><span class="soon">Client Hub <em>coming soon</em></span></div>
+    <div><p class="fh">Edgehill</p><a href="/how-it-works">How it works</a><a href="/funding-clinic">Funding Clinic</a><a href="/calculators">Calculators</a><a href="/guides">Guides</a><a href="/glossary">Glossary</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/clients-and-partners">Clients and partners</a><a href="/partners">Become a partner</a><a href="/contact">Contact</a><span class="soon">Client Hub <em>coming soon</em></span></div>
     <div><p class="fh">Legal</p><a href="/privacy-policy">Privacy notice</a><a href="/terms-of-use">Terms of use</a><a href="/cookie-notice">Cookie notice</a><a href="/complaints">Complaints</a><a href="/disclosures">Disclosures</a><button type="button" class="lnk" data-cookie-settings>Cookie settings</button>
       <a class="tp" href={TRUSTPILOT.url} target="_blank" rel="noopener">Read our reviews on Trustpilot</a></div>
   </div>

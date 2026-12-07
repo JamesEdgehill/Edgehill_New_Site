@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gallery from '../components/Gallery.astro';
+import { PHOTOS } from '../data/photos.js';
+const a = PHOTOS.award;
+---
+<Base title="Our clients and partners" description="Photos of the Edgehill Property Finance team out with clients, introducers and partners: site visits, property events, Touchstone, PIN and more." crumbs={[['Clients and partners', '/clients-and-partners']]}>
+  <PageHead title="Our clients and partners." lead="We meet the people behind the deals. Site visits, boardrooms, property shows and the odd celebration along the way." />
+
+  <section class="sec"><div class="w aw">
+    <figure class="aw-ph rv"><img src={`/assets/img/photos/${a.f}.webp`} alt={a.alt} width={a.w} height={a.h} loading="eager" /></figure>
+    <div>
+      <span class="lab rv">Recognition</span>
+      <h2 class="h2 rv" style="max-width:10em">Top Broker by Volume.</h2>
+      <p class="big mut rv" style="margin-top:22px;max-width:28em">Awarded to Edgehill Property Finance at the Morpheus Summer Soirée.</p>
+      <p class="rv" style="margin-top:30px"><a class="btn b1" href="/contact">Bring us your deal <i>&rarr;</i></a></p>
+    </div>
+  </div></section>
+
+  <section class="sec" style="background:var(--cloud)"><div class="w">
+    <span class="lab rv">With clients</span><h2 class="h2 rv" style="max-width:12em">On site and on the deal.</h2>
+    <Gallery items={PHOTOS.clients} id="clients" />
+  </div></section>
+
+  <section class="sec"><div class="w">
+    <span class="lab rv">Partners and events</span><h2 class="h2 rv" style="max-width:12em">Out in the property world.</h2>
+    <p class="big mut rv" style="margin-top:22px;max-width:34em">We work with training providers, networks and introducers across the UK, and you will find us at their events most months.</p>
+    <Gallery items={PHOTOS.partners} id="partners" />
+    <p style="margin-top:40px"><a class="tl" href="/partners">Become a partner <i>&rarr;</i></a></p>
+  </div></section>
+
+  <section class="sec" style="background:var(--cloud)"><div class="w">
+    <span class="lab rv">The team</span><h2 class="h2 rv" style="max-width:12em">The people you deal with.</h2>
+    <Gallery items={PHOTOS.team} id="team" />
+    <p style="margin-top:40px"><a class="tl" href="/about">Meet the team <i>&rarr;</i></a></p>
+  </div></section>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <button type="button" class="lb-x" aria-label="Close">&times;</button>
+    <button type="button" class="lb-p" aria-label="Previous photo">&larr;</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="lb-n" aria-label="Next photo">&rarr;</button>
+  </div>
+</Base>
+
+<script>
+  const lb = document.getElementById('lb')!;
+  const img = lb.querySelector('img')!, cap = lb.querySelector('figcaption')!;
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lb]'));
+  let k = 0, last: HTMLElement | null = null;
+  const show = (i: number) => {
+    k = (i + links.length) % links.length;
+    const a = links[k];
+    img.src = a.href; img.alt = a.querySelector('img')!.alt; cap.textContent = a.dataset.cap || '';
+  };
+  const open = (i: number) => { last = document.activeElement as HTMLElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; (lb.querySelector('.lb-x') as HTMLElement).focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; last?.focus(); };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); open(i); }));
+  lb.querySelector('.lb-x')!.addEventListener('click', close);
+  lb.querySelector('.lb-p')!.addEventListener('click', () => show(k - 1));
+  lb.querySelector('.lb-n')!.addEventListener('click', () => show(k + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(k + 1);
+    if (e.key === 'ArrowLeft') show(k - 1);
+  });
+</script>
