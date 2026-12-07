@@ -664,3 +664,14 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .btn:active,.ctabs button:active,.cpeek button:active,.burg:active{transform:scale(.965)}
 .r:active,.g:active{transform:scale(.99);opacity:.85}
 @media (prefers-reduced-motion:reduce){.btn:active,.ctabs button:active,.cpeek button:active,.burg:active,.r:active,.g:active{transform:none}}
+
+/* fees (disclosures) */
+.fees{display:grid;gap:14px;margin:16px 0 20px}
+.fee{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+.fee h4{margin:0 0 10px;font-size:17px;font-weight:700;color:var(--navy)}
+.fee dl{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0 0 10px}
+.fee dl div{min-width:0}
+.fee dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.fee dd{margin:2px 0 0;font-size:24px;font-weight:700;color:var(--em);letter-spacing:-.01em}
+.fee dd.sm{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:0}
+.fee p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
