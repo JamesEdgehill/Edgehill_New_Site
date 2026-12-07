@@ -23,11 +23,11 @@ export const STAGES = [
 ];
 
 export const TEAM = [
-  { name: 'Jamie Gillespie', role: 'Sales Director', img: 'jamie-gillespie' },
-  { name: 'James Naughalty', role: 'Operations and Technology Director', img: 'james-naughalty' },
-  { name: 'Stephen Rowland', role: 'Buy-to-let and HMO Broker', img: 'stephen-rowland' },
-  { name: 'Shannon Dunleavy', role: 'Head of Case Management', img: 'shannon-dunleavy' },
-  { name: 'Susy Still', role: 'Head of Compliance', img: 'susy-still' },
+  { name: 'Jamie Gillespie', role: 'Sales Director', img: 'jamie-gillespie', bio: '15+ years in specialist property finance across bridging, development, commercial and HMO lending. Hosts the weekly Funding Clinic.' },
+  { name: 'James Naughalty', role: 'Operations and Technology Director', img: 'james-naughalty', bio: 'Civil and structural engineer and property investor. Builds the systems that keep every deal moving.' },
+  { name: 'Stephen Rowland', role: 'Buy-to-let and HMO Broker', img: 'stephen-rowland', bio: 'Arranges buy-to-let and HMO mortgages, including refinancing off a bridge.' },
+  { name: 'Shannon Dunleavy', role: 'Head of Case Management', img: 'shannon-dunleavy', bio: 'Keeps your case moving from application to completion, chasing lenders, valuers and solicitors.' },
+  { name: 'Susy Still', role: 'Head of Compliance', img: 'susy-still', bio: 'Checks every case and every piece of marketing against FCA rules.' },
 ];
 
 // Real Trustpilot review titles, checked 7 Dec 2026. All five are 5-star reviews on Trustpilot. Names as first name and surname initial.
