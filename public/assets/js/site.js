@@ -5,6 +5,19 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EH = window.EH || {};
 
+  /* ---------- intro: remove once played, tap to skip ---------- */
+  var intro = $('#intro'), introWait = 0;
+  if (intro) {
+    if (!document.documentElement.classList.contains('no-intro')) introWait = 2900;
+    if (document.documentElement.classList.contains('no-intro')) intro.remove();
+    else {
+      var done = function () { if (intro && intro.parentNode) intro.remove(); };
+      intro.addEventListener('animationend', function (e) { if (e.target === intro) done(); });
+      intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(done, 400); });
+      setTimeout(done, 4000);
+    }
+  }
+
   /* ---------- menu ---------- */
   var nav = $('#nav'), ov = $('#ov'), burg = $('#burg');
   function menu(open) {
@@ -45,7 +58,8 @@
     $$('.rv').forEach(function (el) { io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('on'); }); }
 
-  /* ---------- hero lines: written in word by word, then out ---------- */
+  /* ---------- hero lines: written in word by word, then out (after the intro) ---------- */
+  setTimeout(function () {
   var lines = $$('.rot .ln');
   if (lines.length && reduce) lines[0].classList.add('on');
   if (lines.length > 1 && !reduce) {
@@ -65,6 +79,8 @@
     };
     setTimeout(next, hold(lines[0]));
   }
+
+  }, introWait);
 
   /* ---------- roadmap: stones light up as you scroll ---------- */
   $$('.scrolly').forEach(function (el) {

@@ -63,8 +63,18 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <link rel="stylesheet" href={`/assets/css/site.css?v=${v}`} />
   {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <script is:inline define:vars={{ cfg }}>window.EH = cfg;</script>
+  <script is:inline>
+    /* Intro plays once per visit; skipped for reduced motion */
+    try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
+  </script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <Mark id="intro" width={170} height={176} cls="im" />
+    <div class="iw"><b>EDGEHILL</b><span>PROPERTY FINANCE</span><i>SPEED <em>&middot;</em> CLARITY <em>&middot;</em> CONTROL</i></div>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"><div class="w">
   <a href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>

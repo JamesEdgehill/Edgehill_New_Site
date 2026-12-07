@@ -478,3 +478,22 @@ body.menu-open .mbar{display:none}
 .wide-ph{margin:0;position:relative;border-radius:6px;overflow:hidden}.wide-ph img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%}
 .wide-ph figcaption{position:absolute;left:16px;bottom:16px;background:rgba(10,22,48,.82);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:4px}
 .wz .fca-note{font-size:12px;line-height:1.55;color:var(--soft);margin-top:-8px}.wz-dk .fca-note{color:#9AA6C2}
+/* ===== Intro: logo builds itself, then reveals the page ===== */
+.intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#1F3A64 0%,#13254A 45%,#0A1630 85%);animation:introOut .7s cubic-bezier(.7,0,.3,1) 2.55s forwards;cursor:pointer}
+.no-intro .intro{display:none}
+.intro.skip-now{animation:introOut .4s ease forwards}
+.intro-in{display:flex;align-items:center;gap:0}
+.intro .im{width:clamp(110px,14vw,170px);height:auto;margin-right:-4px}
+.intro .im circle{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;animation:stoneIn .55s cubic-bezier(.2,.9,.3,1.35) forwards}
+.intro .im circle:nth-of-type(1){animation-delay:.15s}.intro .im circle:nth-of-type(2){animation-delay:.27s}.intro .im circle:nth-of-type(3){animation-delay:.39s}.intro .im circle:nth-of-type(4){animation-delay:.51s}.intro .im circle:nth-of-type(5){animation-delay:.63s}.intro .im circle:nth-of-type(6){animation-delay:.75s}.intro .im circle:nth-of-type(7){animation-delay:.87s}
+.intro .im path{opacity:0;animation:fadeIn .7s ease 1.05s forwards}
+.iw{color:#fff;opacity:0;transform:translateX(-14px);animation:wordIn .9s cubic-bezier(.16,1,.3,1) 1.2s forwards}
+.iw b{display:block;font-weight:600;font-size:clamp(30px,4.2vw,56px);letter-spacing:.24em;line-height:1}
+.iw span{display:block;font-size:clamp(11px,1.25vw,17px);letter-spacing:.47em;color:var(--ice);margin-top:clamp(10px,1.2vw,16px)}
+.iw i{display:block;font-style:normal;font-size:clamp(9px,.9vw,12px);font-weight:600;letter-spacing:.36em;color:#fff;margin-top:clamp(16px,2vw,26px);opacity:0;animation:fadeIn .8s ease 1.75s forwards}
+.iw i em{font-style:normal;color:var(--em2)}
+@keyframes stoneIn{to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes wordIn{to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+@media(max-width:600px){.intro-in{flex-direction:column;text-align:center}.intro .im{margin:0 0 18px}.iw{transform:translateY(10px)}}
