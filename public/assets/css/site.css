@@ -27,7 +27,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .4s,box-shadow .4s,height .4s}
 .nav.sc{background:rgba(10,22,48,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:88px;transition:height .4s}.nav.sc .w{height:70px}
-.lg{display:flex;align-items:center;gap:13px}.lg svg{height:38px;width:auto}.lg b{display:block;font-weight:600;letter-spacing:.24em;font-size:15px;line-height:1}.lg span{display:block;font-size:7.4px;letter-spacing:.46em;color:var(--ice);margin-top:6px}
+.lg{display:flex;align-items:center;gap:0}.lg svg{height:38px;width:auto}.lg b{display:block;font-weight:600;letter-spacing:.24em;font-size:15px;line-height:1}.lg span{display:block;font-size:7.4px;letter-spacing:.46em;color:var(--ice);margin-top:6px}
 .menu{display:flex;gap:34px;font-size:14px;font-weight:500}.menu a{color:var(--ice);position:relative;padding:6px 0}.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--em2);transform:scaleX(0);transform-origin:left;transition:transform .35s}.menu a:hover,.menu a.cur{color:#fff}.menu a:hover::after,.menu a.cur::after{transform:none}
 .nr{display:flex;align-items:center;gap:22px;font-size:14px}.nr .tel{color:var(--ice)}.nr .btn{min-height:44px;padding:0 22px;font-size:14px}
 .burg{display:none;width:44px;height:44px;border:0;background:none;color:#fff;position:relative;cursor:pointer}.burg i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .35s,top .35s}.burg i:first-child{top:17px}.burg i:last-child{top:26px}
@@ -434,3 +434,4 @@ body.menu-open .mbar{display:none}
 .nr{gap:12px}.nr .btn{margin-left:10px}
 @media(max-width:1180px){.nr .tel{display:none!important}}
 .nav .w{max-width:1320px;gap:24px}.menu{gap:clamp(16px,1.5vw,26px)}
+.lg svg{margin-right:-2px}.lg div{transform:translateY(.25px)}
