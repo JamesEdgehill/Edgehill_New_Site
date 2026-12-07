@@ -477,3 +477,4 @@ body.menu-open .mbar{display:none}
 @media(max-width:600px){.lb{padding:60px 10px}.lb-p,.lb-n{top:auto;bottom:16px;transform:none}}
 .wide-ph{margin:0;position:relative;border-radius:6px;overflow:hidden}.wide-ph img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%}
 .wide-ph figcaption{position:absolute;left:16px;bottom:16px;background:rgba(10,22,48,.82);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:4px}
+.wz .fca-note{font-size:12px;line-height:1.55;color:var(--soft);margin-top:-8px}.wz-dk .fca-note{color:#9AA6C2}

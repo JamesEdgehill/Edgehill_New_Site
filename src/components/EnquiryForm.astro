@@ -64,10 +64,11 @@ const lock = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
     <div class="f"><label for={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" autocomplete="name" required /></div>
     <div class="f"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
     <div class="f"><label for={`${id}-phone`}>Phone</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required /></div>
-    <label class="chk"><input type="checkbox" name="consentMarketing" value="yes" /> <span>Send me Funding Clinic invites and occasional updates. You can unsubscribe any time.</span></label>
+    <label class="chk"><input type="checkbox" name="consentMarketing" value="yes" /> <span>Send me Funding Clinic invites and occasional updates by email or WhatsApp. Optional. You can unsubscribe any time.</span></label>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
     <div class="wz-nav"><button type="button" class="wz-back">&larr; Back</button><button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button></div>
-    <p class="lock"><Fragment set:html={lock} />Your details only go to the Edgehill team, to reply about your deal. <a href="/privacy-policy">Privacy notice</a></p>
+    <p class="lock"><Fragment set:html={lock} />We use your details to reply about your deal, as set out in our <a href="/privacy-policy">privacy notice</a>.</p>
+    <p class="fca-note">Edgehill Property Finance is a credit broker, not a lender. We may charge a fee, agreed with you before you proceed, and may receive commission from lenders.</p>
   </fieldset>
 
   <div class="wz-done" hidden tabindex="-1">
