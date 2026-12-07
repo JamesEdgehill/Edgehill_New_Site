@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import Mark from '../components/Mark.astro';
 import { PRODUCTS } from '../data/products.js';
 import { CONTACT, FCA_LINE, DA_GRANTED, LIVE_HOST, GA4_ID, GHL_CHAT_WIDGET_ID, TRUSTPILOT } from '../config.js';
@@ -88,7 +89,8 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     /* Intro plays once per visit; skipped for reduced motion */
     try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
-  <script is:inline type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
+  <script src={`/assets/js/site.js?v=${v}`} defer></script>
+  <ClientRouter fallback="animate" />
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
@@ -98,7 +100,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   </div>
 </div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav"><div class="w">
+<header class="nav" id="nav" transition:animation="none"><div class="w">
   <a href="/" class="lg"><Mark id="h" /><div><b>EDGEHILL</b><span>PROPERTY FINANCE</span></div></a>
   <nav class="menu" aria-label="Main">
     <div class="dd dd-fund">
@@ -191,6 +193,5 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <div><button type="button" class="btn b2d" data-consent="no">Essential only</button><button type="button" class="btn b1" data-consent="yes">Accept all</button></div>
 </div>
 
-<script src={`/assets/js/site.js?v=${v}`} defer></script>
 </body>
 </html>
