@@ -23,7 +23,9 @@ export const CONTACT = {
 
 // HERO VIDEO. Put the footage in public/assets/video/ and set the paths.
 // Empty = animated navy hero with the stepping stones (placeholder).
-export const HERO_VIDEO = { mp4: '', webm: '', poster: '' };
+// PLACEHOLDER: free Mixkit clip (Mixkit licence), streamed from their server.
+// Swap for Edgehill's own footage before go-live.
+export const HERO_VIDEO = { mp4: 'https://assets.mixkit.co/videos/46755/46755-720.mp4', webm: '', poster: '' };
 
 // FORMS. Forms post to /api/enquiry, which forwards to GoHighLevel.
 // The GHL inbound webhook URL is set in Vercel, not here:

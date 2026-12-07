@@ -34,6 +34,7 @@ const bc = crumbs.length ? {
   itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + (u === '/' ? '' : u) })),
 } : null;
 const allSchema = [org, ...(bc ? [bc] : []), ...schema];
+const v = Date.now().toString(36);
 const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TRUSTPILOT.businessUnitId };
 ---
 <!doctype html>
@@ -57,7 +58,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href={`/assets/css/site.css?v=${v}`} />
   {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <script is:inline define:vars={{ cfg }}>window.EH = cfg;</script>
 </head>
@@ -127,6 +128,6 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <div><button type="button" class="btn b2d" data-consent="no">Essential only</button><button type="button" class="btn b1" data-consent="yes">Accept all</button></div>
 </div>
 
-<script src="/assets/js/site.js" defer></script>
+<script src={`/assets/js/site.js?v=${v}`} defer></script>
 </body>
 </html>

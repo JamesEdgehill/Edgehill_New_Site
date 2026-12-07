@@ -19,7 +19,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
 ---
 <Base title="Edgehill Property Finance | Bridging, development and buy-to-let finance" description="Specialist property finance broker for investors and developers: bridging, auction, refurbishment, development, buy-to-let, HMO and commercial finance. Straight answers from people who build and invest.">
 
-<section class="hero">
+<section class={hasVideo ? 'hero has-video' : 'hero'}>
   {hasVideo ? (
     <video class="hv" autoplay muted loop playsinline preload="metadata" poster={HERO_VIDEO.poster || undefined} aria-hidden="true">
       {HERO_VIDEO.webm && <source src={HERO_VIDEO.webm} type="video/webm" />}
@@ -29,7 +29,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
     <div class="hv hv-ph" aria-hidden="true"></div>
   )}
   <div class="hshade" aria-hidden="true"></div>
-  <div class="hmk" aria-hidden="true"><Mark id="hero" width={541} height={560} /></div>
+  {!hasVideo && <div class="hmk" aria-hidden="true"><Mark id="hero" width={541} height={560} /></div>}
   <div class="w">
     <h1 class="sr">Edgehill Property Finance: specialist property finance for investors and developers</h1>
     <p class="rot" aria-hidden="true">{LINES.map((l, i) => <span class={i === 0 ? 'on' : ''}>{l}</span>)}</p>
