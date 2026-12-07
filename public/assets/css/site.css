@@ -546,3 +546,9 @@ body.menu-open .mbar{display:none}
 .dd-fund:hover .ddp,.dd-fund:focus-within .ddp{transform:none}
 .ddp-in.fund{min-width:860px;grid-template-columns:repeat(4,minmax(180px,1fr));padding:22px 18px 16px}
 .ddg a{white-space:nowrap}
+/* drop-down links: navy at rest, darker emerald on hover/focus (beats .menu a:hover) */
+.menu .ddp-in a,.menu .ddp-in a b{color:var(--navy)}
+.menu .ddp-in a:hover,.menu .ddp-in a:focus-visible,.menu .ddp-in a:hover b,.menu .ddp-in a:focus-visible b{color:var(--em)}
+.menu .ddp-in a:hover span{color:var(--soft)}
+.menu .ddp-in a.ddall{color:var(--em)}
+.menu .ddp-in a.ddall:hover{color:#0B6644}
