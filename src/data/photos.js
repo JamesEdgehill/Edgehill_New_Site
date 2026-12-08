@@ -10,7 +10,7 @@ export const PHOTOS = {
     { f: 'ben-and-andy', alt: 'Jamie with Ben and Andy', cap: 'With Ben and Andy', w: 1600, h: 900 },
   ],
   partners: [
-    { f: 'site-visit', alt: 'Jamie and James at Property Filter', cap: 'Jamie and James at Property Filter', w: 1500, h: 1125 },
+    { f: 'site-visit', alt: 'Jamie and James with Pete at his development project', cap: 'With Pete at his development project', w: 1500, h: 1125 },
     { f: 'pin-show-simon-lee', alt: 'Jamie with Simon and Lee at the Property Investors Network show', cap: 'With Simon and Lee at the Property Investors Network show', w: 1600, h: 1200 },
     { f: 'jamie-and-indy', alt: 'Jamie with Indy, Touchstone coach', cap: 'With Indy, Touchstone Education coach', w: 1600, h: 1200 },
     { f: 'jamie-and-peter', alt: 'Jamie with Peter, Touchstone coach', cap: 'With Peter, Touchstone Education coach', w: 1600, h: 1200 },

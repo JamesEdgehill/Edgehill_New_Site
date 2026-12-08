@@ -6,8 +6,8 @@ const { items, id } = Astro.props;
 <div class={`gal ${items.length <= 2 ? 'gal-2' : ''}`} data-gal={id}>
   {items.map((p, i) => (
     <figure class="gi rv">
-      <a href={`/assets/img/photos/${p.f}.webp`} data-lb data-cap={p.cap} aria-label={`Open photo: ${p.cap}`}>
-        <img src={`/assets/img/photos/${p.f}-sm.webp`} alt={p.alt} width={p.w > p.h ? 900 : Math.round(900 * p.w / p.h)} height={p.w > p.h ? Math.round(900 * p.h / p.w) : 900} loading="lazy" decoding="async" />
+      <a href={`/assets/img/photos/${p.f}.webp?v=2`} data-lb data-cap={p.cap} aria-label={`Open photo: ${p.cap}`}>
+        <img src={`/assets/img/photos/${p.f}-sm.webp?v=2`} alt={p.alt} width={p.w > p.h ? 900 : Math.round(900 * p.w / p.h)} height={p.w > p.h ? Math.round(900 * p.h / p.w) : 900} loading="lazy" decoding="async" />
       </a>
       <figcaption>{p.cap}</figcaption>
     </figure>
