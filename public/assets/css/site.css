@@ -675,3 +675,4 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .fee dd{margin:2px 0 0;font-size:24px;font-weight:700;color:var(--em);letter-spacing:-.01em}
 .fee dd.sm{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:0}
 .fee p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
+.jsig-ph::after{display:none!important}
