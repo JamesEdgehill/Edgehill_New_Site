@@ -155,6 +155,7 @@
       $("ehLeft").textContent = money(Math.abs(left));
     }
     highlight(t.town);
+    document.dispatchEvent(new CustomEvent('eh:calc', { detail: { town: t.town, region: t.region, lo: t.lo, hi: t.hi, mid: t.mid, vHi: vHi, vMid: vMid, vLo: vLo, net: Math.round(net), rooms: num('ehRooms'), rent: num('ehRent'), costs: num('ehCosts') } }));
   }
   ["ehTown", "ehRooms", "ehRent", "ehCosts", "ehPrice", "ehWorks", "ehLtv"].forEach(function (id) {
     $(id).addEventListener("input", calc); $(id).addEventListener("change", calc);
@@ -258,8 +259,10 @@
   var f = el("filter", { id: "ehLandShadow", x: "-10%", y: "-10%", width: "120%", height: "120%" }, defs);
   el("feDropShadow", { dx: "0", dy: "7", stdDeviation: "10", "flood-color": "#1c2238", "flood-opacity": "0.22" }, f);
   var gShadow = el("g", { filter: "url(#ehLandShadow)" }, svg);
-  var gReg = el("g", {}, svg), gLbl = el("g", {}, svg), gDots = el("g", {}, svg);
-  var regPaths = {}, lblEls = {}, dotEls = {};
+  var gReg = el("g", {}, svg), gLbl = el("g", {}, svg), gDots = el("g", {}, svg), gHit = el("g", {}, svg);
+  var regPaths = {}, lblEls = {}, dotEls = {}, hitEls = {};
+  var isPhone = function () { return window.matchMedia("(max-width: 700px)").matches; };
+  function tapTown(r) { if (isPhone()) document.dispatchEvent(new CustomEvent("eh:town", { detail: r })); else pickTown(r.town); }
   Object.keys(MAP.paths).forEach(function (reg) {
     el("path", { d: MAP.paths[reg], fill: "#ffffff" }, gShadow);
     var st = regStats[reg] || { avg: 0, n: 0 };
@@ -285,8 +288,11 @@
       showTip(e, "<b>" + r.town + "</b><span>" + r.region + "</span><span>Yield " + pct(r.lo) + " to " + pct(r.hi) + ", mid " + pct(r.mid) + "</span><em>Click to value an HMO here</em>");
     });
     c.addEventListener("mouseleave", hideTip);
-    c.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); pickTown(r.town); });
+    c.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); tapTown(r); });
     dotEls[r.town] = c;
+    var h = el("circle", { cx: xy[0], cy: xy[1], r: 20, fill: "transparent", "class": "eh-hit" }, gHit);
+    h.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); tapTown(r); });
+    hitEls[r.town] = h;
   });
   gDots.appendChild(ring);
 
@@ -309,6 +315,7 @@
     var rr = (mob ? 5 : 6.5) * k;
     Object.keys(dotEls).forEach(function (t) { dotEls[t].setAttribute("r", rr); dotEls[t].style.strokeWidth = mob ? 1.5 : 2; });
     ring.setAttribute("r", rr + 4.5 * k);
+    Object.keys(hitEls).forEach(function (t) { hitEls[t].setAttribute("r", Math.max(rr * 2.4, (mob ? 13 : 9) * k)); hitEls[t].style.display = dotEls[t].classList.contains("eh-hide") ? "none" : ""; });
     Object.keys(lblEls).forEach(function (r) {
       lblEls[r].style.display = mob ? "none" : "";
       lblEls[r].setAttribute("font-size", 10.5 * k);
@@ -341,6 +348,7 @@
       var c = dotEls[r.town]; if (!c) return;
       c.classList.toggle("eh-hide", activeRegion !== "All" && r.region !== activeRegion);
       c.classList.toggle("eh-dim", !!query && r.town.toLowerCase().indexOf(query) === -1);
+      if (hitEls[r.town]) hitEls[r.town].style.display = c.classList.contains("eh-hide") ? "none" : "";
     });
     $("ehReset").classList.toggle("eh-show", activeRegion !== "All");
     if (zoom) animateTo(activeRegion === "All" ? FULL : regionBox(activeRegion));
@@ -371,6 +379,8 @@
     s.innerHTML = "<span class='eh-sq' style='background:" + b.col + "'></span>" + b.label;
     $("ehLegReg").appendChild(s);
   });
+
+  window.EH = { rows: rows, byTown: byTown, pickTown: pickTown, setRegion: setRegion, band: band, pct: pct, money: money };
 
   setVB(FULL);
   renderTable();
