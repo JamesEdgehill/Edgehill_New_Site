@@ -48,7 +48,7 @@
 
   /* 2b. Stepper for rooms */
   var rooms = $('ehRooms');
-  var st = document.createElement('div'); st.className = 'eh-step';
+  var st = document.createElement('div'); st.className = 'eh-stp';
   rooms.parentNode.insertBefore(st, rooms);
   st.innerHTML = '<button type="button" aria-label="One room fewer">&minus;</button>'; st.appendChild(rooms);
   st.insertAdjacentHTML('beforeend', '<button type="button" aria-label="One room more">+</button>');
@@ -67,6 +67,21 @@
   }
   slider('ehRent', 300, 1200, 10);
   slider('ehCosts', 5, 50, 1);
+
+  /* 2d. Tap buttons for rent and costs: nothing changes unless a button is tapped on purpose */
+  function stepper(id, by, min, max) {
+    var inp = $(id), box = inp.closest('.eh-inwrap');
+    var s = document.createElement('div'); s.className = 'eh-stp eh-stp-w';
+    box.parentNode.insertBefore(s, box);
+    s.innerHTML = '<button type="button" aria-label="Less">&minus;</button>'; s.appendChild(box);
+    s.insertAdjacentHTML('beforeend', '<button type="button" aria-label="More">+</button>');
+    var b = s.querySelectorAll('button');
+    function nudge(d) { var v = (parseFloat(inp.value) || 0) + d; v = Math.min(max, Math.max(min, Math.round(v / by) * by)); inp.value = v; fire(inp); }
+    b[0].addEventListener('click', function () { nudge(-by); });
+    b[1].addEventListener('click', function () { nudge(by); });
+  }
+  stepper('ehRent', 25, 0, 5000);
+  stepper('ehCosts', 1, 0, 80);
 
   /* 4. Range picture: mid-point large, conservative to upper on one bar */
   var vals = root.querySelector('.eh-vals');
