@@ -676,3 +676,14 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .fee dd.sm{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:0}
 .fee p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
 .jsig-ph::after{display:none!important}
+/* statement: light body, bold lead line, emerald question */
+.stm-static{font-weight:300;letter-spacing:-.02em}
+.stm-static strong{font-weight:600}
+.stm-static em{font-weight:500}
+/* pull quote v2: large emerald mark, light italic-free text */
+.pq{position:relative;border-left:0;padding:30px 0 0 0;margin-top:44px;max-width:30em}
+.pq::before{content:"\201C";position:absolute;left:-4px;top:-26px;font-size:96px;line-height:1;font-weight:600;color:var(--em2);font-family:Georgia,'Times New Roman',serif}
+.pq p{margin:0;font-size:clamp(21px,2vw,28px);font-weight:300;line-height:1.4;letter-spacing:-.01em;color:var(--navy)}
+.dk .pq p,.pq.on-dk p{color:#fff}
+.pq cite{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--em)}
+.pq cite::before{content:"";width:28px;height:1.5px;background:var(--em2)}
