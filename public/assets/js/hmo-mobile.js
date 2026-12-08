@@ -74,16 +74,6 @@
   viz.innerHTML = '<p class="eh-viz-l">Mid-point value</p><p class="eh-viz-n" id="ehVizMid">£0</p><div class="eh-viz-bar"><i></i><b></b></div><div class="eh-viz-ends"><span><small>Conservative</small><em id="ehVizLo">£0</em></span><span><small>Upper</small><em id="ehVizHi">£0</em></span></div>';
   vals.insertAdjacentElement('beforebegin', viz);
 
-  /* 3. Sticky result bar on phones */
-  var bar = document.createElement('a'); bar.className = 'eh-sticky'; bar.href = '#calculator';
-  bar.innerHTML = '<span><small id="ehStT">Indicative value</small><b id="ehStV">£0</b></span><em>See range</em>';
-  document.body.appendChild(bar);
-  bar.addEventListener('click', function (e) { e.preventDefault(); root.querySelector('.eh-results').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-  var calcIn = false, resIn = false;
-  function stickyState() { bar.classList.toggle('on', phone.matches && calcIn && !resIn); }
-  new IntersectionObserver(function (e) { calcIn = e[0].isIntersecting; stickyState(); }).observe(root.querySelector('.eh-calc') || $('calculator'));
-  new IntersectionObserver(function (e) { resIn = e[0].isIntersecting; stickyState(); }, { threshold: 0.35 }).observe(root.querySelector('.eh-results'));
-
   var last = null;
   document.addEventListener('eh:calc', function (e) {
     var d = last = e.detail;
@@ -92,8 +82,6 @@
     $('ehVizHi').textContent = EH.money(d.vLo);
     var span = Math.max(1, d.vLo - d.vHi), p = (d.vMid - d.vHi) / span * 100;
     viz.querySelector('b').style.left = p + '%';
-    $('ehStT').textContent = d.town + ', mid-point';
-    $('ehStV').textContent = EH.money(d.vMid);
     if (document.activeElement !== q) q.value = label(d.town);
   });
   fire(rooms);

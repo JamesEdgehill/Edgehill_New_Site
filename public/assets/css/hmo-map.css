@@ -413,12 +413,6 @@ DELIBERATE DECISIONS. DO NOT "TIDY" THESE.
 .hmo-wrap .eh-viz-ends span+span{align-items:flex-end;text-align:right}
 .hmo-wrap .eh-viz-ends small{font-size:11.5px;color:#64748b !important}
 .hmo-wrap .eh-viz-ends em{font-style:normal;font-weight:600;font-size:15px;color:#1F2546 !important}
-/* sticky value bar (phones) */
-.eh-sticky{position:fixed;z-index:70;left:12px;right:12px;bottom:80px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:#13254A;color:#fff;text-decoration:none;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(140%);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none;font-family:'Montserrat',sans-serif}
-.eh-sticky.on{transform:none;opacity:1;pointer-events:auto}
-.eh-sticky small{display:block;font-size:11.5px;color:#9AA6C2}
-.eh-sticky b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.eh-sticky em{font-style:normal;font-size:13px;font-weight:600;color:#36B077;white-space:nowrap}
 /* map / list toggle */
 .hmo-wrap .eh-view{display:none}
 /* bottom sheet */
@@ -504,5 +498,5 @@ DELIBERATE DECISIONS. DO NOT "TIDY" THESE.
   /* 8. email form stacks */
   .hmo-wrap .eh-email-row{grid-template-columns:1fr}
 }
-@media(min-width:701px){.eh-sticky,.eh-sheet{display:none}}
-@media(prefers-reduced-motion:reduce){.eh-sticky,.eh-sheet,.hmo-wrap .eh-viz-bar b{transition:none}}
+@media(min-width:701px){.eh-sheet{display:none}}
+@media(prefers-reduced-motion:reduce){.eh-sheet,.hmo-wrap .eh-viz-bar b{transition:none}}
