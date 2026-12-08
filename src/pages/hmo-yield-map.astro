@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const sec = `<section class="eh-split">
+    <div class="eh-left">
+      <div class="eh-leftin">
+        <p class="eh-slogan">Speed. Clarity. Control.</p>
+        <h2 class="eh-h">What is your HMO worth on its rent?</h2>
+        <p class="eh-lead">Larger HMOs are often valued on the income they produce, not what the house next door sold for. Pick your town, enter the rent, and see an indicative commercial value in seconds.</p>
+        <ul class="eh-assure">
+          <li><span class="eh-dot">&#10003;</span><span>The same income method a commercial valuer uses</span></li>
+          <li><span class="eh-dot">&#10003;</span><span>Yield ranges for 93 towns across England and Wales</span></li>
+          <li><span class="eh-dot">&#10003;</span><span>Free to use, no sign-up to see your numbers</span></li>
+        </ul>
+        <div class="eh-formula">
+          <p class="eh-fl">The method</p>
+          <p class="eh-fx">Gross rent, less running costs, <b>&divide;</b> local yield = indicative value</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="eh-right" id="calculator">
+      <div class="eh-rightin">
+        <div class="eh-calc">
+          <h2>HMO valuation calculator</h2>
+          <p class="eh-csub">Change any box and the figures update.</p>
+          <div class="eh-fields">
+            <div class="eh-field eh-wide">
+              <label for="ehTown">Town or city</label>
+              <select id="ehTown"></select>
+            </div>
+            <div class="eh-field">
+              <label for="ehRooms">Lettable rooms</label>
+              <input id="ehRooms" type="number" inputmode="numeric" min="1" max="30" step="1" value="6">
+            </div>
+            <div class="eh-field">
+              <label for="ehRent">Rent per room <span class="eh-hint">(monthly)</span></label>
+              <div class="eh-inwrap"><span class="eh-pre">&pound;</span><input id="ehRent" class="eh-haspre" type="number" inputmode="numeric" min="0" step="10" value="650"></div>
+            </div>
+            <div class="eh-field eh-wide">
+              <label for="ehCosts">Running costs <span class="eh-hint">(% of gross rent: management, bills, voids, repairs)</span></label>
+              <div class="eh-inwrap"><input id="ehCosts" class="eh-hassuf" type="number" inputmode="decimal" min="0" max="80" step="1" value="23"><span class="eh-suf">%</span></div>
+            </div>
+            <button type="button" class="eh-more" id="ehMore" aria-expanded="false">+ Add purchase and works cost to see a refinance view</button>
+            <div class="eh-refi" id="ehRefi">
+              <div class="eh-field">
+                <label for="ehPrice">Purchase price</label>
+                <div class="eh-inwrap"><span class="eh-pre">&pound;</span><input id="ehPrice" class="eh-haspre" type="number" inputmode="numeric" min="0" step="1000" placeholder="250000"></div>
+              </div>
+              <div class="eh-field">
+                <label for="ehWorks">Works cost</label>
+                <div class="eh-inwrap"><span class="eh-pre">&pound;</span><input id="ehWorks" class="eh-haspre" type="number" inputmode="numeric" min="0" step="1000" placeholder="60000"></div>
+              </div>
+              <div class="eh-field">
+                <label for="ehLtv">Loan to value</label>
+                <div class="eh-inwrap"><input id="ehLtv" class="eh-hassuf" type="number" inputmode="numeric" min="0" max="85" step="1" value="75"><span class="eh-suf">%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eh-results" aria-live="polite">
+            <div class="eh-rtop">
+              <span class="eh-rl" id="ehRTitle">Indicative value</span>
+              <span class="eh-rnet">Net rent <b id="ehNet">&pound;0</b> a year</span>
+            </div>
+            <div class="eh-vals">
+              <div class="eh-val"><div class="eh-vl">Conservative</div><div class="eh-vn" id="ehVHigh">&pound;0</div><div class="eh-vy" id="ehYHigh">at 0%</div></div>
+              <div class="eh-val eh-mid"><div class="eh-vl">Mid-point</div><div class="eh-vn" id="ehVMid">&pound;0</div><div class="eh-vy" id="ehYMid">at 0%</div></div>
+              <div class="eh-val"><div class="eh-vl">Upper</div><div class="eh-vn" id="ehVLow">&pound;0</div><div class="eh-vy" id="ehYLow">at 0%</div></div>
+            </div>
+            <div class="eh-refiout" id="ehRefiOut">
+              <div class="eh-ro"><div class="eh-vl">Loan at <span id="ehLtvLbl">75</span>% (mid)</div><div class="eh-vn" id="ehLoan">&pound;0</div></div>
+              <div class="eh-ro"><div class="eh-vl">Uplift over cost</div><div class="eh-vn" id="ehUplift">&pound;0</div></div>
+              <div class="eh-ro"><div class="eh-vl" id="ehLeftLbl">Cash left in</div><div class="eh-vn" id="ehLeft">&pound;0</div></div>
+            </div>
+            <p class="eh-calcnote">Illustrative only. Not a valuation or an offer of finance. A lender relies on a RICS valuation, and many only value on income for larger HMOs, often 6 or 7 bedrooms and up. Refinance view ignores fees, interest and stamp duty.</p>
+            <a class="eh-calccta" href="/contact?type=hmo-mortgages" id="ehCalcCta">Get a broker to check these numbers</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="eh-accent"></div>
+
+  <section class="eh-mapsec" id="yieldmap">
+    <div class="eh-in">
+      <p class="eh-kicker">HMO yield map</p>
+      <h2 class="eh-sech2">Where HMO yields sit across England and Wales</h2>
+      <p class="eh-secsub">Regions are shaded by their average yield, and each dot is a town. Higher yield means more rent for each pound of value. Click a region to zoom in, or click a town or a row to run it through the calculator.</p>
+
+      <div class="eh-filters" id="ehFilters" role="group" aria-label="Filter by region"></div>
+
+      <div class="eh-mapgrid">
+        <div>
+          <div class="eh-mapbox">
+            <div class="eh-mapstage" id="ehStage">
+              <button type="button" class="eh-reset" id="ehReset">&larr; All of England and Wales</button>
+              <svg id="ehSvg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of England and Wales. Regions shaded by average HMO yield, towns shown as dots by mid-point yield. The same data is in the table."></svg>
+              <div class="eh-tip" id="ehTip"></div>
+            </div>
+            <div class="eh-legend">
+              <div class="eh-lrow" id="ehLegTown"><span class="eh-lt">Town mid yield</span></div>
+              <div class="eh-lrow" id="ehLegReg"><span class="eh-lt">Region average</span></div>
+            </div>
+          </div>
+          <p class="eh-asof">Indicative HMO yield ranges from Edgehill's own benchmark, as at September 2026. Ranges move with local demand, licensing and room standards. Not a valuation.</p>
+          <p class="eh-attr">Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data &copy; Crown copyright and database right.</p>
+        </div>
+
+        <div class="eh-tablebox">
+          <div class="eh-tsearch"><input id="ehSearch" type="search" placeholder="Search a town" aria-label="Search a town"></div>
+          <div class="eh-tscroll">
+            <table class="eh-table" id="ehTable">
+              <thead><tr>
+                <th data-k="0">Town</th>
+                <th data-k="1" class="eh-regh">Region</th>
+                <th data-k="2" class="eh-num">Range</th>
+                <th data-k="4" class="eh-num">Mid</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="eh-tcount" id="ehCount"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  `;
+---
+<Base title="HMO yield map and valuation calculator" description="Free HMO yield map for 93 towns across England and Wales, with a calculator that gives an indicative income-based value for your HMO. From Edgehill Property Finance.">
+  <link rel="stylesheet" href="/assets/css/hmo-map.css?v=1" slot="head" />
+  <PageHead title="HMO yield map." lead="Yield ranges for 93 towns across England and Wales, and a calculator that turns your room rents into an indicative value. A sense-check before you offer, not a valuation." crumbs={[['Investor toolkit', '/calculators']]} />
+  <div class="eh hmo-wrap" set:html={sec} />
+  <section class="sec"><div class="w two">
+    <div><span class="lab">Next</span><h2 class="h2" style="max-width:11em">Got an HMO deal?</h2>
+      <p class="big mut" style="margin-top:22px;max-width:28em">Send us the town, the rooms and the rents. We will tell you straight how lenders are likely to look at it, and which route fits: bridge and convert, or straight onto an HMO mortgage.</p>
+      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn b1" href="/contact?type=hmo-mortgages">Get your deal looked at <i>&rarr;</i></a><a class="btn b3" href="/finance-timelines#hmo">See the HMO timeline</a></div></div>
+    <div class="tlx-note">
+      <p><b>Good to know</b></p>
+      <ul>
+        <li>Every figure here is illustrative. It is not a valuation or an offer of finance. A lender relies on its own RICS valuation.</li>
+        <li>Many lenders only value an HMO on its income once it is larger, often 6 or 7 bedrooms and up.</li>
+        <li>Yield ranges are Edgehill's own benchmark, as at September 2026, and move with local demand, licensing and room standards.</li>
+        <li>Your property may be repossessed if you do not keep up repayments on a mortgage or any other debt secured on it.</li>
+      </ul>
+    </div>
+  </div></section>
+  <script is:inline src="/assets/js/hmo-map.js?v=1" defer></script>
+</Base>

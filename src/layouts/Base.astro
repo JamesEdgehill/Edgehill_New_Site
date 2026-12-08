@@ -25,6 +25,7 @@ const FUND = [
 ].map((g) => ({ h: g.h, items: g.s.map((s) => ({ href: `/products/${s}`, t: bySlug[s].name })) }));
 const KIT = [
   { href: '/calculators', t: 'Deal calculators', d: 'Bridging, development, buy-to-let, stamp duty and BRR' },
+  { href: '/hmo-yield-map', t: 'HMO yield map', d: 'Indicative HMO values for 93 towns' },
   { href: '/finance-timelines', t: 'Finance timelines', d: 'How a deal runs, stage by stage' },
   { href: '/guides', t: 'Investor guides', d: 'How each type of finance works in practice' },
   { href: '/faq', t: 'Questions answered', d: 'The things investors ask us most' },
@@ -89,6 +90,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   </script>
   <script src={`/assets/js/site.js?v=${v}`} defer></script>
   <ClientRouter fallback="animate" />
+  <slot name="head" />
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">

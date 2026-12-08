@@ -1,0 +1,369 @@
+ tag,
+marked "V4 GRADIENT BRANDING". Delete that block to get V3's look back.
+================================================================================
+Paste into a GHL funnel step as a Custom Code / HTML element.
+Set the section to FULL WIDTH and remove ALL section padding.
+
+HOW THIS DIFFERS FROM THE MASTER
+  The master leads with the enquiry form. This page is a lead magnet, so it
+  leads with the calculator and moves the form into its own section after the
+  map. Top bar, compliance strip, fees, reviews, closing CTA, fallback link and
+  footer are the master's, unchanged.
+
+TO FINISH
+  SURVEY ID   1ZTuS3oMHNB4peBXtUou, set by James 16 Oct 2026 (was TiRDlolUZwQDFmWu6GEY). Form sits at the
+              bottom of the page (#enquiry); every CTA scrolls to it.
+  UTM         None on the form since V6. Track the source in GHL instead.
+
+UPDATING THE YIELD DATA
+  Everything comes from the EH_YIELDS array near the bottom of this file.
+  One row per town: [town, region, low %, high %, lat, lng].
+  Change the numbers there and the map, table and calculator all follow.
+  Keep it in step with 2026_09_23_HMO_YieldCalculator_V1.xlsx.
+  Update the "as at" date in the map section when you do.
+
+BEFORE THIS PAGE GOES LIVE
+  [ ] Survey reordered: deal questions first, contact last.
+  [ ] Conversion event fires on survey COMPLETION, not page view.
+  [ ] Test in GHL preview: calculator, map and table all need the inline <script>.
+      If GHL strips it, nothing interactive runs. Fix before publishing.
+  [ ] Source for the yield benchmark recorded. Beneficial will ask where the
+      figures come from. "Internal research" needs something behind it.
+  [ ] Open Graph title, description and share image set in GHL funnel settings.
+  [ ] Beneficial sign-off. This page is a financial promotion and shows figures.
+
+DELIBERATE DECISIONS. DO NOT "TIDY" THESE.
+  Three values, not one      Showing only the low-yield value anchors people on
+                             the highest number. Mid is the headline, the range
+                             sits either side of it.
+  "Indicative" everywhere    Every figure is illustrative. A lender relies on a
+                             RICS valuation. Removing the caveats breaks the
+                             financial promotion rules.
+  Map is built into the page V2 drops Leaflet and CARTO tiles. No API key, no
+                             third-party map service, no commercial licence issue.
+                             Region outlines are ONS generalised boundaries (NUTS1),
+                             Open Government Licence v3.0, projected to British
+                             National Grid. The attribution line under the map is
+                             a licence condition. Keep it.
+  !important on text colours GHL's theme overrides paragraph colours (master rule).
+================================================================================
+-->
+<style>
+  
+
+  html:has(.eh) { scroll-behavior: smooth; }
+  .eh * { box-sizing: border-box; margin: 0; padding: 0; }
+  .eh {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #ffffff; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; color: #1a1a2e !important;
+  }
+  .eh-in { max-width: 1260px; margin: 0 auto; padding: 0 36px; width: 100%; }
+  .eh h1, .eh h2, .eh h3, .eh .eh-mont { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-weight: 700; }
+
+  /* COMPLIANCE STRIP + TOP BAR (master) */
+  .eh-strip { background: #f4f6f9; border-bottom: 1px solid #e7ebf1; padding: 7px 20px; }
+  .eh-strip p { font-size: 10.5px; color: #8a93a5 !important; text-align: center; line-height: 1.45; }
+  .eh-top { background: #13254A; padding: 15px 0; }
+  .eh-top .eh-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .eh-wordmark { display: flex; align-items: center; gap: 13px; }
+  .eh-logobox { height: 46px; width: 46px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .eh-logobox img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+  .eh-wm-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .eh-wm-name { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 19px; color: #ffffff !important; letter-spacing: 1.8px; }
+  .eh-wm-sub { font-weight: 500; font-size: 9.5px; color: #ffffff !important; letter-spacing: 3.2px; margin-top: 3px; }
+  .eh-toplink { font-size: 14px; font-weight: 600; color: #ffffff !important; text-decoration: none; border-bottom: 1px solid rgba(54,176,119,0.75); padding-bottom: 2px; }
+
+  /* HERO: copy left, calculator right */
+  .eh-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); }
+  .eh-left  { background: #1F2546; display: flex; justify-content: flex-end; padding: 62px 52px 54px 36px; }
+  .eh-right { background: #eaeff6; display: flex; justify-content: flex-start; padding: 48px 36px 48px 44px; scroll-margin-top: 16px; }
+  .eh-leftin { max-width: 540px; width: 100%; }
+  .eh-rightin { max-width: 600px; width: 100%; }
+  .eh-slogan { font-family: 'Montserrat', Arial, sans-serif; font-weight: 400; font-size: 16px; letter-spacing: 2.4px; color: #36B077 !important; margin-bottom: 16px; }
+  .eh-left h1 { font-size: 44px; line-height: 1.08; color: #ffffff !important; letter-spacing: -1.2px; margin-bottom: 20px; }
+  .eh-lead { font-size: 17.5px; color: #c9d0e4 !important; margin-bottom: 28px; }
+  .eh-assure { list-style: none; margin-bottom: 30px; }
+  .eh-assure li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 13px; font-size: 15.5px; color: #e6eaf4 !important; }
+  .eh-dot { flex: 0 0 21px; height: 21px; border-radius: 11px; background: #36B077; color: #10381f !important; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .eh-formula { border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 16px 18px; }
+  .eh-formula .eh-fl { font-size: 10px; font-weight: 700; letter-spacing: 1.9px; color: #7d8bb4 !important; text-transform: uppercase; margin-bottom: 6px; }
+  .eh-formula .eh-fx { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 15.5px; color: #ffffff !important; }
+  .eh-formula .eh-fx b { color: #36B077 !important; font-weight: 700; }
+
+  /* CALCULATOR */
+  .eh-calc { background: #ffffff; border: 1px solid #d7dfeb; border-radius: 14px; padding: 26px 26px 22px; box-shadow: 0 10px 30px rgba(10,22,48,0.08); }
+  .eh-calc h2 { font-size: 22px; color: #1F2546 !important; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .eh-calc .eh-csub { font-size: 14px; color: #64748b !important; margin-bottom: 18px; }
+  .eh-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .eh-field { display: flex; flex-direction: column; min-width: 0; }
+  .eh-field.eh-wide { grid-column: 1 / -1; }
+  .eh-field label { font-size: 12.5px; font-weight: 600; color: #1F2546 !important; margin-bottom: 5px; }
+  .eh-field .eh-hint { font-weight: 400; color: #8a93a5 !important; }
+  .eh-inwrap { position: relative; }
+  .eh-inwrap span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; color: #8a93a5 !important; pointer-events: none; }
+  .eh-inwrap .eh-pre { left: 12px; }
+  .eh-inwrap .eh-suf { right: 12px; }
+  .eh-field input, .eh-field select {
+    width: 100%; height: 44px; border: 1px solid #cfd8e6; border-radius: 8px; background: #f8fafc;
+    font-family: 'Montserrat', Arial, sans-serif; font-size: 15px; color: #1a1a2e !important; padding: 0 12px; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  .eh-field select { background-image: linear-gradient(45deg, transparent 50%, #2B476A 50%), linear-gradient(135deg, #2B476A 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+  .eh-field input.eh-haspre { padding-left: 26px; }
+  .eh-field input.eh-hassuf { padding-right: 30px; }
+  .eh-field input:focus, .eh-field select:focus { border-color: #2B476A; box-shadow: 0 0 0 3px rgba(43,71,106,0.18); background: #ffffff; }
+  .eh-more { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: #2B476A !important; background: none; border: 0; cursor: pointer; text-align: left; padding: 2px 0; font-family: 'Montserrat', Arial, sans-serif; }
+  .eh-refi { grid-column: 1 / -1; display: none; grid-template-columns: 1fr 1fr 1fr; gap: 12px 14px; }
+  .eh-refi.eh-open { display: grid; }
+
+  .eh-results { margin-top: 20px; padding-top: 18px; border-top: 1px solid #e7ebf1; }
+  .eh-rtop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .eh-rtop .eh-rl { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #2B476A !important; text-transform: uppercase; }
+  .eh-rtop .eh-rnet { font-size: 13.5px; color: #64748b !important; }
+  .eh-rtop .eh-rnet b { color: #1a1a2e !important; }
+  .eh-vals { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; align-items: stretch; }
+  .eh-val { background: #f6f8fb; border: 1px solid #e7ebf1; border-radius: 10px; padding: 12px 12px 11px; text-align: center; }
+  .eh-val .eh-vl { font-size: 11.5px; font-weight: 600; color: #64748b !important; }
+  .eh-val .eh-vn { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 19px; color: #1F2546 !important; line-height: 1.25; margin-top: 2px; }
+  .eh-val .eh-vy { font-size: 11.5px; color: #8a93a5 !important; }
+  .eh-val.eh-mid { background: #1F2546; border-color: #1F2546; }
+  .eh-val.eh-mid .eh-vl { color: #c9d0e4 !important; }
+  .eh-val.eh-mid .eh-vn { font-size: 25px; color: #ffffff !important; }
+  .eh-val.eh-mid .eh-vy { color: #36B077 !important; }
+  .eh-refiout { display: none; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .eh-refiout.eh-open { display: grid; }
+  .eh-ro { border: 1px dashed #cfd8e6; border-radius: 10px; padding: 9px 10px; text-align: center; }
+  .eh-ro .eh-vl { font-size: 11px; font-weight: 600; color: #64748b !important; }
+  .eh-ro .eh-vn { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 16px; color: #1a1a2e !important; }
+  .eh-calcnote { font-size: 11.5px; line-height: 1.5; color: #8a93a5 !important; margin-top: 12px; }
+  .eh-calccta { display: block; text-align: center; margin-top: 14px; background: #36B077; color: #ffffff !important; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; padding: 13px 18px; border-radius: 8px; }
+
+  .eh-accent { background: #36B077; height: 4px; }
+
+  /* SECTION HEADS (master) */
+  .eh-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.9px; color: #2B476A !important; text-transform: uppercase; margin-bottom: 8px; }
+  .eh-sech2 { font-size: 30px; color: #1F2546 !important; letter-spacing: -0.6px; margin-bottom: 8px; }
+  .eh-secsub { font-size: 15.5px; color: #64748b !important; max-width: 720px; }
+
+  /* MAP + TABLE */
+  .eh-mapsec { padding: 58px 0 60px; background: #ffffff; }
+  .eh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
+  .eh-chip { font-family: 'Montserrat', Arial, sans-serif; font-size: 13px; font-weight: 500; color: #1F2546 !important; background: #f6f8fb; border: 1px solid #d7dfeb; border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+  .eh-chip:hover { border-color: #2B476A; }
+  .eh-chip.eh-on { background: #1F2546; border-color: #1F2546; color: #ffffff !important; }
+  .eh-mapgrid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 22px; align-items: start; }
+  .eh-mapbox { border: 1px solid #e7ebf1; border-radius: 12px; overflow: hidden; background: #ffffff; position: relative; }
+  .eh-mapstage { position: relative; background: #eef3f9; aspect-ratio: 1327 / 1639; width: 100%; }
+  .eh-mapstage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .eh-rg { stroke: #ffffff; stroke-width: 1.4; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 0.25s ease, opacity 0.35s ease; }
+  .eh-rg:hover, .eh-rg.eh-hov { stroke: #1F2546; stroke-width: 2; }
+  .eh-rg.eh-dim { opacity: 0.32; }
+  .eh-lbl { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; fill: #1F2546; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-linejoin: round; pointer-events: none; letter-spacing: 0.06em; transition: opacity 0.35s ease; }
+  .eh-lbl .eh-lblv { font-weight: 600; fill: #2B476A; }
+  .eh-lbl.eh-dim { opacity: 0; }
+  .eh-dotc { cursor: pointer; stroke: #ffffff; vector-effect: non-scaling-stroke; transition: opacity 0.3s ease; }
+  .eh-dotc.eh-dim { opacity: 0.12; pointer-events: none; }
+  .eh-dotc.eh-hide { display: none; }
+  .eh-selring { fill: none; stroke: #1F2546; vector-effect: non-scaling-stroke; stroke-width: 2.5; pointer-events: none; }
+  .eh-tip { position: absolute; z-index: 5; pointer-events: none; background: #ffffff; border: 1px solid #d7dfeb; border-radius: 8px; box-shadow: 0 8px 22px rgba(10,22,48,0.16); padding: 8px 11px; min-width: 150px; opacity: 0; transform: translate(-50%, calc(-100% - 14px)); }
+  .eh-tip.eh-show { opacity: 1; }
+  .eh-tip b { display: block; font-family: 'Montserrat', Arial, sans-serif; font-size: 13.5px; color: #1F2546 !important; }
+  .eh-tip span { display: block; font-size: 12.5px; color: #64748b !important; line-height: 1.45; }
+  .eh-tip em { display: block; font-style: normal; font-size: 11.5px; font-weight: 600; color: #22a454 !important; margin-top: 3px; }
+  .eh-reset { position: absolute; top: 12px; left: 12px; z-index: 4; display: none; font-family: 'Montserrat', Arial, sans-serif; font-size: 12.5px; font-weight: 600; color: #1F2546 !important; background: #ffffff; border: 1px solid #d7dfeb; border-radius: 18px; padding: 6px 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(10,22,48,0.10); }
+  .eh-reset.eh-show { display: block; }
+  .eh-legend { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-top: 1px solid #e7ebf1; background: #ffffff; }
+  .eh-lrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .eh-legend .eh-lt { font-size: 12px; font-weight: 700; color: #1F2546 !important; min-width: 118px; }
+  .eh-legend .eh-li { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #64748b !important; }
+  .eh-legend .eh-sw { width: 12px; height: 12px; border-radius: 6px; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cfd8e6; display: inline-block; }
+  .eh-legend .eh-sq { width: 16px; height: 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px rgba(49,56,87,0.08); }
+  .eh-asof { font-size: 12px; color: #8a93a5 !important; margin-top: 10px; }
+  .eh-attr { font-size: 11px; color: #a3adc2 !important; margin-top: 4px; }
+
+  .eh-tablebox { border: 1px solid #e7ebf1; border-radius: 12px; overflow: hidden; background: #ffffff; }
+  .eh-tsearch { padding: 12px; border-bottom: 1px solid #e7ebf1; background: #f8fafc; }
+  .eh-tsearch input { width: 100%; height: 40px; border: 1px solid #cfd8e6; border-radius: 8px; padding: 0 12px; font-size: 14.5px; font-family: 'Montserrat', Arial, sans-serif; color: #1a1a2e !important; outline: none; background: #ffffff; }
+  .eh-tsearch input:focus { border-color: #2B476A; }
+  .eh-tscroll { max-height: 690px; overflow-y: auto; }
+  .eh-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .eh-table th { position: sticky; top: 0; background: #1F2546; color: #ffffff !important; font-size: 12px; font-weight: 600; text-align: left; padding: 10px 12px; cursor: pointer; user-select: none; white-space: nowrap; z-index: 1; }
+  .eh-table th.eh-num, .eh-table td.eh-num { text-align: right; }
+  .eh-table th .eh-arr { color: #36B077 !important; margin-left: 3px; }
+  .eh-table td { padding: 9px 12px; border-bottom: 1px solid #eef2f7; color: #1a1a2e !important; }
+  .eh-table td.eh-reg { color: #64748b !important; font-size: 13px; }
+  .eh-table tr.eh-row { cursor: pointer; }
+  .eh-table tr.eh-row:hover td, .eh-table tr.eh-row.eh-sel td { background: #eaeff6; }
+  .eh-table td .eh-pill { display: inline-block; min-width: 54px; text-align: center; border-radius: 12px; padding: 1px 8px; font-weight: 600; font-size: 13px; }
+  .eh-tcount { font-size: 12px; color: #8a93a5 !important; padding: 9px 12px; border-top: 1px solid #e7ebf1; background: #f8fafc; }
+
+  /* STEPS (master) */
+  .eh-steps { padding: 58px 0 62px; background: #f6f8fb; }
+  .eh-grid3 { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+  .eh-step { flex: 1 1 270px; min-width: 0; background: #ffffff; border-radius: 12px; border: 1px solid #e7ebf1; border-top: 3px solid #2B476A; padding: 24px 26px 26px; }
+  .eh-step:nth-child(1) { border-top-color: #1F2546; }
+  .eh-step:nth-child(3) { border-top-color: #36B077; }
+  .eh-step .eh-num { font-size: 11px; font-weight: 800; color: #a3adc2 !important; letter-spacing: 1.3px; margin-bottom: 9px; }
+  .eh-step strong { display: block; font-size: 17.5px; color: #1a1a2e !important; margin-bottom: 8px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; }
+  .eh-step p { font-size: 15px; color: #64748b !important; }
+
+  /* ENQUIRY (master form rules: tinted panel, no card, no padding on .eh-form) */
+  .eh-enq { background: #eaeff6; padding: 58px 0 60px; scroll-margin-top: 16px; }
+  .eh-enqgrid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 48px; align-items: start; }
+  .eh-enq h2 { font-size: 30px; color: #1F2546 !important; letter-spacing: -0.6px; margin-bottom: 10px; }
+  .eh-enq .eh-enqp { font-size: 16px; color: #475569 !important; margin-bottom: 20px; }
+  .eh-enq ul { list-style: none; }
+  .eh-enq li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; font-size: 15px; color: #1a1a2e !important; }
+  .eh-broker { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #d7dfeb; }
+  .eh-broker img { width: 54px; height: 54px; border-radius: 27px; display: block; object-fit: cover; border: 2px solid #ffffff; flex: 0 0 auto; }
+  .eh-broker .eh-bwho { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 15.5px; color: #1F2546 !important; }
+  .eh-broker .eh-brole { font-size: 13px; color: #64748b !important; margin-top: 1px; }
+  .eh-brokers { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #d7dfeb; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .eh-brokers .eh-bhead { grid-column: 1 / -1; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #2B476A !important; }
+  .eh-brokers .eh-broker { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  @media (max-width: 520px) { .eh-brokers { grid-template-columns: 1fr; } }
+  .eh-form { width: 100%; margin: 0 auto; }
+  .eh-form iframe { display: block; width: 100%; min-height: 180px; border: 0; margin: 0 auto; }
+
+  .eh-midcta { background: #f6f8fb; padding: 0 0 58px; }
+  .eh-midcta .eh-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+  .eh-midcta .eh-in > div { flex: 1 1 420px; }
+  .eh-midcta h2 { font-size: 24px; color: #1F2546 !important; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .eh-midcta p { font-size: 15.5px; color: #64748b !important; }
+  .eh-midcta .eh-in { background: #ffffff; border: 1px solid #e7ebf1; border-radius: 14px; padding-top: 26px; padding-bottom: 26px; max-width: 1188px; }
+  /* FEES, REVIEWS, CTA, ALT, FOOTER (master) */
+  .eh-fees { padding: 58px 0 62px; background: #ffffff; }
+  .eh-fgrid { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
+  .eh-fee { flex: 1 1 260px; min-width: 0; background: #f8fafc; border-radius: 12px; padding: 22px 24px 24px; border: 1px solid #e7ebf1; }
+  .eh-fee strong { display: block; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 16.5px; color: #1F2546 !important; margin-bottom: 8px; }
+  .eh-fee p { font-size: 14.5px; color: #64748b !important; }
+  .eh-rev { background: #f6f8fb; padding: 58px 0 64px; }
+  .eh-score { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 24px 0 30px; padding: 18px 22px; background: #ffffff; border: 1px solid #e7ebf1; border-radius: 10px; }
+  .eh-num2 { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 20px; color: #1F2546 !important; line-height: 1.2; }
+  .eh-stars { font-size: 22px; color: #36B077 !important; letter-spacing: 2px; }
+  .eh-score .eh-meta { font-size: 14px; color: #64748b !important; }
+  .eh-score .eh-meta a { color: #2B476A !important; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(43,71,106,0.35); }
+  .eh-quotes { display: flex; flex-wrap: wrap; gap: 22px; }
+  .eh-q { flex: 1 1 280px; min-width: 0; background: #ffffff; border: 1px solid #e7ebf1; border-radius: 12px; padding: 24px 24px 22px; display: flex; flex-direction: column; }
+  .eh-qstars { font-size: 14px; color: #36B077 !important; letter-spacing: 2px; margin-bottom: 12px; }
+  .eh-q strong { display: block; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 16px; color: #1a1a2e !important; margin-bottom: 10px; line-height: 1.35; }
+  .eh-q p { font-size: 14.5px; color: #64748b !important; margin-bottom: 16px; }
+  .eh-qwho { margin-top: auto; font-size: 13px; color: #a3adc2 !important; }
+  .eh-cta { background: #1F2546; padding: 52px 0 54px; }
+  .eh-cta .eh-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; }
+  .eh-cta h2 { font-size: 29px; color: #ffffff !important; letter-spacing: -0.6px; margin-bottom: 8px; max-width: 620px; }
+  .eh-cta p { font-size: 16px; color: #c9d0e4 !important; max-width: 560px; }
+  .eh-btn { display: inline-block; background: #36B077; color: #ffffff !important; font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; padding: 16px 34px; border-radius: 8px; white-space: nowrap; box-shadow: 0 8px 22px rgba(54,176,119,0.24); }
+  .eh-alt { background: #13254A; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  .eh-alt .eh-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; text-align: center; }
+  .eh-alt p { font-size: 14.5px; color: #8a97bd !important; }
+  .eh-alt a { color: #ffffff !important; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(54,176,119,0.75); padding-bottom: 2px; }
+  .eh-foot { background: #13254A; padding: 34px 0 40px; }
+  .eh-foot p { font-size: 12px; line-height: 1.75; color: #8a93a5 !important; margin-bottom: 11px; max-width: 1000px; }
+  .eh-foot a { color: #8a97bd !important; }
+  .eh-foot .eh-last { margin-bottom: 0; color: #6b7796 !important; }
+
+  @media (max-width: 980px) {
+    .eh-in { padding: 0 16px; }
+    .eh-split { grid-template-columns: 1fr; }
+    .eh-left { padding: 34px 16px 30px; justify-content: flex-start; }
+    .eh-right { padding: 24px 12px 30px; justify-content: center; }
+    .eh-left h1 { font-size: 31px; letter-spacing: -0.6px; }
+    .eh-slogan { font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+    .eh-lead { font-size: 16px; margin-bottom: 22px; }
+    .eh-calc { padding: 20px 16px 18px; }
+    .eh-mapgrid, .eh-enqgrid { grid-template-columns: 1fr; }
+    .eh-enqgrid { gap: 26px; }
+    .eh-tscroll { max-height: 440px; }
+    .eh-mapsec, .eh-steps, .eh-enq, .eh-fees, .eh-rev { padding: 42px 0 46px; }
+    .eh-sech2, .eh-enq h2 { font-size: 24px; }
+    .eh-cta { padding: 40px 0 42px; }
+    .eh-cta h2 { font-size: 23px; }
+    .eh-midcta { padding: 0 0 42px; }
+    .eh-midcta .eh-in { border-radius: 0; }
+    .eh-midcta h2 { font-size: 21px; }
+    .eh-btn { width: 100%; text-align: center; }
+    .eh-top .eh-in { justify-content: center; }
+    .eh-toplink { display: none; }
+  }
+  @media (max-width: 520px) {
+    .eh-fields { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .eh-refi { grid-template-columns: 1fr 1fr; }
+    .eh-refi .eh-field:last-child { grid-column: 1 / -1; }
+    .eh-vals { grid-template-columns: 1fr 1fr; }
+    .eh-val.eh-mid { grid-column: 1 / -1; order: -1; }
+    .eh-refiout { grid-template-columns: 1fr 1fr; }
+    .eh-refiout .eh-ro:last-child { grid-column: 1 / -1; }
+    .eh-table td.eh-reg, .eh-table th.eh-regh { display: none; }
+  }
+
+  /* ================= V4 GRADIENT BRANDING (5 Oct 2026) =================
+     Overrides only. Brand colours: navy #1F2546, mid-blue #2B476A, green #36B077,
+     deep navy #13254A. Web pages only, never emails (Outlook cannot render). */
+
+  /* Full-width breakout: no white bands either side in GHL */
+  
+
+  /* Top bar and compliance strip */
+  .eh-strip { background: linear-gradient(90deg, #f4f6f9 0%, #eef2f8 100%); }
+  .eh-top { background: linear-gradient(90deg, #13254A 0%, #1F2546 60%, #1F3A5C 100%); }
+
+  /* Hero */
+  .eh-left {
+    background:
+      radial-gradient(ellipse at 15% 110%, rgba(54,176,119,0.20) 0%, rgba(54,176,119,0) 55%),
+      radial-gradient(ellipse at 100% 0%, rgba(43,71,106,0.55) 0%, rgba(43,71,106,0) 60%),
+      linear-gradient(135deg, #13254A 0%, #1F2546 55%, #1F3A5C 100%);
+  }
+  .eh-right { background: linear-gradient(160deg, #f1f5fb 0%, #e3eaf5 55%, #d6e0f0 100%); }
+  .eh-formula { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%); }
+
+  /* Calculator */
+  .eh-calc { border-color: #d0d9e8; box-shadow: 0 18px 44px rgba(10,22,48,0.14); position: relative; overflow: hidden; }
+  .eh-calc::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #1F2546 0%, #2B476A 50%, #36B077 100%); }
+  .eh-val.eh-mid { background: linear-gradient(135deg, #1F2546 0%, #2B476A 100%); border-color: transparent; }
+  .eh-calccta, .eh-btn { background: linear-gradient(135deg, #36B077 0%, #108257 100%); box-shadow: 0 10px 24px rgba(54,176,119,0.28); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .eh-calccta:hover, .eh-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(54,176,119,0.34); }
+
+  /* Accent rule */
+  .eh-accent { height: 5px; background: linear-gradient(90deg, #36B077 0%, #2B476A 50%, #1F2546 100%); }
+
+  /* Map and table */
+  .eh-mapsec { background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%); }
+  .eh-mapstage { background: linear-gradient(180deg, #f2f6fb 0%, #e6edf6 100%); }
+  .eh-chip.eh-on { background: linear-gradient(135deg, #1F2546 0%, #2B476A 100%); border-color: transparent; }
+  .eh-table th { background: linear-gradient(90deg, #1F2546 0%, #1F3A5C 100%); }
+
+  /* Steps: gradient top edge on each card */
+  .eh-steps { background: linear-gradient(180deg, #f5f8fc 0%, #eaf0f8 100%); }
+  .eh-step { border-top: 1px solid #e7ebf1; position: relative; overflow: hidden; box-shadow: 0 6px 18px rgba(10,22,48,0.05); }
+  .eh-step::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #1F2546 0%, #2B476A 100%); }
+  .eh-step:nth-child(2)::before { background: linear-gradient(90deg, #2B476A 0%, #36B077 100%); }
+  .eh-step:nth-child(3)::before { background: linear-gradient(90deg, #36B077 0%, #108257 100%); }
+
+  /* Mid CTA card */
+  .eh-midcta { background: linear-gradient(180deg, #eaf0f8 0%, #f6f8fb 100%); }
+  .eh-midcta .eh-in { background: linear-gradient(135deg, #ffffff 0%, #f1f5fb 100%); box-shadow: 0 10px 28px rgba(10,22,48,0.07); }
+
+  /* Fees and reviews */
+  .eh-fees { background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%); }
+  .eh-fee { background: linear-gradient(160deg, #f8fafc 0%, #eef3f9 100%); }
+  .eh-rev { background: linear-gradient(180deg, #f6f8fb 0%, #eaf0f8 100%); }
+
+  /* Enquiry panel: still tinted, never white (master form rule) */
+  .eh-enq { background: linear-gradient(160deg, #eef2f8 0%, #e1e9f4 100%); }
+
+  /* Closing CTA, fallback link, footer */
+  .eh-cta {
+    background:
+      radial-gradient(ellipse at 90% 120%, rgba(54,176,119,0.18) 0%, rgba(54,176,119,0) 55%),
+      linear-gradient(135deg, #13254A 0%, #1F2546 55%, #1F3A5C 100%);
+  }
+  .eh-alt { background: #13254A; }
+  .eh-foot { background: linear-gradient(180deg, #13254A 0%, #151a2c 100%); }
+  /* ================= END V4 GRADIENT BRANDING ================= */
+/* site integration */
+.hmo-wrap{font-family:'Montserrat',system-ui,sans-serif}
+.hmo-wrap .eh-h{font-family:'Montserrat',sans-serif;font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.02em;color:#fff !important;margin:10px 0 14px}
+.hmo-wrap .eh-slogan{display:none}
