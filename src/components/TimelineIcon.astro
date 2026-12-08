@@ -1,0 +1,17 @@
+---
+// Line icons for the finance timelines. Every path uses pathLength=1 so CSS can draw it in.
+interface Props { name: string }
+const { name } = Astro.props;
+const P: Record<string, string[]> = {
+  find: ['M18 62 L52 34 L86 62', 'M26 56 V92 H78 V56', 'M44 92 V72 H60 V92', 'M100 80 A16 16 0 1 1 68 80 A16 16 0 1 1 100 80', 'M96 92 L108 104'],
+  plan: ['M32 16 H74 L90 32 V104 H32 Z', 'M74 16 V32 H90', 'M44 48 H78', 'M44 60 H70', 'M46 82 L56 92 L78 70'],
+  check: ['M60 22 V100', 'M40 100 H80', 'M26 34 H94', 'M26 34 L14 64 H38 Z', 'M94 34 L82 64 H106 Z', 'M64 22 A4 4 0 1 1 56 22 A4 4 0 1 1 64 22'],
+  key: ['M58 60 A18 18 0 1 1 22 60 A18 18 0 1 1 58 60', 'M46 60 A6 6 0 1 1 34 60 A6 6 0 1 1 46 60', 'M58 60 H104', 'M90 60 V74', 'M100 60 V70'],
+  build: ['M18 62 L50 36 L82 62', 'M26 56 V96 H74 V56', 'M92 34 V96', 'M106 34 V96', 'M92 50 H106', 'M92 72 H106', 'M38 86 L50 74 L60 82 L70 70', 'M63 70 H70 V77'],
+  exit: ['M8 66 L28 50 L48 66', 'M14 62 V90 H42 V62', 'M54 72 H76', 'M70 66 L76 72 L70 78', 'M84 54 L98 44 L112 54', 'M86 58 H110', 'M90 60 V86', 'M98 60 V86', 'M106 60 V86', 'M84 90 H112'],
+};
+const paths = P[name] || [];
+---
+<svg class="tli" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {paths.map((d, i) => <path d={d} pathLength="1" style={`--k:${i}`} />)}
+</svg>

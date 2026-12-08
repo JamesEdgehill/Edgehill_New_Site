@@ -27,7 +27,7 @@ const svc = { '@context': 'https://schema.org', '@type': 'Service', name: p.name
     <div class="sub"><span class="lab">Who it's for</span><div class="uses">{p.who.map(([a, b]) => <div><b>{a}</b><span>{b}</span></div>)}</div></div>
 
     <div class="sub"><span class="lab">How it works</span>
-      <ol class="hw">{p.how.map(([a, b], n) => <li class="rv"><span class="stn" style={`--s:${16 + n * 6}px;--c:${STONES[Math.min(6, n * 2)]}`}></span><div><b>{a}</b><span>{b}</span></div></li>)}</ol></div>
+      <ol class="hw">{p.how.map(([a, b], n) => <li class="rv"><span class="stn" style={`--s:${16 + n * 6}px;--c:${STONES[Math.min(6, n * 2)]}`}></span><div><b>{a}</b><span>{b}</span></div></li>)}</ol>{p.slug === 'bridging-finance' && <p style="margin-top:20px"><a class="tl" href="/finance-timelines">See the bridging timeline, stage by stage <i>&rarr;</i></a></p>}</div>
 
     <div class="sub"><span class="lab">What we need from you</span><ul class="nd">{p.need.map((t) => <li>{t}</li>)}</ul></div>
 
