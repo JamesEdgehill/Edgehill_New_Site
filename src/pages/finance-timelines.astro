@@ -1,87 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import TimelineIcon from '../components/TimelineIcon.astro';
+import TimelineSection from '../components/TimelineSection.astro';
 import { TIMELINES } from '../data/timelines.js';
-const tl = TIMELINES.find((t) => t.slug === 'bridging');
-const n = tl.stages.length;
-// stage tints run navy to emerald, like the logo stones
-const TINTS = ['#1F2546', '#1B3354', '#174461', '#13566A', '#116B62', '#108257'];
 ---
-<Base title="Finance timelines: how a bridging loan runs" description="See how a bridging loan runs with Edgehill Property Finance, step by step: from finding the deal to valuation, completion, adding value and the exit.">
-  <PageHead title="Finance timelines." lead="How a deal actually runs, step by step. Scroll through each stage to see what you do, what we do, and what comes next." crumbs={[['Investor toolkit', '/calculators']]}>
-    <div class="tlx-pick" role="list">
-      {TIMELINES.map((t) => t.live
-        ? <a role="listitem" class="on" href="#bridging" aria-current="true">{t.name}</a>
-        : <span role="listitem" class="soon">{t.name}<small>Coming soon</small></span>)}
+<Base title="Finance timelines: how each type of property finance runs" description="See how bridging, auction, refurbishment, development, buy-to-let, HMO and commercial finance run with Edgehill Property Finance, stage by stage.">
+  <PageHead title="Finance timelines." lead="How a deal actually runs, stage by stage. Pick a type of finance, then press Next stage to see what you do, what we do and what comes next." crumbs={[['Investor toolkit', '/calculators']]}>
+    <div class="tlx-pick" role="tablist" aria-label="Type of finance">
+      {TIMELINES.map((t, i) => <button type="button" role="tab" data-pick={t.slug} aria-selected={i === 0 ? 'true' : 'false'} class={i === 0 ? 'on' : undefined}>{t.name}</button>)}
     </div>
   </PageHead>
 
-  <section class="tlx" id="bridging" style={`--n:${n}`} aria-label="Bridging loan timeline">
-    <div class="tlx-pin">
-      <div class="tlx-bg" aria-hidden="true">
-        <svg class="tlx-ring" viewBox="0 0 400 400">
-          {Array.from({ length: 24 }, (_, i) => {
-            const a = (i / 24) * Math.PI * 2;
-            const r = 3 + (i % 6) * 1.6;
-            return <circle cx={200 + Math.cos(a) * 170} cy={200 + Math.sin(a) * 170} r={r} />;
-          })}
-        </svg>
-      </div>
+  {TIMELINES.map((t, i) => <TimelineSection tl={t} first={i === 0} />)}
 
-      <div class="tlx-head">
-        <span class="lab">{tl.name}</span>
-        <p class="tlx-count" aria-hidden="true"><b class="tlx-now">01</b> / {String(n).padStart(2, '0')}</p>
-      </div>
-
-      <ol class="tlx-rail" aria-hidden="true">
-        {tl.stages.map((s, i) => <li data-i={i}><button type="button" tabindex="-1" data-go={i}><span class="st" style={`--s:${10 + i * 3}px`}></span><em>{s.t}</em></button></li>)}
-      </ol>
-
-      <div class="tlx-stage">
-        <ol class="tlx-prism">
-          {tl.stages.map((s, i) => (
-            <li class="tlx-f" data-i={i} style={`--i:${i};--tint:${TINTS[i]}`}>
-              <div class="tlx-card">
-                <div class="tlx-top"><span class="tlx-no">{String(i + 1).padStart(2, '0')}</span><TimelineIcon name={s.icon} /></div>
-                <h2>{s.t}</h2>
-                <p class="tlx-s">{s.s}</p>
-                <p class="tlx-d">{s.d}</p>
-                <dl class="tlx-who"><div><dt>You</dt><dd>{s.you}</dd></div><div><dt>Edgehill</dt><dd>{s.us}</dd></div></dl>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div class="tlx-ctl">
-        <button type="button" class="tlx-b tlx-prev" aria-label="Previous stage" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="tlx-next"><span class="tlx-next-t">Next stage</span><span class="tlx-next-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <div class="tlx-bars" aria-hidden="true">{tl.stages.map(() => <i><b></b></i>)}</div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec"><div class="w two">
-    <div><span class="lab">Next</span><h2 class="h2" style="max-width:10em">Got a bridge in mind?</h2>
-      <p class="big mut" style="margin-top:22px;max-width:28em">Tell us the deal and how you plan to get out. We will tell you straight if it works, then run every stage above with you.</p>
-      <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn b1" href="/contact?type=bridging-finance">Get your deal looked at <i>&rarr;</i></a><a class="btn b3" href="/calculators">Bridging calculator</a></div></div>
+    <div><span class="lab">Next</span><h2 class="h2" style="max-width:11em">Got a deal in mind?</h2>
+      <p class="big mut" style="margin-top:22px;max-width:28em">Tell us the deal and your plan. We will tell you straight if it works, then run every stage above with you.</p>
+      <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn b1 tlx-cta" href="/contact?type=bridging-finance">Get your deal looked at <i>&rarr;</i></a><a class="btn b3" href="/calculators">Run the numbers</a></div></div>
     <div class="tlx-note">
       <p><b>Good to know</b></p>
       <ul>
         <li>Every deal is different, and how long each stage takes depends on the lender, the valuer and the solicitors.</li>
         <li>Terms in principle are not a formal offer. Any loan is subject to valuation and the lender's checks.</li>
-        <li>A bridging loan is secured on property. Your property may be repossessed if you do not keep up repayments or repay the loan at the end of the term.</li>
+        <li>All of these loans are secured on property. Your property may be repossessed if you do not keep up repayments or repay the loan when it is due.</li>
         <li>This page is general information, not a personal recommendation.</li>
       </ul>
-      <p style="margin-top:16px"><a class="tl" href={tl.product}>More about bridging loans <i>&rarr;</i></a></p>
+      <p style="margin-top:16px"><a class="tl tlx-more" href="/products/bridging-finance">More about bridging loans <i>&rarr;</i></a></p>
     </div>
   </div></section>
 
+  <script type="application/json" id="tl-meta" set:html={JSON.stringify(Object.fromEntries(TIMELINES.map((t) => [t.slug, { p: t.product, n: t.productName, t: t.ptype }])))} />
   <script>
-    const sec = document.querySelector('.tlx') as HTMLElement | null;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (sec && CSS.supports('transform-style', 'preserve-3d')) {
+    const can3d = CSS.supports('transform-style', 'preserve-3d');
+    const META: Record<string, { p: string; n: string; t: string }> = JSON.parse(document.getElementById('tl-meta')!.textContent || '{}');
+    const ready = new Set<string>();
+    const init = (sec: HTMLElement) => {
+    if (ready.has(sec.id)) return; ready.add(sec.id);
+    if (can3d) {
       sec.classList.add('tlx-3d');
       const faces = [...sec.querySelectorAll<HTMLElement>('.tlx-f')];
       const rail = [...sec.querySelectorAll<HTMLElement>('.tlx-rail li')];
@@ -137,8 +94,27 @@ const TINTS = ['#1F2546', '#1B3354', '#174461', '#13566A', '#116B62', '#108257']
       // pause the background loop when off screen
       new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } }).observe(sec);
       size(); addEventListener('resize', size); setActive(0); go(0); sec.classList.remove('moved'); t0 = 0;
-    } else if (sec) {
+    } else {
       sec.querySelectorAll('.tlx-f').forEach((f) => f.classList.add('on'));
     }
+    };
+    const secs = [...document.querySelectorAll<HTMLElement>('.tlx')];
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const cta = document.querySelector<HTMLAnchorElement>('.tlx-cta');
+    const more = document.querySelector<HTMLAnchorElement>('.tlx-more');
+    const show = (slug: string, push = false) => {
+      if (!secs.some((s) => s.id === slug)) slug = secs[0].id;
+      secs.forEach((s) => { s.hidden = s.id !== slug; });
+      tabs.forEach((t) => { const on = t.dataset.pick === slug; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
+      const m = META[slug];
+      if (m && cta) cta.href = `/contact?type=${m.t}`;
+      if (m && more) { more.href = m.p; more.firstChild!.textContent = `More about ${m.n} `; }
+      const sec = secs.find((s) => s.id === slug)!;
+      init(sec);
+      dispatchEvent(new Event('resize'));
+      if (push) history.replaceState(null, '', '#' + slug);
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.pick!, true)));
+    show(location.hash.slice(1) || secs[0].id);
   </script>
 </Base>

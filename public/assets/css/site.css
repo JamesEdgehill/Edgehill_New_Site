@@ -812,3 +812,8 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .tlx-bars b{transition:width .6s ease}
 @media(prefers-reduced-motion:reduce){.tlx-next-ar svg,.tlx-3d .tlx-next{animation:none}}
 @media(max-width:900px){.tlx-next{flex:1;justify-content:space-between;max-width:260px}.tlx-bars{display:none}}
+.tlx-pick button{display:inline-flex;align-items:center;padding:11px 16px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#C9D3E6;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.tlx-pick button:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.tlx-pick button.on{background:var(--em);border-color:var(--em);color:#fff}
+.tlx[hidden]{display:none!important}
+@media(max-width:700px){.tlx-pick{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.tlx-pick::-webkit-scrollbar{display:none}.tlx-pick button{flex:none}}

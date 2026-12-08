@@ -1,0 +1,52 @@
+---
+import TimelineIcon from './TimelineIcon.astro';
+interface Props { tl: any; first?: boolean }
+const { tl, first = false } = Astro.props;
+const n = tl.stages.length;
+// stage tints run navy to emerald, like the logo stones
+const TINTS = ['#1F2546', '#1B3354', '#174461', '#13566A', '#116B62', '#108257'];
+---
+  <section class="tlx" id={tl.slug} data-tl={tl.slug} style={`--n:${n}`} aria-label={`${tl.name} timeline`} hidden={!first}>
+    <div class="tlx-pin">
+      <div class="tlx-bg" aria-hidden="true">
+        <svg class="tlx-ring" viewBox="0 0 400 400">
+          {Array.from({ length: 24 }, (_, i) => {
+            const a = (i / 24) * Math.PI * 2;
+            const r = 3 + (i % 6) * 1.6;
+            return <circle cx={200 + Math.cos(a) * 170} cy={200 + Math.sin(a) * 170} r={r} />;
+          })}
+        </svg>
+      </div>
+
+      <div class="tlx-head">
+        <span class="lab">{tl.name} timeline</span>
+        <p class="tlx-count" aria-hidden="true"><b class="tlx-now">01</b> / {String(n).padStart(2, '0')}</p>
+      </div>
+
+      <ol class="tlx-rail" aria-hidden="true">
+        {tl.stages.map((s, i) => <li data-i={i}><button type="button" tabindex="-1" data-go={i}><span class="st" style={`--s:${10 + i * 3}px`}></span><em>{s.t}</em></button></li>)}
+      </ol>
+
+      <div class="tlx-stage">
+        <ol class="tlx-prism">
+          {tl.stages.map((s, i) => (
+            <li class="tlx-f" data-i={i} style={`--i:${i};--tint:${TINTS[i]}`}>
+              <div class="tlx-card">
+                <div class="tlx-top"><span class="tlx-no">{String(i + 1).padStart(2, '0')}</span><TimelineIcon name={s.icon} /></div>
+                <h2>{s.t}</h2>
+                <p class="tlx-s">{s.s}</p>
+                <p class="tlx-d">{s.d}</p>
+                <dl class="tlx-who"><div><dt>You</dt><dd>{s.you}</dd></div><div><dt>Edgehill</dt><dd>{s.us}</dd></div></dl>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="tlx-ctl">
+        <button type="button" class="tlx-b tlx-prev" aria-label="Previous stage" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="tlx-next"><span class="tlx-next-t">Next stage</span><span class="tlx-next-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="tlx-bars" aria-hidden="true">{tl.stages.map(() => <i><b></b></i>)}</div>
+      </div>
+    </div>
+  </section>
