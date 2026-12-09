@@ -3,7 +3,7 @@
 // Without it, the form still works for the preview but nothing is sent.
 
 const FIELDS = [
-  'form', 'name', 'firstName', 'email', 'phone', 'financeType', 'dealStage',
+  'form', 'name', 'firstName', 'lastName', 'email', 'phone', 'financeType', 'dealStage',
   'propertiesOwned', 'timescale', 'propertyValue', 'loanNeeded', 'description',
   'experience', 'consentMarketing', 'page', 'source', 'company', 'partnerType', 'referralVolume',
   'propertyType', 'planning', 'financeEnds', 'heardFrom', 'consentEmail', 'consentWhatsApp', 'consentPhone',
@@ -38,8 +38,8 @@ export default async function handler(req, res) {
   const [first, ...rest] = (clean.name || clean.firstName || '').split(' ');
   const payload = {
     ...clean,
-    first_name: first,
-    last_name: rest.join(' '),
+    first_name: clean.firstName || first,
+    last_name: clean.lastName || rest.join(' '),
     submitted_at: new Date().toISOString(),
     site: 'edgehill-new-site',
   };

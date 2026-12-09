@@ -1412,3 +1412,7 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .ihq-star{color:#D9C28A;font-size:15px;line-height:1;text-shadow:0 0 10px rgba(217,194,138,.45)}
 /* menu roll-down: gold leading edge to match the Investor Club gold */
 .ov::after{background:linear-gradient(90deg,transparent,#EADBB3 20%,#D9C28A 50%,#EADBB3 80%,transparent);box-shadow:0 0 18px 4px rgba(217,194,138,.5),0 0 60px 10px rgba(217,194,138,.22)}
+/* Investor Club step 1: first and last name, both required */
+.ihq-nm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ihq-s1 .ihq-nm-row input{min-width:0;font-size:16px}
+.ihq-s1 input.bad{border-color:#E0868A}

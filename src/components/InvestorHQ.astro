@@ -24,7 +24,10 @@ const PERKS = [
         <p class="ihq-k">The Edgehill Investor Club</p>
         <h3>What's your name?</h3>
         <p class="ihq-s">Free membership for property investors. It takes 20 seconds.</p>
-        <input name="n1" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="40" required />
+        <div class="ihq-nm-row">
+          <input name="n1" autocomplete="given-name" placeholder="First name" aria-label="First name" maxlength="30" required />
+          <input name="n2" autocomplete="family-name" placeholder="Last name" aria-label="Last name" maxlength="30" required />
+        </div>
         <button type="submit" class="btn b1">Continue <i>&rarr;</i></button>
         <p class="ihq-err1" role="alert" hidden></p>
       </form>
@@ -80,7 +83,7 @@ const PERKS = [
   function init() {
     var w = document.getElementById('ihq'); if (!w || w.dataset.ready) return; w.dataset.ready = 1;
     var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), s1 = w.querySelector('.ihq-s1'), s2 = w.querySelector('.ihq-s2'), f = w.querySelector('.ihq-f'), err = w.querySelector('.ihq-err');
-    var lockY = 0, name = '', memNo = '';
+    var lockY = 0, name = '', memNo = '', firstN = '', lastN = '';
     /* membership number: year plus four random digits, kept for this visit so it never changes on them */
     function memberNo() {
       try { var s = sessionStorage.getItem('eh_member_no'); if (s) return s; } catch (e) {}
@@ -119,9 +122,11 @@ const PERKS = [
     var err1 = w.querySelector('.ihq-err1');
     s1.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = s1.querySelector('input').value.trim();
-      if (v.length < 2) { err1.hidden = false; err1.textContent = 'Please add your name.'; return; }
-      err1.hidden = true; name = v;
+      var fn = s1.querySelector('input[name=n1]'), ln = s1.querySelector('input[name=n2]');
+      var a = fn.value.trim().replace(/\s+/g, ' '), z = ln.value.trim().replace(/\s+/g, ' ');
+      fn.classList.toggle('bad', a.length < 2); ln.classList.toggle('bad', z.length < 2);
+      if (a.length < 2 || z.length < 2) { err1.hidden = false; err1.textContent = a.length < 2 && z.length < 2 ? 'Please add your first and last name.' : (a.length < 2 ? 'Please add your first name.' : 'Please add your last name.'); (a.length < 2 ? fn : ln).focus(); return; }
+      err1.hidden = true; firstN = a; lastN = z; var v = a + ' ' + z; name = v;
       f.querySelector('input[name=name]').value = v;
       var cn = w.querySelector('.ihq-c-name'); cn.textContent = v; cn.classList.add('set');
       memNo = memberNo();
@@ -146,7 +151,7 @@ const PERKS = [
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add a valid email.'; return; }
       if (ph.replace(/\D/g, '').length < 10) { err.hidden = false; err.textContent = 'Please add a valid phone number.'; return; }
       var b = f.querySelector('button[type=submit]'); b.disabled = true; err.hidden = true;
-      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: name, email: m, phone: ph, memberNumber: memNo, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: name, firstName: firstN, lastName: lastN, email: m, phone: ph, memberNumber: memNo, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j.ok) throw 0;
