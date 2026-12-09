@@ -86,12 +86,12 @@ const tfv = Date.now().toString(36); // new on every build so phones never keep 
     </div>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
     <button type="button" class="btn b1 tf-next">Next <i>&rarr;</i></button>
-    <p class="tf-who">Jamie or one of our brokers will reply to you personally.</p>
+    <p class="tf-who">Jamie or one of our brokers will reply to you personally. We use these details to reply about your deal.</p>
   </fieldset>
 
   <fieldset class="tf-step" data-k="q6" hidden>
     <legend>Last bit <span class="opt">(optional)</span></legend>
-    <p class="tf-why">So we only show you lenders who fit.</p>
+    <p class="tf-why">This helps us match you with suitable lenders.</p>
     <div class="f tf-sel"><label for={`${id}-own`}>How many properties do you own?</label>
       <select id={`${id}-own`} name="propertiesOwned"><option value="">Choose</option>{OWNED.map(([v, t]) => <option value={v}>{v}</option>)}</select></div>
     <div class="f tf-sel"><label for={`${id}-ends`}>When does your current finance end?</label>
@@ -99,7 +99,7 @@ const tfv = Date.now().toString(36); // new on every build so phones never keep 
     <div class="f tf-sel"><label for={`${id}-heard`}>How did you hear about us?</label>
       <select id={`${id}-heard`} name="heardFrom"><option value="">Choose</option>{HEARD.map(([v, t]) => <option value={v}>{v}</option>)}</select></div>
     <div class="tf-opt">
-      <p class="tf-q">Get off-market finance tips and Funding Clinic invites?</p>
+      <p class="tf-q">Get property finance tips and Funding Clinic invites?</p>
       <div class="tf-chips tf-row">
         <label class="tf-c tf-t"><input type="checkbox" name="consentEmail" value="yes" /><span>Email</span></label>
         <label class="tf-c tf-t"><input type="checkbox" name="consentWhatsApp" value="yes" /><span>WhatsApp</span></label>
@@ -128,7 +128,7 @@ const tfv = Date.now().toString(36); // new on every build so phones never keep 
     <div class="tf-club" hidden>
       <p class="tf-club-k"><i aria-hidden="true">&#9733;</i>You're invited</p>
       <p class="tf-club-h">The Edgehill Investor Club</p>
-      <p class="tf-club-s">Free membership. Every tool and resource we use with our clients, in one place. Your details are already filled in.</p>
+      <p class="tf-club-s">Free membership. Investor tools and resources from our team, in one place. Your details are already filled in.</p>
       <button type="button" class="btn tf-club-b">Claim my free membership <i>&rarr;</i></button>
     </div>
     <button type="button" class="btn tf-home" hidden>Back to the website</button>

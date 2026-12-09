@@ -78,7 +78,7 @@ export const PRODUCTS = [
       ['Send the deal and the works', 'Purchase price, schedule of works and the end value you expect.'],
       ['We check it stacks', 'End value against purchase, works, finance and your profit.'],
       ['Purchase funded, works in stages', 'The lender releases works money as each stage is signed off.'],
-      ['Refinance or sell', 'We plan the exit before you start, so the bridge never becomes the problem.'],
+      ['Refinance or sell', 'We plan the exit, and a back-up route, before you start.'],
     ],
     need: ['Itemised schedule of works and builder quotes', 'Comparables for the end value', 'Planning or building control where needed', 'Your experience with similar projects', 'ID, proof of address and bank statements'],
     looks: ['An itemised schedule of works and builder quotes', 'The end value, backed by comparables', 'Your experience with similar projects', 'Planning and building control where needed'],
