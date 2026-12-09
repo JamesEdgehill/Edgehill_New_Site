@@ -957,3 +957,33 @@ html.tf-lock .mbar{display:none!important}
 }
 .tf-done .tf-home{margin-top:18px;width:auto}.tf-done .tf-home[hidden]{display:none}
 .tf-done .tf-home{color:var(--navy);box-shadow:inset 0 0 0 1.5px rgba(31,37,70,.22);background:#fff}
+/* thank you screen v2: stepping stones animation */
+.tf-done{text-align:left}
+.tf-anim{position:relative;width:92px;height:96px;margin:4px 0 6px}
+.tf-mk circle{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.2)}
+.tf-mk path{opacity:0}
+.tf-done.play .tf-mk circle{animation:tfstone .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.tf-done.play .tf-mk circle:nth-child(1){animation-delay:.05s}.tf-done.play .tf-mk circle:nth-child(2){animation-delay:.15s}.tf-done.play .tf-mk circle:nth-child(3){animation-delay:.25s}.tf-done.play .tf-mk circle:nth-child(4){animation-delay:.35s}.tf-done.play .tf-mk circle:nth-child(5){animation-delay:.45s}.tf-done.play .tf-mk circle:nth-child(6){animation-delay:.55s}.tf-done.play .tf-mk circle:nth-child(7){animation-delay:.65s}
+.tf-done.play .tf-mk path{animation:tffade .6s ease .75s forwards}
+@keyframes tfstone{to{opacity:1;transform:scale(1)}}
+@keyframes tffade{to{opacity:1}}
+.tf-tick{position:absolute;right:-14px;bottom:-6px;width:40px;height:40px;border-radius:50%;background:var(--em2);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(16,130,87,.6);opacity:0;transform:scale(.3)}
+.tf-tick svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.tf-done.play .tf-tick{animation:tfstone .45s cubic-bezier(.3,1.6,.5,1) 1s forwards}
+.tf-done.play .tf-tick svg{animation:tfdraw .4s ease 1.3s forwards}
+@keyframes tfdraw{to{stroke-dashoffset:0}}
+.tf-done>*:not(.tf-anim){opacity:0;transform:translateY(10px)}
+.tf-done.play>*:not(.tf-anim){animation:tfup .5s ease forwards}
+.tf-done.play .tf-ty{animation-delay:1.35s}.tf-done.play .tf-next-l{animation-delay:1.5s}.tf-done.play .tf-sum{animation-delay:1.6s}.tf-done.play .tf-clinic{animation-delay:1.7s}.tf-done.play .tf-soon{animation-delay:1.75s}.tf-done.play .tf-home,.tf-done.play .wz-pv{animation-delay:1.85s}
+@keyframes tfup{to{opacity:1;transform:none}}
+.tf-done .tf-ty{font-size:clamp(26px,3vw,32px);margin:18px 0 10px;letter-spacing:-.02em}
+.tf-next-l{font-size:16.5px;line-height:1.55;color:var(--navy)!important}
+.tf-how{color:#4b5874}
+.tf-sum{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.tf-sum span{font-size:12.5px;font-weight:600;color:var(--em);background:#E7F5EE;border-radius:14px;padding:5px 11px}
+.tf-clinic{margin-top:16px;font-size:14.5px;padding:12px 14px;border-left:2px solid var(--em2);background:var(--cloud)}
+.tf-soon{margin-top:14px;font-size:14.5px}
+.tf-done .tf-home{display:inline-flex;margin-top:22px;color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,37,70,.22);width:auto}
+.tf-done .tf-home[hidden]{display:none}
+.tf-done [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.tf-done *,.tf-done .tf-mk circle,.tf-done .tf-mk path{animation:none!important;opacity:1!important;transform:none!important}.tf-tick svg{stroke-dashoffset:0}}

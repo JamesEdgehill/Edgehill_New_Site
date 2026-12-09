@@ -1,12 +1,14 @@
 /* Edgehill standard enquiry form: one tap per screen. */
 (function () {
+  var V = 11; window.__tfV = V;
   var qs;
   var MAP = { 'bridging-finance': 'Bridging', 'auction-finance': 'Bridging', 'refurbishment-finance': 'Bridging', 'btl-mortgages': 'Buy-to-let or HMO mortgage', 'hmo-mortgages': 'Buy-to-let or HMO mortgage', 'development-finance': 'Development', 'commercial-finance': 'Commercial' };
   function init() {
+  if (window.__tfV !== V) return; /* a newer copy of this script has taken over */
   qs = new URLSearchParams(location.search);
   document.documentElement.classList.remove('tf-lock');
   Array.prototype.forEach.call(document.querySelectorAll('form.tf'), function (f) {
-    if (f.dataset.ready) return; f.dataset.ready = 1;
+    if (f.dataset.ready == V) return; f.dataset.ready = V;
     var $ = function (s) { return f.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(f.querySelectorAll(s)); };
     var steps = $$('.tf-step'), bar = $('.tf-bar i'), count = $('.tf-count b'), back = $('.tf-back'), err = $('.tf-err');
     var cur = 0, partialSent = '', N = steps.length;
@@ -142,8 +144,19 @@
         if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || 'fail');
         steps.forEach(function (s) { s.hidden = true; });
         $('.tf-top').hidden = true; $('.tf-bar').hidden = true; $('.tf-foot').hidden = true;
-        done = true; var dn = $('.tf-done'); dn.hidden = false; dn.focus();
-        var hb = $('.tf-home'); if (hb) { hb.hidden = !isFull; hb.onclick = function () { if (history.state && history.state.tf) history.back(); else full(false); }; }
+        done = true; var dn = $('.tf-done');
+        var first = String(d.name || '').trim().split(/\s+/)[0];
+        if (first) $('.tf-nm').textContent = ', ' + first.charAt(0).toUpperCase() + first.slice(1);
+        var how = { Call: 'call you on ' + d.phone, WhatsApp: 'WhatsApp you on ' + d.phone, Email: 'email you at ' + d.email }[d.contactPreference];
+        $('.tf-how').textContent = 'Jamie or one of our brokers will ' + (how || 'be in touch on ' + d.phone) + '.';
+        $('.tf-sum').innerHTML = [d.financeType, d.propertyType || d.planning, d.loanNeeded, d.timescale].filter(Boolean).map(function (t) { return '<span>' + String(t).replace(/[<>&]/g, '') + '</span>'; }).join('');
+        $('.tf-clinic').hidden = d.timescale !== 'Just exploring';
+        dn.hidden = false; dn.classList.remove('play'); void dn.offsetWidth; dn.classList.add('play'); dn.focus({ preventScroll: true });
+        if (isFull) f.scrollTop = 0; else { var rr = f.getBoundingClientRect(); if (rr.top < 0) window.scrollTo({ top: window.scrollY + rr.top - 90, behavior: 'smooth' }); }
+        var hb = $('.tf-home'); if (hb) { hb.hidden = !isFull; hb.onclick = function () {
+          if (history.state && history.state.tf) history.back();
+          setTimeout(function () { if (isFull) full(false); }, 250); /* fallback if the browser did not go back */
+        }; }
         if (res.j.preview) f.querySelector('.wz-pv').hidden = false;
         if (window.gtag) gtag('event', 'generate_lead', { form: d.form, finance_type: d.financeType });
       }).catch(function (x) {
@@ -154,8 +167,8 @@
     });
   });
   }
-  if (!window.__tfBound) {
-    window.__tfBound = 1;
+  if (window.__tfBound !== V) {
+    window.__tfBound = V;
     document.addEventListener('astro:page-load', init);
 
   }
