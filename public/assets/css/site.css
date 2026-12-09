@@ -1182,4 +1182,4 @@ html.vt-menu::view-transition-group(site-mbar){animation:none}
 }
 /* calculator result bar removed */
 .cpeek,.cpeek[hidden]{display:none!important}
-@media(max-width:900px){body:has(.cpeek) .mbar{display:grid!important}}
+@media(max-width:760px){body:has(.cpeek) .mbar{display:grid!important}}
