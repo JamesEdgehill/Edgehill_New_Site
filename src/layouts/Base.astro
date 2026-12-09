@@ -143,7 +143,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 </div></header>
 <div class="ov" id="ov" aria-hidden="true">
   <nav class="ov-nav" aria-label="Mobile">
-    <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}><span>Home</span></a>
+    <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}>Home</a>
     <details class="ov-fin">
       <summary><span>What we fund<small>Bridging, buy-to-let, HMO, development</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a data-astro-prefetch="viewport" href={i.href}>{i.t}</a>)}</>)}<a data-astro-prefetch="viewport" href="/products" class="all">Not sure? See all finance types</a></div>
