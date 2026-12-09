@@ -1165,7 +1165,8 @@ html::view-transition-new(root){animation:vtin .2s cubic-bezier(0,0,.2,1) both}
 
 .nav.nav-now,.nav.nav-now .w{transition:none!important}
 /* hero line: "we're with you." lands in green */
-.rot .wd2.g{color:var(--em2);text-shadow:0 0 22px rgba(54,176,119,.35)}
+.rot .wd2.g{color:#fff;text-shadow:none}
+.rot .ln.on .wd2.g{color:var(--em2);transition:opacity .9s cubic-bezier(.16,1,.3,1) calc(var(--i) * 140ms),transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i) * 140ms),filter .9s cubic-bezier(.16,1,.3,1) calc(var(--i) * 140ms),color .7s ease calc(var(--i) * 140ms + 550ms)}
 /* from the menu: the menu slides away left, the new page follows in from the right */
 html.vt-menu::view-transition-old(root){animation:vtmout .42s cubic-bezier(.6,0,.35,1) both}
 html.vt-menu::view-transition-new(root){animation:vtmin .5s cubic-bezier(.2,.8,.25,1) .08s both}
