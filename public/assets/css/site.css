@@ -1027,3 +1027,9 @@ html.tf-lock .mbar{display:none!important}
 @keyframes rbnmove{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.rbn-t{animation:none}.rbn-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
 @media(max-width:600px){.rbn-h{font-size:11px;letter-spacing:.1em}}
+/* review ribbon: two lines, opposite ways, a touch quicker */
+.rbn-t{animation-duration:56s}
+.rbn-t+.rbn-t{margin-top:14px}
+.rbn-r{animation-direction:reverse;animation-duration:62s}
+.rbn-r q{color:#4b5874}
+.rbn-r{animation-delay:-23s}
