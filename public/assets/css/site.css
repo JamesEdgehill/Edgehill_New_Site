@@ -1406,3 +1406,7 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .ihq-done .ihq-d-sub{margin:0 0 4px}
 @media(prefers-reduced-motion:reduce){.ihq-done *{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 .ihq-done p.ihq-d-sub{text-align:center;margin:0 auto 8px;max-width:30ch}
+/* Investor Club floating CTA: navy with gold text and star */
+.ihq-fab{background:linear-gradient(180deg,#24305A,var(--navy));color:#D9C28A;box-shadow:inset 0 0 0 1px rgba(217,194,138,.45),0 14px 30px -10px rgba(10,22,48,.6)}
+.ihq-fab:hover{background:linear-gradient(180deg,#2A3866,#1A2142);color:#E6D3A3}
+.ihq-star{color:#D9C28A;font-size:15px;line-height:1;text-shadow:0 0 10px rgba(217,194,138,.45)}
