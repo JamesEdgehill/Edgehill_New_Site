@@ -121,6 +121,8 @@
 
   /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */
   mbar = $('#mbar'); stm = $('#stm'); hmk = $('.hmk');
+  /* after a page change, put the header straight into its correct state (no fade), so text never shows through it */
+  if (nav) { nav.classList.add('nav-now'); requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.remove('nav-now'); }); }); }
   if (stm) stm.innerHTML = stm.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g, function (m, a, b, w) { return a || b || '<span class="wd">' + w + '</span>'; });
   onScroll();
 

@@ -38,7 +38,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
   <div class="w">
     <h1 class="sr">Edgehill Property Finance: specialist property finance for investors and developers</h1>
     <noscript><style>.rot .ln:first-child .wd2{opacity:1;transform:none;filter:none}</style></noscript>
-    <p class="rot" aria-hidden="true">{LINES.map((l, i) => <span class="ln">{l.split(' ').map((w, j) => <span class="wd2" style={`--i:${j}`}>{w} </span>)}</span>)}</p>
+    <p class="rot" aria-hidden="true">{LINES.map((l, i) => <span class="ln">{l.split(' ').map((w, j, all) => <span class={i === LINES.length - 1 && j >= all.length - 3 ? 'wd2 g' : 'wd2'} style={`--i:${j}`}>{w} </span>)}</span>)}</p>
     <div class="row"><p class="big">Bridging, auction, refurbishment, development, buy-to-let, HMO and commercial finance. Tell us the deal. We tell you straight if it works, find the right lender and run it to completion.</p>
       <div class="cta"><a class="btn b1" href="/contact">Get your deal looked at <i>&rarr;</i></a><a class="btn b2" href="/funding-clinic">Free Funding Clinic</a></div></div>
     <div class="facts"><div><b>A straight answer first</b>Before you spend money on a deal</div><div><b>One team, start to finish</b>And on to the next one</div><div><b>Every Wednesday, 1:30pm</b>Free Funding Clinic on Zoom</div></div>

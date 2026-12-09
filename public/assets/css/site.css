@@ -1157,8 +1157,12 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 html::view-transition-group(site-nav),html::view-transition-group(site-mbar){animation:none}
 html::view-transition-old(site-nav),html::view-transition-old(site-mbar){display:none}
 html::view-transition-new(site-nav),html::view-transition-new(site-mbar){animation:none}
-html::view-transition-old(root){animation:vtout .22s cubic-bezier(.4,0,1,1) both}
-html::view-transition-new(root){animation:vtin .26s cubic-bezier(0,0,.2,1) both}
+html::view-transition-old(root){animation:vtout .14s cubic-bezier(.4,0,1,1) both}
+html::view-transition-new(root){animation:vtin .2s cubic-bezier(0,0,.2,1) both}
 @keyframes vtout{from{opacity:1}to{opacity:0}}
 @keyframes vtin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}}
+
+.nav.nav-now,.nav.nav-now .w{transition:none!important}
+/* hero line: "we're with you." lands in green */
+.rot .wd2.g{color:var(--em2);text-shadow:0 0 22px rgba(54,176,119,.35)}
