@@ -1,43 +1,40 @@
 ---
-// Floating sign-up for the members area (replaces the chat bubble on the calculators page).
-// The log-in itself is built by the tech team; this collects name and email (form "investor-hq-signup").
+// "Save this deal" sign-up for the members area. Opened from the Save my deal button under each calculator.
+// The log-in itself is built by the tech team; this collects first name and email (form "investor-hq-signup")
+// and passes the deal they just calculated, so the broker can see it.
 import { HQ_NAME } from '../config.js';
 const PERKS = [
-  ['Saved calculations', 'Save your deals and compare them side by side'],
-  ['Lender criteria updates', 'What changed, explained in plain English'],
-  ['Deal checklists and templates', 'Appraisals, document lists and more'],
-  ['Funding Clinic recordings', 'Every past session to watch back'],
+  ['Saved deals', 'M5 4h14v16l-7-4-7 4z'],
+  ['Lender updates', 'M4 19V9l8-5 8 5v10M9 19v-6h6v6'],
+  ['Checklists', 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],
+  ['Clinic recordings', 'M4 6h16v12H4zM10 9.5v5l4-2.5z'],
 ];
 ---
 <div id="ihq">
-  <button type="button" class="ihq-fab" aria-haspopup="dialog" aria-controls="ihq-sheet">
-    <span class="ihq-dot" aria-hidden="true"></span><span>Join {HQ_NAME}</span>
-  </button>
   <div class="ihq-sheet" id="ihq-sheet" role="dialog" aria-modal="true" aria-labelledby="ihq-t" hidden>
     <div class="ihq-in">
       <button type="button" class="ihq-x" aria-label="Close">&times;</button>
-      <p class="ihq-k">Free for property investors</p>
-      <h3 id="ihq-t" class="ihq-h">{HQ_NAME}</h3>
-      <p class="ihq-s">Every tool and resource we use with our clients, in one place.</p>
-      <ul class="ihq-l">{PERKS.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
-      <form class="ihq-f" novalidate>
-        <div class="ihq-row">
-          <input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name" required />
-          <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required />
+      <div class="ihq-main">
+        <p class="ihq-k">{HQ_NAME} <span>Free</span></p>
+        <h3 id="ihq-t">Save this deal.</h3>
+        <div class="ihq-deal" aria-label="Your deal">
+          <div class="ihq-dh"><span class="ihq-dn"></span><span class="ihq-dtag">Ready to save</span></div>
+          <div class="ihq-dr"></div>
         </div>
-        <div class="hp" aria-hidden="true"><input name="company_website" tabindex="-1" autocomplete="off" /></div>
-        <button type="submit" class="btn b1">Get my log-in <i>&rarr;</i></button>
-        <p class="ihq-err" role="alert" hidden></p>
-        <p class="ihq-p">We will email you about {HQ_NAME}. Unsubscribe any time. <a href="/privacy-policy">Privacy notice</a></p>
-      </form>
-      <div class="ihq-done" hidden>
-        <h3>You're in.</h3>
-        <p>Here is what happens next:</p>
-        <ol>
-          <li><b>Check your inbox.</b> A welcome email is on its way.</li>
-          <li><b>Your log-in follows.</b> We will email your {HQ_NAME} log-in details once your account is set up.</li>
-          <li><b>Carry on here.</b> The calculators stay free to use in the meantime.</li>
-        </ol>
+        <ul class="ihq-g">{PERKS.map(([t, d]) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{t}</li>)}</ul>
+        <form class="ihq-f" novalidate>
+          <input name="name" autocomplete="given-name" placeholder="First name" aria-label="First name" required />
+          <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required />
+          <div class="hp" aria-hidden="true"><input name="company_website" tabindex="-1" autocomplete="off" /></div>
+          <button type="submit" class="btn b1">Save my deal, it's free <i>&rarr;</i></button>
+          <p class="ihq-err" role="alert" hidden></p>
+          <p class="ihq-p">No spam. Unsubscribe any time. <a href="/privacy-policy">Privacy notice</a></p>
+        </form>
+      </div>
+      <div class="ihq-done" hidden tabindex="-1">
+        <span class="ihq-tick" aria-hidden="true"></span>
+        <h3>Deal saved<span class="ihq-nm"></span>.</h3>
+        <p>We'll email your {HQ_NAME} log-in to <b class="ihq-em"></b>, and this deal will be saved to your account.</p>
         <button type="button" class="btn ihq-close2">Back to the calculators</button>
       </div>
     </div>
@@ -47,10 +44,26 @@ const PERKS = [
 (function () {
   function init() {
     var w = document.getElementById('ihq'); if (!w || w.dataset.ready) return; w.dataset.ready = 1;
-    var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), f = w.querySelector('form'), err = w.querySelector('.ihq-err');
-    function open() { sh.hidden = false; requestAnimationFrame(function () { sh.classList.add('on'); }); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
-    function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; }, 300); fab.focus(); }
-    fab.addEventListener('click', open);
+    var sh = w.querySelector('.ihq-sheet'), f = w.querySelector('form'), err = w.querySelector('.ihq-err'), deal = null, opener = null;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function readDeal() {
+      var p = document.querySelector('.cpanel:not([hidden])'); if (!p) return null;
+      var tab = document.querySelector('.ctabs [aria-selected=true]');
+      var heads = [].map.call(p.querySelectorAll('.chead>div'), function (d) { return [d.querySelector('span').textContent, d.querySelector('b').textContent]; }).slice(0, 3);
+      var ins = [].map.call(p.querySelectorAll('.cf'), function (c) { var l = c.querySelector('label'), i = c.querySelector('input,select'); return l && i ? l.textContent.trim() + ': ' + (i.tagName === 'SELECT' ? i.options[i.selectedIndex].text : i.value) : ''; }).filter(Boolean);
+      return { name: tab ? tab.textContent.trim() : 'Calculator', heads: heads, ins: ins };
+    }
+    function open(btn) {
+      opener = btn; deal = readDeal();
+      if (deal) {
+        w.querySelector('.ihq-dn').textContent = deal.name + ' calculation';
+        w.querySelector('.ihq-dr').innerHTML = deal.heads.map(function (h, i) { return '<div' + (i ? '' : ' class="hb"') + '><span>' + esc(h[0]) + '</span><b>' + esc(h[1]) + '</b></div>'; }).join('');
+      }
+      sh.hidden = false; requestAnimationFrame(function () { sh.classList.add('on'); });
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function close() { sh.classList.remove('on'); document.documentElement.style.overflow = ''; setTimeout(function () { sh.hidden = true; }, 300); if (opener) opener.focus({ preventScroll: true }); }
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-ihq]'); if (b && document.getElementById('ihq') === w) open(b); });
     w.querySelector('.ihq-x').addEventListener('click', close);
     w.querySelector('.ihq-close2').addEventListener('click', close);
     sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
@@ -58,11 +71,19 @@ const PERKS = [
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var fd = new FormData(f), n = String(fd.get('name') || '').trim(), m = String(fd.get('email') || '').trim();
-      if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add your name and a valid email.'; return; }
+      if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add your first name and a valid email.'; return; }
       var b = f.querySelector('button[type=submit]'); b.disabled = true; err.hidden = true;
-      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: n, email: m, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
+      var desc = deal ? deal.name + ' calculation. ' + deal.heads.map(function (h) { return h[0] + ': ' + h[1]; }).join('. ') + '. Inputs: ' + deal.ins.join('; ') + '.' : '';
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: n, email: m, description: desc, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) throw 0; f.hidden = true; w.querySelector('.ihq-l').hidden = true; w.querySelector(".ihq-s").hidden = true; w.querySelector(".ihq-h").hidden = true; w.querySelector(".ihq-k").hidden = true; w.querySelector('.ihq-done').hidden = false; fab.querySelector('span:last-child').textContent = "You're on the list"; })
+        .then(function (j) {
+          if (!j.ok) throw 0;
+          w.querySelector('.ihq-main').hidden = true;
+          w.querySelector('.ihq-nm').textContent = ', ' + n.split(/\s+/)[0];
+          w.querySelector('.ihq-em').textContent = m;
+          var d = w.querySelector('.ihq-done'); d.hidden = false; d.focus();
+          document.querySelectorAll('.csave').forEach(function (c) { c.classList.add('saved'); c.querySelector('.csave-btn').innerHTML = 'Saved to your account'; });
+        })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
     });
   }
