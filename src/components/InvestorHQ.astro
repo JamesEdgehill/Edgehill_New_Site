@@ -18,16 +18,24 @@ const PERKS = [
     <div class="ihq-in">
       <button type="button" class="ihq-x" aria-label="Close">&times;</button>
       <div class="ihq-card" aria-hidden="true">
-        <div class="ihq-card-in">
-          <div class="ihq-c-top"><Mark tone="dark" id="ihq-mk" width={40} height={42} cls="ihq-c-mk" /><span class="ihq-c-free">Free membership</span></div>
-          <p class="ihq-c-club">The Edgehill<br />Investor Club</p>
-          <div class="ihq-c-bot"><div><small>Member</small><b class="ihq-c-name">Your name</b></div><div class="ihq-c-r"><small>Founding member</small><b>2026</b></div></div>
+        <div class="ihq-flip" title="Tap to flip">
+          <div class="ihq-card-in ihq-front">
+            <div class="ihq-c-top"><Mark tone="dark" id="ihq-mk" width={40} height={42} cls="ihq-c-mk" /><span class="ihq-c-free">Free membership</span></div>
+            <p class="ihq-c-club">The Edgehill<br />Investor Club</p>
+            <div class="ihq-c-bot"><div><small>Member</small><b class="ihq-c-name">Your name</b></div><div class="ihq-c-r"><small>Founding member</small><b>2026</b></div></div>
+          </div>
+          <div class="ihq-card-in ihq-back">
+            <span class="ihq-c-free">Members get</span>
+            <ul>{PERKS.map(([t, d]) => <li><svg viewBox="0 0 24 24"><path d={d} /></svg>{t}</li>)}</ul>
+            <p class="ihq-c-foot">Free. No card details needed.</p>
+          </div>
         </div>
       </div>
       <p class="ihq-k">Free for property investors</p>
       <h3 id="ihq-t" class="ihq-h">Join the club.</h3>
       <p class="ihq-s">Every tool and resource we use with our clients, in one place.</p>
-      <ul class="ihq-l">{PERKS.map(([t, d]) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg><b>{t}</b></li>)}</ul>
+      <p class="ihq-sr">Members get saved calculations, lender criteria updates, checklists and templates, and Funding Clinic recordings.</p>
+      <p class="ihq-tap">Tap the card to see what members get</p>
       <form class="ihq-f" novalidate>
         <div class="ihq-row">
           <input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="40" required />
@@ -62,11 +70,16 @@ const PERKS = [
       if (on) { lockY = window.scrollY; b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.overflow = 'hidden'; }
       else { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.overflow = ''; var h = document.documentElement, s = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, lockY); h.style.scrollBehavior = s; }
     }
-    function open() { lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); }); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
+    function open() { lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); }); autoFlip(); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
     function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); fab.focus({ preventScroll: true }); }, 300); }
     fab.addEventListener('click', open);
+    var fl = w.querySelector('.ihq-flip'), typed = false, t1, t2;
+    function flip(on) { fl.classList.toggle('back', on); }
+    fl.addEventListener('click', function () { clearTimeout(t1); clearTimeout(t2); flip(!fl.classList.contains('back')); });
+    function autoFlip() { clearTimeout(t1); clearTimeout(t2); flip(false); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      t1 = setTimeout(function () { if (!typed && !sh.hidden) { flip(true); t2 = setTimeout(function () { flip(false); }, 7000); } }, 5000); }
     var cn = w.querySelector('.ihq-c-name'), ni = f.querySelector('input[name=name]');
-    ni.addEventListener('input', function () { var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });
+    ni.addEventListener('input', function () { typed = true; clearTimeout(t1); clearTimeout(t2); flip(false); var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });
     w.querySelector('.ihq-x').addEventListener('click', close);
     w.querySelector('.ihq-close2').addEventListener('click', close);
     sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
@@ -78,7 +91,7 @@ const PERKS = [
       var b = f.querySelector('button[type=submit]'); b.disabled = true; err.hidden = true;
       fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: n, email: m, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) throw 0; f.hidden = true; w.querySelector('.ihq-l').hidden = true; w.querySelector(".ihq-s").hidden = true; var nm = w.querySelector('.ihq-nm'); if (nm) nm.textContent = ', ' + n.split(/\s+/)[0]; w.querySelector('.ihq-card').classList.add('won'); w.querySelector(".ihq-h").hidden = true; w.querySelector(".ihq-k").hidden = true; w.querySelector('.ihq-done').hidden = false; fab.querySelector('span:last-child').textContent = "You're on the list"; })
+        .then(function (j) { if (!j.ok) throw 0; f.hidden = true; w.querySelector(".ihq-s").hidden = true; var nm = w.querySelector('.ihq-nm'); if (nm) nm.textContent = ', ' + n.split(/\s+/)[0]; w.querySelector('.ihq-card').classList.add('won'); w.querySelector(".ihq-h").hidden = true; w.querySelector(".ihq-k").hidden = true; w.querySelector('.ihq-done').hidden = false; fab.querySelector('span:last-child').textContent = "You're on the list"; })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
     });
   }
