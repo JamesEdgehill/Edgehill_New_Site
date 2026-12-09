@@ -939,3 +939,13 @@ html.tf-lock .mbar{display:none!important}
 .pq.pq-card p{color:#fff;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(19px,1.6vw,23px);line-height:1.5;letter-spacing:0;padding-top:18px}
 .pq.pq-card cite{color:#8FD3B1}
 .pq.pq-card cite::before{background:#36B077}
+/* Why Edgehill v2: quieter, no cards */
+.why-q{gap:0;margin-top:20px;border-top:1px solid rgba(31,37,70,.1);max-width:30em}
+.why-q li{background:none;border:0;border-radius:0;border-bottom:1px solid rgba(31,37,70,.1);padding:14px 0;gap:16px;font-size:clamp(18px,1.4vw,20px);font-weight:500}
+.why-q li::before{content:counter(wq,decimal-leading-zero);width:auto;height:auto;background:none;border-radius:0;color:var(--em2);font-size:13px;font-weight:600;letter-spacing:.06em}
+.pq.pq-card{background:none;border-radius:0;padding:4px 0 2px 20px;border-left:2px solid var(--em2);margin-top:32px}
+.pq.pq-card::before{display:none}
+.pq.pq-card p{color:var(--navy);padding-top:0;font-size:clamp(19px,1.6vw,22px);line-height:1.55}
+.pq.pq-card cite{color:var(--soft);font-size:12px;margin-top:12px}
+.pq.pq-card cite::before{display:none}
+.why-q li::before{min-width:24px;font-variant-numeric:tabular-nums}
