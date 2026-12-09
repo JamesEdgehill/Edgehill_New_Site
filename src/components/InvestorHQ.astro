@@ -73,6 +73,9 @@ const PERKS = [
     function open() { lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); }); autoFlip(); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
     function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); fab.focus({ preventScroll: true }); }, 300); }
     fab.addEventListener('click', open);
+    /* opened straight away when arriving from an Investor Club link */
+    var hashOpen = function () { if (location.hash === '#club' && sh.hidden) setTimeout(open, 350); };
+    hashOpen(); window.addEventListener('hashchange', hashOpen);
     var fl = w.querySelector('.ihq-flip'), typed = false, t1, t2;
     function flip(on) { fl.classList.toggle('back', on); }
     fl.addEventListener('click', function () { clearTimeout(t1); clearTimeout(t2); flip(!fl.classList.contains('back')); });
