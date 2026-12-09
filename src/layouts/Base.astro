@@ -160,7 +160,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
       <div class="ov-list">{ABOUT.map((i) => <a data-astro-prefetch="viewport" href={i.href} class={path === i.href ? 'cur' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICO[i.href] || ''} /></svg><span class="ol-t"><b>{i.t}</b><span>{i.d}</span></span></a>)}</div>
     </details>
     <a data-astro-prefetch="viewport" href="/contact" class={cur('/contact')}><span>Contact<small>Call, WhatsApp or email us</small></span></a>
-    <a href="/calculators#club" class="ov-club"><span>The Investor Club<small>Free membership for property investors</small></span><em>Join free</em></a>
+    <a href="/calculators#club" class="ov-club"><span><i aria-hidden="true">&#9733;</i>The Investor Club<small>Free membership for property investors</small></span></a>
   </nav>
   <div class="ov-cta">
     <a class="ov-trust" href="/about">

@@ -1328,3 +1328,14 @@ body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:none!important}
 .nr .club-link span{width:7px;height:7px;border-radius:50%;background:#D9C28A;box-shadow:0 0 0 3px rgba(217,194,138,.2)}
 .nr .club-link:hover{color:#EBD9A8}
 @media(max-width:1180px){.nr .club-link{display:none}}
+/* mobile menu: smaller text so it always fits one screen; Investor Club as a plain gold row */
+.ov-nav>a,.ov-fin summary{font-size:17px;padding:7px 0}
+.ov-nav>a small,.ov-fin summary small{font-size:11px;margin-top:0}
+.ov-fin .pm{width:28px;height:28px}
+.ov-club{margin-top:0;padding:7px 0!important;border-radius:0;background:none;box-shadow:none;border-bottom:0!important}
+.ov-club>span{font-size:17px!important;color:#D9C28A}
+.ov-club i{font-style:normal;color:#D9C28A;margin-right:7px;font-size:15px}
+.ov-club small{color:#B9A774!important}
+.ov-club em{display:none}
+.ov-nav>a.ov-club i{display:inline!important}
+.ov-nav>a.ov-club i{color:#D9C28A!important;margin-left:0}
