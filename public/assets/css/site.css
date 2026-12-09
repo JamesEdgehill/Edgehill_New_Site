@@ -1070,3 +1070,4 @@ html.tf-lock .mbar{display:none!important}
   .ctabs button:nth-child(4),.ctabs button:nth-child(5){grid-column:span 3}
   .ctabs button[aria-selected=true]{box-shadow:none}
 }
+body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
