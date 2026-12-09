@@ -905,3 +905,10 @@ html.tf-lock .mbar{display:none!important}
 .tf-full .tf-opt{padding:12px}
 .tf-full .tf-why{margin:-10px 0 0}
 .tf-full [data-k=q6] .btn{margin-top:2px}
+/* tap form: Start card on phones */
+.tf-start{display:none}
+.tf.tf-pre .tf-start{display:grid;gap:10px}
+.tf.tf-pre .tf-step,.tf.tf-pre .tf-bar,.tf.tf-pre .tf-count,.tf.tf-pre .tf-back{display:none!important}
+.tf.tf-pre .tf-foot{justify-content:center}.tf.tf-pre .tf-legal{margin:0}
+.tf-s-h{font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0;color:var(--navy)}
+.tf-s-p{font-size:15px;color:var(--soft);margin:0 0 6px;line-height:1.5}

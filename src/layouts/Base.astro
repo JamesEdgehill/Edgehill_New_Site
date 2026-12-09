@@ -89,6 +89,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
   <script src={`/assets/js/site.js?v=${v}`} defer></script>
+  <script is:inline>if(!window.__tfG){window.__tfG=1;addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"]');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();f.__open()}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
   <ClientRouter fallback="animate" />
   <slot name="head" />
 </head>
