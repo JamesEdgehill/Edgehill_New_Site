@@ -1126,3 +1126,12 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 .ov-trust{transition:opacity .5s ease .5s,transform .5s ease .5s}
 .ov:not(.open) .ov-cta,.ov:not(.open) .ov-trust{transition-delay:0s}
 @media(prefers-reduced-motion:reduce){.ov-nav>a,.ov-fin summary,.ov-cta,.ov-trust{transition:none!important;transform:none!important}}
+/* mobile menu opening: rows swing down in 3D */
+.ov-nav{perspective:900px;perspective-origin:50% 0}
+.ov-nav>a,.ov-fin summary{transform-origin:50% 0;transform:rotateX(-75deg) translateY(6px);backface-visibility:hidden}
+.ov.open .ov-nav>a,.ov.open .ov-fin summary{transform:none}
+.ov-nav>a,.ov-fin summary{transition:opacity .55s ease,transform .75s cubic-bezier(.2,.9,.25,1.12),color .2s}
+.ov{perspective:1200px}
+.ov-cta{transform-origin:50% 100%;transform:rotateX(28deg) translateY(30px)}
+.ov.open .ov-cta{transform:none}
+.ov-cta{transition:transform .8s cubic-bezier(.2,.9,.25,1.08) .2s,opacity .5s ease .2s}
