@@ -1106,3 +1106,7 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 .ov.ov-tight .ov-nav>a,.ov.ov-tight .ov-fin summary{padding:10px 0}
 .ov.ov-tighter .ov-trust{display:none}
 .ov-cta .btn{white-space:nowrap}
+.ov{overscroll-behavior:none;touch-action:none}
+.ov.ov-scroll .ov-nav{touch-action:pan-y;overscroll-behavior:contain}
+.ov .ov-nav{overscroll-behavior:contain}
+.ov[class] .ov-nav{touch-action:pan-y}

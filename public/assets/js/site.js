@@ -12,13 +12,23 @@
   function menu(open) {
     if (!ov || !burg) return;
     if (open) $$('a[href^="/"]', ov).forEach(function (a) { prefetch(a.href); });
-    if (open) { fitMenu(); $$('details', ov).forEach(function (d) { d.open = false; }); var n = $('.ov-nav', ov); if (n) n.scrollTop = 0; }
+    if (open) { $$('details', ov).forEach(function (d) { d.open = false; }); var n = $('.ov-nav', ov); if (n) n.scrollTop = 0; fitMenu(); lastH = window.innerHeight; }
     ov.classList.toggle('open', open);
     ov.setAttribute('aria-hidden', !open);
     document.body.classList.toggle('menu-open', open);
     burg.setAttribute('aria-expanded', open);
     burg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.style.overflow = open ? 'hidden' : '';
+    /* freeze the page behind the menu so a swipe cannot move it or the address bar */
+    var b = document.body;
+    if (open && !b.dataset.lockY) {
+      b.dataset.lockY = String(window.scrollY);
+      b.style.position = 'fixed'; b.style.top = -window.scrollY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.overflow = 'hidden';
+    } else if (!open && b.dataset.lockY) {
+      var y = parseInt(b.dataset.lockY, 10) || 0; delete b.dataset.lockY;
+      b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.overflow = '';
+      var se = document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y); document.documentElement.style.scrollBehavior = se;
+    }
   }
   /* the open menu always fits one screen: drop descriptions, then the team row, only if needed */
   function fitMenu() {
@@ -29,8 +39,21 @@
     var fits = function () { return n.scrollHeight <= n.clientHeight + 1; };
     if (!fits()) ov.classList.add('ov-tight');
     if (!fits()) ov.classList.add('ov-tighter');
+    ov.classList.toggle('ov-scroll', !fits());
   }
-  window.addEventListener('resize', function () { if (ov && ov.classList.contains('open')) fitMenu(); });
+  var lastH = 0;
+  /* opening a section can make the list taller than the screen: allow scrolling only then */
+  document.addEventListener('toggle', function (e) { if (ov && e.target.closest && e.target.closest('#ov')) { var n = $('.ov-nav', ov); if (n) ov.classList.toggle('ov-scroll', n.scrollHeight > n.clientHeight + 1); } }, true);
+  window.addEventListener('resize', function () {
+    if (!ov || !ov.classList.contains('open')) return;
+    if (Math.abs(window.innerHeight - lastH) < 2) return; lastH = window.innerHeight; fitMenu();
+  });
+  document.addEventListener('touchmove', function (e) {
+    if (!ov || !ov.classList.contains('open')) return;
+    var n = e.target.closest && e.target.closest('.ov-nav');
+    if (n && n.scrollHeight > n.clientHeight + 1) { ov.classList.add('ov-scroll'); return; }
+    e.preventDefault();
+  }, { passive: false });
   function onScroll() {
     var y = window.scrollY;
     if (nav) nav.classList.toggle('sc', y > 30);
