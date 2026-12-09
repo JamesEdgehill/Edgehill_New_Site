@@ -1,4 +1,5 @@
 ---
+import InvestorHQ from '../components/InvestorHQ.astro';
 import { ClientRouter } from 'astro:transitions';
 import Mark from '../components/Mark.astro';
 import { PRODUCTS } from '../data/products.js';
@@ -102,7 +103,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
   <script src={`/assets/js/site.js?v=${v}`} defer></script>
-  <script is:inline>if(!window.__tfG){window.__tfG=1;addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"],#ov a.ov-deal');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();var o=document.getElementById('ov'),b=document.getElementById('burg');if(o&&o.classList.contains('open')&&b)b.click();setTimeout(function(){f.__open()},o&&o.classList.contains('open')?0:0)}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
+  <script is:inline>if(!window.__tfG){window.__tfG=1;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.club-link,a.ov-club');if(!a)return;var w=document.getElementById('ihq');if(!w||!w.__open)return;e.preventDefault();e.stopPropagation();var o=document.getElementById('ov'),b=document.getElementById('burg');var wasOpen=o&&o.classList.contains('open');if(wasOpen&&b)b.click();setTimeout(function(){w.__open()},wasOpen?220:0)},true);addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"],#ov a.ov-deal');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();var o=document.getElementById('ov'),b=document.getElementById('burg');if(o&&o.classList.contains('open')&&b)b.click();setTimeout(function(){f.__open()},o&&o.classList.contains('open')?0:0)}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
   <ClientRouter fallback="animate" />
   <script is:inline>if(!window.__vtM){window.__vtM=1;document.addEventListener('astro:after-swap',function(){if(window.__fromMenu){document.documentElement.classList.add('vt-menu');window.__fromMenu=0;setTimeout(function(){document.documentElement.classList.remove('vt-menu')},900)}})}</script>
   <slot name="head" />
@@ -175,6 +176,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 <main id="main">
   <slot />
 </main>
+<InvestorHQ fab={path === '/calculators'} />
 
 {closer && (
 <section class="sec closer"><div class="w">

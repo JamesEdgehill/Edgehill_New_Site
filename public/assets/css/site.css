@@ -1339,3 +1339,44 @@ body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:none!important}
 .ov-club em{display:none}
 .ov-nav>a.ov-club i{display:inline!important}
 .ov-nav>a.ov-club i{color:#D9C28A!important;margin-left:0}
+/* Investor Club: step 1 asks only for a name, step 2 shows their card */
+.ihq-s1{display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 4px 6px;transition:opacity .25s,transform .25s}
+.ihq-s1.out{opacity:0;transform:translateY(-10px)}
+.ihq-s1-mk{width:54px;height:56px;margin-bottom:4px}
+.ihq-s1 h3{margin:0!important;font-size:28px}
+.ihq-s1 .ihq-s{margin:0 0 6px}
+.ihq-s1 input{width:100%;height:52px;border:1.5px solid rgba(255,255,255,.16);border-radius:10px;padding:0 14px;background:rgba(255,255,255,.06);color:#fff;font:17px Montserrat,sans-serif;text-align:center}
+.ihq-s1 input::placeholder{color:#8E9AB6}
+.ihq-s1 input:focus{outline:0;border-color:#36B077;box-shadow:0 0 0 3px rgba(54,176,119,.25)}
+.ihq-s1 .btn{width:100%;justify-content:center;min-height:52px;background:#36B077;color:#08231A}
+.ihq-err1{color:#F28B82;font-size:13.5px;font-weight:600;margin:0}
+.ihq-s2{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ihq-s2.show{opacity:1;transform:none}
+.ihq-s1-mk circle{transform-box:fill-box;transform-origin:center;opacity:0;transform:translate(-14px,0) rotate(-200deg) scale(.4)}
+.ihq-s1-mk path{opacity:0}
+.ihq-sheet.on .ihq-s1-mk circle{animation:ihqroll .9s cubic-bezier(.22,.9,.28,1.04) forwards}
+.ihq-sheet.on .ihq-s1-mk circle:nth-child(7){animation-delay:.2s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(6){animation-delay:.32s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(5){animation-delay:.44s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(4){animation-delay:.56s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(3){animation-delay:.68s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(2){animation-delay:.8s}.ihq-sheet.on .ihq-s1-mk circle:nth-child(1){animation-delay:.92s}
+.ihq-sheet.on .ihq-s1-mk path{animation:ihqfade .7s ease 1.1s forwards}
+/* card stones roll in when the card appears in step 2 */
+.ihq-sheet.on .ihq-c-mk circle,.ihq-sheet.on .ihq-c-mk path{animation:none}
+.ihq-s2.show .ihq-c-mk circle{animation:ihqroll .9s cubic-bezier(.22,.9,.28,1.04) forwards}
+.ihq-s2.show .ihq-c-mk circle:nth-child(7){animation-delay:.15s}.ihq-s2.show .ihq-c-mk circle:nth-child(6){animation-delay:.27s}.ihq-s2.show .ihq-c-mk circle:nth-child(5){animation-delay:.39s}.ihq-s2.show .ihq-c-mk circle:nth-child(4){animation-delay:.51s}.ihq-s2.show .ihq-c-mk circle:nth-child(3){animation-delay:.63s}.ihq-s2.show .ihq-c-mk circle:nth-child(2){animation-delay:.75s}.ihq-s2.show .ihq-c-mk circle:nth-child(1){animation-delay:.87s}
+.ihq-s2.show .ihq-c-mk path{animation:ihqfade .7s ease 1.05s forwards}
+.ihq-row{display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){.ihq-s1-mk circle,.ihq-s1-mk path{opacity:1!important;transform:none!important;animation:none!important}.ihq-s2{opacity:1;transform:none}}
+/* Investor Club pop-up: premium slide-in */
+body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:revert}
+body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!important}
+.ihq-sheet{background:rgba(6,12,26,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .45s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease}
+.ihq-sheet.on{background:rgba(6,12,26,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ihq-in{transform:translateY(104%);opacity:.6;transition:transform .62s cubic-bezier(.16,1,.3,1),opacity .4s ease}
+.ihq-sheet.on .ihq-in{transform:none;opacity:1}
+.ihq-in>*{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.ihq-sheet.on .ihq-in>*{opacity:1;transform:none}
+.ihq-sheet.on .ihq-in>*:nth-child(2){transition-delay:.18s}
+.ihq-sheet.on .ihq-in>*:nth-child(3){transition-delay:.26s}
+.ihq-in>.ihq-x{transition-delay:.3s}
+.ihq-in>[hidden]{display:none!important}
+.ihq-in::before{content:"";position:absolute;left:50%;top:0;width:70%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(217,194,138,.7),transparent)}
+@media(min-width:901px){.ihq-in{transform:translateY(40px) scale(.96);opacity:0}.ihq-sheet.on .ihq-in{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ihq-in,.ihq-in>*{transition:none!important;transform:none!important;opacity:1!important}}

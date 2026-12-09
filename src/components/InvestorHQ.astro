@@ -3,6 +3,8 @@
 // The log-in itself is built by the tech team; this collects name and email (form "investor-hq-signup").
 import { HQ_NAME } from '../config.js';
 import Mark from './Mark.astro';
+interface Props { fab?: boolean }
+const { fab = true } = Astro.props;
 const PERKS = [
   ['Saved calculations', 'M5 4h14v16l-7-4-7 4z'],
   ['Lender criteria updates', 'M4 19V9l8-5 8 5v10M9 19v-6h6v6'],
@@ -11,12 +13,22 @@ const PERKS = [
 ];
 ---
 <div id="ihq">
-  <button type="button" class="ihq-fab" aria-haspopup="dialog" aria-controls="ihq-sheet">
+  {fab && <button type="button" class="ihq-fab" aria-haspopup="dialog" aria-controls="ihq-sheet">
     <span class="ihq-dot" aria-hidden="true"></span><span>Join the Investor Club</span>
-  </button>
+  </button>}
   <div class="ihq-sheet" id="ihq-sheet" role="dialog" aria-modal="true" aria-labelledby="ihq-t" hidden>
     <div class="ihq-in">
       <button type="button" class="ihq-x" aria-label="Close">&times;</button>
+      <form class="ihq-s1" novalidate>
+        <Mark tone="dark" id="ihq-mk1" width={54} height={56} cls="ihq-s1-mk" />
+        <p class="ihq-k">The Edgehill Investor Club</p>
+        <h3>What's your name?</h3>
+        <p class="ihq-s">Free membership for property investors. It takes 20 seconds.</p>
+        <input name="n1" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="40" required />
+        <button type="submit" class="btn b1">Continue <i>&rarr;</i></button>
+        <p class="ihq-err1" role="alert" hidden></p>
+      </form>
+      <div class="ihq-s2" hidden>
       <div class="ihq-card" aria-hidden="true">
         <div class="ihq-flip" title="Tap to flip">
           <div class="ihq-card-in ihq-front">
@@ -32,20 +44,22 @@ const PERKS = [
         </div>
       </div>
       <p class="ihq-k">Free for property investors</p>
-      <h3 id="ihq-t" class="ihq-h">Join the club.</h3>
-      <p class="ihq-s">Every tool and resource we use with our clients, in one place.</p>
+      <h3 id="ihq-t" class="ihq-h">Your card is ready<span class="ihq-nm2"></span>.</h3>
+      <p class="ihq-s">Every tool and resource we use with our clients, in one place. Where should we send your log-in?</p>
       <p class="ihq-sr">Members get saved calculations, lender criteria updates, checklists and templates, and Funding Clinic recordings.</p>
       <p class="ihq-tap">Tap the card to see what members get</p>
       <form class="ihq-f" novalidate>
+        <input type="hidden" name="name" />
         <div class="ihq-row">
-          <input name="name" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="40" required />
           <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required />
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number" aria-label="Phone number" required />
         </div>
         <div class="hp" aria-hidden="true"><input name="company_website" tabindex="-1" autocomplete="off" /></div>
         <button type="submit" class="btn b1">Claim my free membership <i>&rarr;</i></button>
         <p class="ihq-err" role="alert" hidden></p>
         <p class="ihq-p">We will email you about {HQ_NAME}. Unsubscribe any time. <a href="/privacy-policy">Privacy notice</a></p>
       </form>
+      </div>
       <div class="ihq-done" hidden>
         <h3>Welcome to the club<span class="ihq-nm"></span>.</h3>
         <p>Here is what happens next:</p>
@@ -63,41 +77,70 @@ const PERKS = [
 (function () {
   function init() {
     var w = document.getElementById('ihq'); if (!w || w.dataset.ready) return; w.dataset.ready = 1;
-    var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), f = w.querySelector('form'), err = w.querySelector('.ihq-err');
-    var lockY = 0;
+    var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), s1 = w.querySelector('.ihq-s1'), s2 = w.querySelector('.ihq-s2'), f = w.querySelector('.ihq-f'), err = w.querySelector('.ihq-err');
+    var lockY = 0, name = '';
     function lock(on) {
       var b = document.body;
       if (on) { lockY = window.scrollY; b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.overflow = 'hidden'; }
       else { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.overflow = ''; var h = document.documentElement, s = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, lockY); h.style.scrollBehavior = s; }
     }
-    function open() { lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); }); autoFlip(); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
-    function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); fab.focus({ preventScroll: true }); }, 300); }
-    fab.addEventListener('click', open);
+    var touch = matchMedia('(hover:none)').matches;
+    function open() {
+      lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); });
+      if (s2.hidden) { if (!touch) s1.querySelector('input').focus(); } else autoFlip();
+    }
+    function close() { stop(); sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); if (fab) fab.focus({ preventScroll: true }); }, 450); }
+    if (fab) fab.addEventListener('click', open);
+    w.__open = open;
     /* opened straight away when arriving from an Investor Club link */
     var hashOpen = function () { if (location.hash === '#club' && sh.hidden) setTimeout(open, 350); };
     hashOpen(); window.addEventListener('hashchange', hashOpen);
-    var fl = w.querySelector('.ihq-flip'), typed = false, t1, t2;
+
+    /* the card turns every 3.5 seconds; tap to turn it yourself */
+    var fl = w.querySelector('.ihq-flip'), t2;
     function flip(on) { fl.classList.toggle('back', on); }
-    function stop() { clearTimeout(t1); clearInterval(t2); }
-    /* keep turning every 3.5 seconds until they start typing */
-    function cycle() { stop(); if (typed || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      t2 = setInterval(function () { if (sh.hidden || typed) return stop(); flip(!fl.classList.contains('back')); }, 3500); }
+    function stop() { clearInterval(t2); }
+    function cycle() { stop(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      t2 = setInterval(function () { if (sh.hidden) return stop(); flip(!fl.classList.contains('back')); }, 3500); }
     fl.addEventListener('click', function () { flip(!fl.classList.contains('back')); cycle(); });
     function autoFlip() { flip(false); cycle(); }
-    var cn = w.querySelector('.ihq-c-name'), ni = f.querySelector('input[name=name]');
-    ni.addEventListener('input', function () { typed = true; stop(); flip(false); var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });
+
+    /* step 1: just their name */
+    var err1 = w.querySelector('.ihq-err1');
+    s1.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = s1.querySelector('input').value.trim();
+      if (v.length < 2) { err1.hidden = false; err1.textContent = 'Please add your name.'; return; }
+      err1.hidden = true; name = v;
+      f.querySelector('input[name=name]').value = v;
+      var cn = w.querySelector('.ihq-c-name'); cn.textContent = v; cn.classList.add('set');
+      w.querySelector('.ihq-nm2').textContent = ', ' + v.split(/\s+/)[0];
+      s1.classList.add('out');
+      setTimeout(function () { s1.hidden = true; s2.hidden = false; requestAnimationFrame(function () { s2.classList.add('show'); }); autoFlip(); if (!touch) f.querySelector('input[name=email]').focus(); }, 260);
+    });
+
     w.querySelector('.ihq-x').addEventListener('click', close);
     w.querySelector('.ihq-close2').addEventListener('click', close);
     sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sh.hidden) close(); });
+
+    /* step 2: email and phone */
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var fd = new FormData(f), n = String(fd.get('name') || '').trim(), m = String(fd.get('email') || '').trim();
-      if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add your name and a valid email.'; return; }
+      var fd = new FormData(f), m = String(fd.get('email') || '').trim(), ph = String(fd.get('phone') || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add a valid email.'; return; }
+      if (ph.replace(/\D/g, '').length < 10) { err.hidden = false; err.textContent = 'Please add a valid phone number.'; return; }
       var b = f.querySelector('button[type=submit]'); b.disabled = true; err.hidden = true;
-      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: n, email: m, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: name, email: m, phone: ph, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) throw 0; f.hidden = true; w.querySelector(".ihq-s").hidden = true; var nm = w.querySelector('.ihq-nm'); if (nm) nm.textContent = ', ' + n.split(/\s+/)[0]; w.querySelector('.ihq-card').classList.add('won'); w.querySelector(".ihq-h").hidden = true; w.querySelector(".ihq-k").hidden = true; w.querySelector('.ihq-done').hidden = false; fab.querySelector('span:last-child').textContent = "You're on the list"; })
+        .then(function (j) {
+          if (!j.ok) throw 0;
+          ['.ihq-f', '.ihq-s', '.ihq-h', '.ihq-k', '.ihq-tap'].forEach(function (s) { var el = s2.querySelector(s); if (el) el.hidden = true; });
+          w.querySelector('.ihq-nm').textContent = ', ' + name.split(/\s+/)[0];
+          w.querySelector('.ihq-card').classList.add('won');
+          w.querySelector('.ihq-done').hidden = false;
+          if (fab) fab.querySelector('span:last-child').textContent = "You're a member";
+        })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
     });
   }
