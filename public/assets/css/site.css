@@ -1222,3 +1222,7 @@ body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:none!important}
 .ihq-done ol b{color:var(--navy)}
 .ihq-close2{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px rgba(31,37,70,.2);width:100%;justify-content:center}
 .ihq-in [hidden]{display:none!important}
+/* Investor HQ button in brand green so it stands apart from the navy results */
+.ihq-fab{background:var(--em);color:#fff;box-shadow:0 14px 30px -10px rgba(16,130,87,.6)}
+.ihq-fab:hover{background:#0C6E49}
+.ihq-dot{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
