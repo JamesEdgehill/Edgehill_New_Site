@@ -66,6 +66,32 @@
       return ok;
     }
     $$('.tf-step[data-k=q5] input').forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('bad'); }); });
+
+    /* email typo check: suggest, never block */
+    var DOMS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.co.uk', 'live.com', 'yahoo.com', 'yahoo.co.uk', 'icloud.com', 'me.com', 'aol.com', 'btinternet.com', 'sky.com', 'msn.com', 'virginmedia.com', 'talktalk.net', 'protonmail.com'];
+    function dist(a, b) {
+      var m = [], i, j; for (i = 0; i <= a.length; i++) m[i] = [i];
+      for (j = 0; j <= b.length; j++) m[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+        m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return m[a.length][b.length];
+    }
+    var em = $('input[name=email]'), fix = $('.tf-fix');
+    function checkEmail() {
+      var v = em.value.trim().toLowerCase(), at = v.lastIndexOf('@'); fix.hidden = true;
+      if (at < 1) return;
+      var dom = v.slice(at + 1); if (!dom || DOMS.indexOf(dom) > -1) return;
+      var best = '', bd = 9;
+      DOMS.forEach(function (d) { var x = dist(dom, d); if (x < bd) { bd = x; best = d; } });
+      if (best && bd <= 2 && bd < dom.length / 2) {
+        var sug = em.value.trim().slice(0, at + 1) + best;
+        fix.innerHTML = 'Did you mean <button type="button">' + sug.replace(/[<>&"]/g, '') + '</button>?';
+        fix.hidden = false;
+        fix.querySelector('button').onclick = function () { em.value = sug; fix.hidden = true; em.classList.remove('bad'); };
+      }
+    }
+    em.addEventListener('blur', checkEmail);
+    em.addEventListener('input', function () { fix.hidden = true; });
     $('.tf-next').addEventListener('click', function () {
       if (!validContact()) return;
       var d = data('partial'), key = d.email + d.phone;

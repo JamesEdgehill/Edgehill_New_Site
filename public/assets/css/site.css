@@ -873,3 +873,7 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .tf-opts[hidden],.tf-foot[hidden],.tf-top[hidden],.tf-bar[hidden],.tf-done[hidden]{display:none!important}
 .tf-grid .tf-o span{padding-right:40px}
 @media(max-width:480px){.tf-grid .tf-o b{font-size:15px}}
+.tf-fix{font-size:13.5px;color:var(--soft);margin:8px 0 0}
+.tf-fix[hidden]{display:none}
+.tf-fix button{background:none;border:0;padding:0;font:600 13.5px Montserrat,sans-serif;color:var(--em);text-decoration:underline;cursor:pointer}
+.tf-who{font-size:13px;color:var(--soft);text-align:center;margin:-2px 0 0}
