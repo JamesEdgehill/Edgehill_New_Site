@@ -1,11 +1,12 @@
 ---
-// Home page team: everyone the same size, names under the photo, never over a face.
+// Home page team: the original circle portraits, used as supplied (no cropping), names underneath.
 import { TEAM } from '../data/site.js';
+const CIRCLE: Record<string, string> = { 'jamie-gillespie': 'jamie', 'james-naughalty': 'james', 'stephen-rowland': 'stephen', 'shannon-dunleavy': 'shannon', 'susy-still': 'susy' };
 ---
-<div class="tq">
+<div class="tq tq-c">
   {TEAM.map((t, i) => (
     <a class={`tq-p rv d${(i % 3) + 1}`} href="/about">
-      <span class="tq-ph"><img src={`/assets/img/${t.img}.webp?v=3`} alt={t.name} width="800" height="800" loading="lazy" /></span>
+      <img class="tq-ci" src={`/assets/img/team/${CIRCLE[t.img] || t.img}-circle.webp?v=1`} alt={t.name} width="560" height="560" loading="lazy" />
       <b>{t.name}</b><span class="tq-r">{t.role}</span>
     </a>
   ))}
