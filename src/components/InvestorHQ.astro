@@ -56,8 +56,14 @@ const PERKS = [
   function init() {
     var w = document.getElementById('ihq'); if (!w || w.dataset.ready) return; w.dataset.ready = 1;
     var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), f = w.querySelector('form'), err = w.querySelector('.ihq-err');
-    function open() { sh.hidden = false; requestAnimationFrame(function () { sh.classList.add('on'); }); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
-    function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; }, 300); fab.focus(); }
+    var lockY = 0;
+    function lock(on) {
+      var b = document.body;
+      if (on) { lockY = window.scrollY; b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.overflow = 'hidden'; }
+      else { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.overflow = ''; var h = document.documentElement, s = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, lockY); h.style.scrollBehavior = s; }
+    }
+    function open() { lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); }); var i = f.querySelector('input'); if (i && !matchMedia('(hover:none)').matches) i.focus(); }
+    function close() { sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); fab.focus({ preventScroll: true }); }, 300); }
     fab.addEventListener('click', open);
     var cn = w.querySelector('.ihq-c-name'), ni = f.querySelector('input[name=name]');
     ni.addEventListener('input', function () { var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });

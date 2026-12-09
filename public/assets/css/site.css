@@ -1268,3 +1268,39 @@ body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:none!important}
 @media(min-width:901px){.ihq-in{padding:30px 32px}}
 @media(prefers-reduced-motion:reduce){.ihq-card-in,.ihq-card-in::after{animation:none}}
 .ihq-c-mk{display:block;width:40px;height:42px;overflow:visible}
+/* Investor Club card: stones roll in top to bottom, off-white glow, gold free membership, one screen */
+.ihq-card-in::before{background:radial-gradient(closest-side,rgba(246,241,230,.22),rgba(246,241,230,0))}
+.ihq-c-free{border:0;padding:0;color:#D9C28A;letter-spacing:.16em;font-size:10px}
+.ihq-c-mk circle{transform-box:fill-box;transform-origin:center;opacity:0;transform:translate(-14px,0) rotate(-200deg) scale(.4)}
+.ihq-c-mk path{opacity:0}
+.ihq-sheet.on .ihq-c-mk circle{animation:ihqroll .9s cubic-bezier(.22,.9,.28,1.04) forwards}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(7){animation-delay:.25s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(6){animation-delay:.37s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(5){animation-delay:.49s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(4){animation-delay:.61s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(3){animation-delay:.73s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(2){animation-delay:.85s}
+.ihq-sheet.on .ihq-c-mk circle:nth-child(1){animation-delay:.97s}
+.ihq-sheet.on .ihq-c-mk path{animation:ihqfade .7s ease 1.2s forwards}
+@keyframes ihqroll{to{opacity:1;transform:none}}
+@keyframes ihqfade{to{opacity:1}}
+.ihq-sheet{overscroll-behavior:none;touch-action:none}
+.ihq-in{max-height:100vh;max-height:100dvh;touch-action:pan-y}
+@media(max-width:900px) and (max-height:820px){
+  .ihq-in{padding-top:16px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .ihq-card{max-width:250px;margin-bottom:12px}
+  .ihq-in h3,.ihq-h{font-size:24px;margin:2px 0 4px}
+  .ihq-s{font-size:13.5px;margin-bottom:12px}
+  .ihq-l{gap:8px 10px;margin-bottom:12px}
+  .ihq-f input{height:46px}
+  .ihq-f .btn{min-height:48px;margin-top:8px}
+  .ihq-p{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.ihq-c-mk circle,.ihq-c-mk path{opacity:1!important;transform:none!important;animation:none!important}}
+@media(max-width:900px) and (max-height:820px){
+  .ihq-card{max-width:268px}
+  .ihq-card-in{padding:13px 15px}
+  .ihq-c-mk{width:34px;height:36px}
+  .ihq-c-club{font-size:15px}
+  .ihq-c-bot b{font-size:12px}
+}
