@@ -1110,3 +1110,6 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 .ov.ov-scroll .ov-nav{touch-action:pan-y;overscroll-behavior:contain}
 .ov .ov-nav{overscroll-behavior:contain}
 .ov[class] .ov-nav{touch-action:pan-y}
+/* mobile menu: plus sits in a small rounded square */
+.ov-fin .pm{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid rgba(54,176,119,.45);background:linear-gradient(var(--em2),var(--em2)) center/12px 2px no-repeat,linear-gradient(var(--em2),var(--em2)) center/2px 12px no-repeat,rgba(54,176,119,.08);transition:transform .3s,background-color .2s}
+.ov-fin[open] .pm{transform:rotate(45deg)}
