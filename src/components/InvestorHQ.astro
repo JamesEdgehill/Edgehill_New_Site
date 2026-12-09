@@ -78,11 +78,14 @@ const PERKS = [
     hashOpen(); window.addEventListener('hashchange', hashOpen);
     var fl = w.querySelector('.ihq-flip'), typed = false, t1, t2;
     function flip(on) { fl.classList.toggle('back', on); }
-    fl.addEventListener('click', function () { clearTimeout(t1); clearTimeout(t2); flip(!fl.classList.contains('back')); });
-    function autoFlip() { clearTimeout(t1); clearTimeout(t2); flip(false); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      t1 = setTimeout(function () { if (!typed && !sh.hidden) { flip(true); t2 = setTimeout(function () { flip(false); }, 7000); } }, 5000); }
+    function stop() { clearTimeout(t1); clearInterval(t2); }
+    /* keep turning every 3.5 seconds until they start typing */
+    function cycle() { stop(); if (typed || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      t2 = setInterval(function () { if (sh.hidden || typed) return stop(); flip(!fl.classList.contains('back')); }, 3500); }
+    fl.addEventListener('click', function () { flip(!fl.classList.contains('back')); cycle(); });
+    function autoFlip() { flip(false); cycle(); }
     var cn = w.querySelector('.ihq-c-name'), ni = f.querySelector('input[name=name]');
-    ni.addEventListener('input', function () { typed = true; clearTimeout(t1); clearTimeout(t2); flip(false); var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });
+    ni.addEventListener('input', function () { typed = true; stop(); flip(false); var v = ni.value.trim(); cn.textContent = v || 'Your name'; cn.classList.toggle('set', !!v); });
     w.querySelector('.ihq-x').addEventListener('click', close);
     w.querySelector('.ihq-close2').addEventListener('click', close);
     sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
