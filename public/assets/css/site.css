@@ -987,3 +987,11 @@ html.tf-lock .mbar{display:none!important}
 .tf-done .tf-home[hidden]{display:none}
 .tf-done [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.tf-done *,.tf-done .tf-mk circle,.tf-done .tf-mk path{animation:none!important;opacity:1!important;transform:none!important}.tf-tick svg{stroke-dashoffset:0}}
+/* roadmap: two-word labels and live stage name */
+.rm .arc .wl{opacity:0;transform:translateY(6px);transform-box:fill-box;transition:opacity .5s ease var(--d),transform .5s ease var(--d)}
+.rm.on .arc .wl{opacity:1;transform:none}
+.rm .arc .semi{transition:fill .35s ease}
+.rm .arc .cur{transform-box:fill-box;transform-origin:center}
+.rm .arc .cur.pop{animation:rmpop .35s ease}
+@keyframes rmpop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rm .arc .wl{opacity:1;transform:none}}

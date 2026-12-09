@@ -4,14 +4,23 @@ import { STAGES } from '../data/site.js';
 const STN = ['#FFFFFF', '#DCE5F5', '#BBDADC', '#9AD0C3', '#78C5A9', '#57BB90', '#36B077'];
 const cx = 300, cy = 300, R = 230, rad = [13, 15, 17, 20, 23, 26, 30];
 const pts = rad.map((r, i) => { const a = Math.PI - (i * Math.PI) / 6; return { x: cx + R * Math.cos(a), y: cy - R * Math.sin(a), r }; });
+const WORDS = ['Tell us', 'Straight answer', 'Terms agreed', 'Paperwork in', 'Surveyor visits', 'Solicitors clear', 'Funds released'];
+// hand placed so no label touches a stone, another label or the semicircle
+const lab = [
+  { x: 36, y: 354, a: 'start' }, { x: 126, y: 203, a: 'start' }, { x: 164, y: 150, a: 'start' },
+  { x: 300, y: 118, a: 'middle' }, { x: 436, y: 150, a: 'end' }, { x: 458, y: 203, a: 'end' }, { x: 566, y: 362, a: 'end' },
+];
 const arc = `M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}`;
 ---
-<div class="rm rv">
-  <svg class="arc" viewBox="40 40 520 300" aria-hidden="true">
+<div class="rm rv" data-stages={JSON.stringify(STAGES.map((s) => s[0]))}>
+  <svg class="arc" viewBox="30 40 540 335" aria-hidden="true">
     <defs><linearGradient id="rmg" x1="0" x2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#36B077" /></linearGradient></defs>
     <path d={arc} fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2" stroke-dasharray="4 8" />
     <path class="pr" pathLength="100" d={arc} fill="none" stroke="url(#rmg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100" />
-    <path d={`M${cx - 95} ${cy} A95 95 0 0 1 ${cx + 95} ${cy} Z`} fill="rgba(255,255,255,.06)" /><rect x={cx - 3} y={cy - 97} width="6" height="99" fill="#0A1630" />
+    <path class="semi" d={`M${cx - 95} ${cy} A95 95 0 0 1 ${cx + 95} ${cy} Z`} fill="rgba(255,255,255,.06)" /><rect x={cx - 3} y={cy - 97} width="6" height="99" fill="#0A1630" />
+    {lab.map((l, i) => <text class="wl" x={l.x} y={l.y} text-anchor={l.a} font-size="16" font-weight="600" fill="#C9D3E6" font-family="Montserrat" style={`--d:${(0.3 + i * 0.25).toFixed(2)}s`}>{WORDS[i]}</text>)}
+    <text class="cur" x={cx} y={cy + 38} text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Montserrat"></text>
+    <text class="cur2" x={cx} y={cy + 56} text-anchor="middle" font-size="12" font-weight="600" fill="#36B077" font-family="Montserrat" letter-spacing="1.5"></text>
     {pts.map((p, i) => (
       <g>
         <circle class="sn" cx={p.x} cy={p.y} r={p.r} fill={STN[i]} style="transform-box:fill-box;transform-origin:center" />
@@ -24,3 +33,26 @@ const arc = `M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}`;
     <li class="ex"><span class="n">&rarr;</span><div><b>The exit</b><span>Refinance or sale, planned before you start.</span></div></li>
   </ol>
 </div>
+<script is:inline>
+(function () {
+  function run(rm) {
+    if (rm.dataset.played) return; rm.dataset.played = 1;
+    var names = JSON.parse(rm.getAttribute('data-stages') || '[]'), cur = rm.querySelector('.cur'), cur2 = rm.querySelector('.cur2'), semi = rm.querySelector('.semi');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function set(i) {
+      cur.textContent = names[i]; cur2.textContent = i === names.length - 1 ? 'DEAL DONE' : 'STAGE ' + (i + 1) + ' OF ' + names.length;
+      semi.style.fill = 'rgba(54,176,119,' + (0.06 + 0.3 * (i + 1) / names.length).toFixed(3) + ')';
+      cur.classList.remove('pop'); void cur.getBBox(); cur.classList.add('pop');
+    }
+    if (still) { set(names.length - 1); return; }
+    names.forEach(function (_, i) { setTimeout(function () { set(i); }, 250 + i * 250); });
+  }
+  function hook() {
+    document.querySelectorAll('.rm[data-stages]').forEach(function (rm) {
+      if (rm.classList.contains('on')) return run(rm);
+      new MutationObserver(function (m, o) { if (rm.classList.contains('on')) { o.disconnect(); run(rm); } }).observe(rm, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+  hook(); document.addEventListener('astro:page-load', hook);
+})();
+</script>
