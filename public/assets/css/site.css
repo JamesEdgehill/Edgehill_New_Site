@@ -1062,3 +1062,4 @@ html.tf-lock .mbar{display:none!important}
 .ov-tt b{font-size:14px}.ov-tt small{font-size:11.5px;white-space:nowrap}
 .ov-cta{gap:9px}
 .ov-cta .btn{min-height:48px}
+.pq cite::before{display:none}
