@@ -1063,3 +1063,10 @@ html.tf-lock .mbar{display:none!important}
 .ov-cta{gap:9px}
 .ov-cta .btn{min-height:48px}
 .pq cite::before{display:none}
+/* calculators: every option visible on phones, no sideways scroll */
+@media(max-width:700px){
+  .ctabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;overflow:visible;scroll-snap-type:none}
+  .ctabs button{grid-column:span 2;width:100%;padding:9px 4px;font-size:13.5px;text-align:center;white-space:nowrap;border-radius:10px;box-shadow:none}
+  .ctabs button:nth-child(4),.ctabs button:nth-child(5){grid-column:span 3}
+  .ctabs button[aria-selected=true]{box-shadow:none}
+}
