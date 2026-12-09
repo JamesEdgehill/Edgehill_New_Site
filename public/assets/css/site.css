@@ -1180,3 +1180,6 @@ html.vt-menu::view-transition-group(site-mbar){animation:none}
  .cpeek::after{content:"";position:absolute;left:0;right:0;top:100%;height:140px;background:rgba(10,22,48,.94)}
  .cpeek[hidden]{transform:translateY(160%)}
 }
+/* calculator result bar removed */
+.cpeek,.cpeek[hidden]{display:none!important}
+@media(max-width:900px){body:has(.cpeek) .mbar{display:grid!important}}
