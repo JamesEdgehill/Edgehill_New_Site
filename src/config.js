@@ -49,4 +49,4 @@ export const TRUSTPILOT = {
 };
 
 // Members area for investor tools and resources (name used on the sign-up; change here only)
-export const HQ_NAME = 'Investor HQ';
+export const HQ_NAME = 'The Edgehill Investor Club';
