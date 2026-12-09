@@ -29,6 +29,7 @@ const ENDS = [['No finance on it', 'None'], ['Within 3 months', 'Under 3 months'
 const HEARD = [['Google', 'Google'], ['Social media', 'Social'], ['Funding Clinic', 'Funding Clinic'], ['Partner or referral', 'Referral'], ['Event', 'Event'], ['Other', 'Other']];
 import Mark from './Mark.astro';
 const r = (n: string, v: string) => `${id}-${n}-${v.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+const tfv = Date.now().toString(36); // new on every build so phones never keep an old copy
 ---
 <form class="tf" id={id} data-form="deal-enquiry" data-preset={pre} novalidate autocomplete="off">
   <div class="tf-top">
@@ -135,4 +136,4 @@ const r = (n: string, v: string) => `${id}-${n}-${v.replace(/[^a-z0-9]/gi, '').t
   </div>
   <p class="tf-err" role="alert" hidden></p>
 </form>
-<script is:inline src="/assets/js/tapform.js?v=11" defer></script>
+<script is:inline src={`/assets/js/tapform.js?v=${tfv}`} defer></script>
