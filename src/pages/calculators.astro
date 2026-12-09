@@ -1,6 +1,5 @@
 ---
 import InvestorHQ from '../components/InvestorHQ.astro';
-import { HQ_NAME } from '../config.js';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { CALCS } from '../calc/ui';
@@ -41,10 +40,6 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
           <dl class="crows"></dl>
           <p class="cnote"></p>
           <a class="btn b1 csend" href={`/contact?type=${c.product}`}>Send these numbers to a broker <i>&rarr;</i></a>
-        </div>
-        <div class="csave">
-          <div class="csave-t"><b>Save this deal</b><span>Keep it in {HQ_NAME} with your other deals, lender updates and checklists. Free.</span></div>
-          <button type="button" class="csave-btn" data-ihq>Save my deal <i>&rarr;</i></button>
         </div>
       </div>
     ))}
