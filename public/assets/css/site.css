@@ -1416,3 +1416,14 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .ihq-nm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 .ihq-s1 .ihq-nm-row input{min-width:0;font-size:16px}
 .ihq-s1 input.bad{border-color:#E0868A}
+/* Investor Club pop-up: gold is the club colour, green stays for finance. Logo unchanged. */
+.ihq-sheet{--gold:#D9C28A;--gold2:#E8D6A6}
+.ihq-k{color:var(--gold)!important}
+.ihq-s1 .btn,.ihq-f .btn{background:linear-gradient(180deg,#E6D3A0,#CDB377)!important;color:#1A2142!important;box-shadow:0 12px 26px -12px rgba(217,194,138,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+.ihq-s1 .btn:hover,.ihq-f .btn:hover{background:linear-gradient(180deg,#EEDDB0,#D6BD84)!important}
+.ihq-s1 input:focus,.ihq-f input:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(217,194,138,.25)!important}
+.ihq-l li svg,.ihq-back li svg{stroke:var(--gold)}
+.ihq-p a{color:var(--gold2)!important}
+.ihq-card-in::before{background:radial-gradient(closest-side,rgba(217,194,138,.32),rgba(217,194,138,0))}
+.ihq-card.won .ihq-card-in{box-shadow:0 30px 50px -22px rgba(0,0,0,.75),inset 0 0 0 1.5px rgba(217,194,138,.7)}
+.ihq-done ol li::marker{color:var(--gold)}
