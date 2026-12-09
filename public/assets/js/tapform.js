@@ -12,6 +12,8 @@
     var cur = 0, partialSent = '', N = steps.length;
     var leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
+    /* always start blank: stop the browser refilling answers from a previous visit */
+    f.reset(); $$('input[type=radio],input[type=checkbox]').forEach(function (i) { i.checked = false; });
     var pre = MAP[(qs.get('type') || '').replace(/[^a-z-]/g, '')] || f.dataset.preset;
     if (pre) { var o = f.querySelector('input[name=financeType][value="' + pre + '"]'); if (o) o.checked = true; }
     var desc = qs.get('desc'); if (desc) $('input[name=description]').value = desc.slice(0, 1000);

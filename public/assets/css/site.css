@@ -922,3 +922,9 @@ html.tf-lock .mbar{display:none!important}
 .tf-c input:checked+span{color:#fff!important;opacity:1}
 .tf-full [data-k=q6]{gap:14px}
 .tf-t span::before{flex:none}
+/* opt-in row: let chips size to their words and wrap if the phone uses large text */
+.tf-row{flex-wrap:wrap}
+.tf-row .tf-c{flex:1 1 auto}
+.tf-row .tf-c span{padding:0 12px!important;white-space:nowrap}
+.tf-t span::before{margin-right:7px}
+.tf-c span,.tf-o span{transition:none}
