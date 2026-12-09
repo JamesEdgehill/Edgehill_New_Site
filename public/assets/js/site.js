@@ -117,7 +117,13 @@
   /* ---------- menu ---------- */
   nav = $('#nav'); ov = $('#ov'); burg = $('#burg');
   if (burg) burg.addEventListener('click', function () { menu(!ov.classList.contains('open')); });
-  if (ov) ov.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  if (ov) ov.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    /* tapping a page in the menu: leave the menu showing so it can slide away left as the new page slides in */
+    var u = new URL(a.href, location.href);
+    if (u.origin === location.origin && u.pathname !== location.pathname && !a.target && !a.classList.contains('ov-deal') && document.startViewTransition && !reduce) { window.__fromMenu = 1; return; }
+    menu(false);
+  });
 
   /* ---------- scroll: nav, mobile bar, statement, hero mark ---------- */
   mbar = $('#mbar'); stm = $('#stm'); hmk = $('.hmk');
