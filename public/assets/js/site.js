@@ -12,7 +12,7 @@
   function menu(open) {
     if (!ov || !burg) return;
     if (open) $$('a[href^="/"]', ov).forEach(function (a) { prefetch(a.href); });
-    if (open) { $$('details', ov).forEach(function (d) { d.open = false; }); var n = $('.ov-nav', ov); if (n) n.scrollTop = 0; }
+    if (open) { fitMenu(); $$('details', ov).forEach(function (d) { d.open = false; }); var n = $('.ov-nav', ov); if (n) n.scrollTop = 0; }
     ov.classList.toggle('open', open);
     ov.setAttribute('aria-hidden', !open);
     document.body.classList.toggle('menu-open', open);
@@ -20,6 +20,17 @@
     burg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
   }
+  /* the open menu always fits one screen: drop descriptions, then the team row, only if needed */
+  function fitMenu() {
+    if (!ov) return;
+    ov.style.setProperty('--ovh', window.innerHeight + 'px');
+    ov.classList.remove('ov-tight', 'ov-tighter');
+    var n = $('.ov-nav', ov); if (!n) return;
+    var fits = function () { return n.scrollHeight <= n.clientHeight + 1; };
+    if (!fits()) ov.classList.add('ov-tight');
+    if (!fits()) ov.classList.add('ov-tighter');
+  }
+  window.addEventListener('resize', function () { if (ov && ov.classList.contains('open')) fitMenu(); });
   function onScroll() {
     var y = window.scrollY;
     if (nav) nav.classList.toggle('sc', y > 30);
