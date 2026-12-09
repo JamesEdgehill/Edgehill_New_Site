@@ -995,3 +995,12 @@ html.tf-lock .mbar{display:none!important}
 .rm .arc .cur.pop{animation:rmpop .35s ease}
 @keyframes rmpop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rm .arc .wl{opacity:1;transform:none}}
+/* home team: equal portraits, names below */
+.tq{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px}
+.tq-p{flex:0 0 calc((100% - 36px)/3);display:block;text-align:left;color:var(--navy)}
+.tq-ph{display:block;border-radius:12px;overflow:hidden;background:var(--cloud);aspect-ratio:4/5;box-shadow:0 18px 36px -24px rgba(10,22,48,.45)}
+.tq-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tq-p:hover .tq-ph img{transform:scale(1.04)}
+.tq-p b{display:block;margin-top:12px;font-size:15.5px;font-weight:600;line-height:1.3}
+.tq-r{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--soft)}
+@media(max-width:760px){.tq{gap:24px 14px}.tq-p{flex-basis:calc((100% - 14px)/2)}.tq-p b{font-size:15px}.tq-r{font-size:12.5px}}

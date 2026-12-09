@@ -1,10 +1,12 @@
 ---
+// Home page team: everyone the same size, names under the photo, never over a face.
 import { TEAM } from '../data/site.js';
-const [jamie, ...rest] = TEAM;
 ---
-<div class="mo">
-  <a class="mo-lead rv" href="/about"><img src="/assets/img/jamie-portrait.webp?v=3" alt="Jamie Gillespie" width="900" height="1125" loading="lazy" /><span><b>{jamie.name}</b>{jamie.role}</span></a>
-  {rest.map((t, i) => (
-    <a class={`mo-p rv d${(i % 3) + 1}`} href="/about"><img src={`/assets/img/${t.img}.webp?v=3`} alt={t.name} width="800" height="800" loading="eager" /><span><b>{t.name}</b>{t.role}</span></a>
+<div class="tq">
+  {TEAM.map((t, i) => (
+    <a class={`tq-p rv d${(i % 3) + 1}`} href="/about">
+      <span class="tq-ph"><img src={`/assets/img/${t.img}.webp?v=3`} alt={t.name} width="800" height="800" loading="lazy" /></span>
+      <b>{t.name}</b><span class="tq-r">{t.role}</span>
+    </a>
   ))}
 </div>
