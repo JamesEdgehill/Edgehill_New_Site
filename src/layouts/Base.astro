@@ -89,7 +89,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
     try { if (sessionStorage.getItem('eh_intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); else sessionStorage.setItem('eh_intro', '1'); } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
   <script src={`/assets/js/site.js?v=${v}`} defer></script>
-  <script is:inline>if(!window.__tfG){window.__tfG=1;addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"]');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();f.__open()}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
+  <script is:inline>if(!window.__tfG){window.__tfG=1;addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"],#ov a.ov-deal');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();var o=document.getElementById('ov'),b=document.getElementById('burg');if(o&&o.classList.contains('open')&&b)b.click();setTimeout(function(){f.__open()},o&&o.classList.contains('open')?0:0)}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
   <ClientRouter fallback="animate" />
   <slot name="head" />
 </head>
@@ -130,25 +130,29 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 </div></header>
 <div class="ov" id="ov" aria-hidden="true">
   <nav class="ov-nav" aria-label="Mobile">
-    <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}>Home<i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}>Home</a>
     <details class="ov-fin"{...(path.startsWith('/products') ? { open: true } : {})}>
-      <summary>What we fund<span class="pm" aria-hidden="true"></span></summary>
+      <summary><span>What we fund<small>Bridging, buy-to-let, HMO, development</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a data-astro-prefetch="viewport" href={i.href}>{i.t}</a>)}</>)}<a data-astro-prefetch="viewport" href="/products" class="all">Not sure? See all finance types</a></div>
     </details>
-    <a data-astro-prefetch="viewport" href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span><i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span></a>
     <details class="ov-fin"{...(inG(KIT) ? { open: true } : {})}>
-      <summary>Investor toolkit<span class="pm" aria-hidden="true"></span></summary>
+      <summary><span>Investor toolkit<small>HMO yield map, timelines, calculators</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-list">{KIT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
     </details>
     <details class="ov-fin"{...(inG(ABOUT) ? { open: true } : {})}>
-      <summary>About<span class="pm" aria-hidden="true"></span></summary>
+      <summary><span>About<small>Our story and the team</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-list">{ABOUT.map((i) => <a data-astro-prefetch="viewport" href={i.href}><b>{i.t}</b><span>{i.d}</span></a>)}</div>
     </details>
-    <a data-astro-prefetch="viewport" href="/contact" class={cur('/contact')}>Contact<i>&rarr;</i></a>
+    <a data-astro-prefetch="viewport" href="/contact" class={cur('/contact')}><span>Contact<small>Call, WhatsApp or email us</small></span></a>
   </nav>
   <div class="ov-cta">
+    <a class="ov-trust" href="/about">
+      <span class="ov-av">{['jamie', 'james', 'stephen', 'shannon', 'susy'].map((n) => <img src={`/assets/img/team/${n}-circle.webp?v=1`} alt="" width="40" height="40" loading="lazy" />)}</span>
+      <span class="ov-tt"><b>Real people reply</b><small><span class="ov-st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Trustpilot reviews</small></span>
+    </a>
     <div class="two-btn"><a class="btn b2" href={CONTACT.phoneHref}>Call</a><a class="btn b2" href={CONTACT.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></div>
-    <a class="btn b1" href="/contact">Get your deal looked at <i>&rarr;</i></a>
+    <a class="btn b1 ov-deal" href="/contact">Get your deal looked at <i>&rarr;</i></a>
   </div>
 </div>
 
