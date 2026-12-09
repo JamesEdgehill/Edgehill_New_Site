@@ -130,13 +130,7 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     pageObservers.push(io);
-    $$('.rv').forEach(function (el) { if (el.tagName !== 'H2') io.observe(el); });
-    /* clipped headings count as invisible, so watch the block they sit in and reveal them from that */
-    var ioH = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.__h2.forEach(function (h) { h.classList.add('on'); }); ioH.unobserve(e.target); } });
-    }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
-    pageObservers.push(ioH);
-    $$('h2.rv').forEach(function (h) { var b = h.parentElement; (b.__h2 = b.__h2 || []).push(h); ioH.observe(b); });
+    $$('.rv').forEach(function (el) { io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('on'); }); }
 
   /* ---------- hero lines: written in word by word, then out (after the intro) ---------- */
