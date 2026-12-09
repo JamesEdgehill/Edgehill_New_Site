@@ -47,3 +47,6 @@ export const TRUSTPILOT = {
   businessUnitId: '693bea9ec83da4b069dddb5a',
   url: 'https://uk.trustpilot.com/review/edgehillpropertyfinance.com',
 };
+
+// Members area for investor tools and resources (name used on the sign-up; change here only)
+export const HQ_NAME = 'Investor HQ';

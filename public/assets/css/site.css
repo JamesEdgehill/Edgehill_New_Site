@@ -1191,3 +1191,34 @@ html.vt-menu::view-transition-group(site-mbar){animation:none}
  body:has(.cpeek) main{padding-bottom:76px}
 }
 @media(min-width:901px){.cpeek{display:none!important}}
+/* Investor HQ sign-up (calculators page, in place of the chat bubble) */
+body:has(#ihq) chat-widget,body:has(#ihq) [id^="lc_"]{display:none!important}
+.ihq-fab{position:fixed;right:16px;bottom:24px;z-index:44;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:600 14px Montserrat,sans-serif;box-shadow:0 14px 30px -10px rgba(10,22,48,.55);cursor:pointer}
+.ihq-fab:hover{background:#13254A}
+.ihq-dot{width:9px;height:9px;border-radius:50%;background:var(--em2);box-shadow:0 0 0 4px rgba(54,176,119,.22)}
+@media(max-width:900px){.ihq-fab{bottom:88px;right:12px;padding:11px 16px;font-size:13.5px}}
+.ihq-sheet{position:fixed;inset:0;z-index:310;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,22,48,0);transition:background .3s}
+.ihq-sheet.on{background:rgba(10,22,48,.55)}
+.ihq-sheet[hidden]{display:none}
+.ihq-in{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;color:var(--navy);border-radius:18px 18px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ihq-sheet.on .ihq-in{transform:none}
+@media(min-width:901px){.ihq-sheet{align-items:center}.ihq-in{border-radius:16px;padding:32px}}
+.ihq-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--cloud);color:var(--navy);font-size:22px;cursor:pointer}
+.ihq-k{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--em);margin:0}
+.ihq-in h3{font-size:28px;letter-spacing:-.02em;margin:6px 0 6px}
+.ihq-s{color:var(--soft);font-size:15px;margin:0 0 16px}
+.ihq-l{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.ihq-l li{display:grid;grid-template-columns:18px 1fr;gap:0 10px;font-size:14px}
+.ihq-l li::before{content:"";grid-row:1/3;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#E7F5EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' fill='none' stroke='%23108257' stroke-width='2'%3E%3Cpath d='M1 4l3 3 5-6'/%3E%3C/svg%3E") no-repeat center}
+.ihq-l b{font-weight:600}.ihq-l span{color:var(--soft);font-size:13px}
+.ihq-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.ihq-row{grid-template-columns:1fr}}
+.ihq-f input{width:100%;height:50px;border:1.5px solid rgba(31,37,70,.16);border-radius:10px;padding:0 14px;font:16px Montserrat,sans-serif;color:var(--navy)}
+.ihq-f input:focus{outline:0;border-color:var(--em);box-shadow:0 0 0 3px rgba(16,130,87,.15)}
+.ihq-f .btn{width:100%;justify-content:center;margin-top:10px;min-height:52px}
+.ihq-err{color:#C0392B;font-size:13.5px;font-weight:600;margin:8px 0 0}
+.ihq-p{font-size:12px;color:var(--soft);margin:10px 0 0}.ihq-p a{color:var(--em);text-decoration:underline}
+.ihq-done ol{margin:10px 0 18px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:#4b5874}
+.ihq-done ol b{color:var(--navy)}
+.ihq-close2{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px rgba(31,37,70,.2);width:100%;justify-content:center}
+.ihq-in [hidden]{display:none!important}
