@@ -949,3 +949,9 @@ html.tf-lock .mbar{display:none!important}
 .pq.pq-card cite{color:var(--soft);font-size:12px;margin-top:12px}
 .pq.pq-card cite::before{display:none}
 .why-q li::before{min-width:24px;font-variant-numeric:tabular-nums}
+/* finance timelines: on phones show every finance type at once, no hidden sideways scroll */
+@media(max-width:700px){
+  .tlx-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin-right:0;padding-right:0}
+  .tlx-pick button{width:100%;justify-content:center;text-align:center;padding:12px 8px;font-size:13.5px}
+  .tlx-pick button:last-child:nth-child(odd){grid-column:1/-1}
+}
