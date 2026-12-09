@@ -104,6 +104,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   <script src={`/assets/js/site.js?v=${v}`} defer></script>
   <script is:inline>if(!window.__tfG){window.__tfG=1;addEventListener('popstate',function(e){var f=document.querySelector('form.tf.tf-full');if(f&&f.__close&&f.__close())e.stopImmediatePropagation()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#mbar a[href="/contact"],#ov a.ov-deal');if(!a)return;var f=document.querySelector('form.tf');if(f&&f.__open){e.preventDefault();e.stopPropagation();var o=document.getElementById('ov'),b=document.getElementById('burg');if(o&&o.classList.contains('open')&&b)b.click();setTimeout(function(){f.__open()},o&&o.classList.contains('open')?0:0)}else{try{sessionStorage.setItem('tf_open','1')}catch(x){}}},true)}</script>
   <ClientRouter fallback="animate" />
+  <script is:inline>if(!window.__vtG){window.__vtG=1;var rm=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('astro:before-swap',function(e){if(rm.matches)return;var l=e.newDocument.getElementById('vt-scan');if(l)l.classList.add('go')});document.addEventListener('astro:page-load',function(){var l=document.getElementById('vt-scan');if(l)setTimeout(function(){l.classList.remove('go')},700)})}</script>
   <slot name="head" />
 </head>
 <body>
@@ -169,6 +170,7 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
   </div>
 </div>
 
+<div id="vt-scan" aria-hidden="true"></div>
 <main id="main">
   <slot />
 </main>
