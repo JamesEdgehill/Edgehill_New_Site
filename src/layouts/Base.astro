@@ -144,16 +144,16 @@ const cfg = { liveHost: LIVE_HOST, ga4: GA4_ID, chat: GHL_CHAT_WIDGET_ID, tp: TR
 <div class="ov" id="ov" aria-hidden="true">
   <nav class="ov-nav" aria-label="Mobile">
     <a data-astro-prefetch="viewport" href="/" class={path === '/' ? 'cur' : undefined}>Home</a>
-    <details class="ov-fin"{...(path.startsWith('/products') ? { open: true } : {})}>
+    <details class="ov-fin">
       <summary><span>What we fund<small>Bridging, buy-to-let, HMO, development</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-grp">{FUND.map((g) => <><p>{g.h}</p>{g.items.map((i) => <a data-astro-prefetch="viewport" href={i.href}>{i.t}</a>)}</>)}<a data-astro-prefetch="viewport" href="/products" class="all">Not sure? See all finance types</a></div>
     </details>
     <a data-astro-prefetch="viewport" href="/funding-clinic" class={cur('/funding-clinic')}><span>Funding Clinic<small>Free, every Wednesday at 1:30pm</small></span></a>
-    <details class="ov-fin"{...(inG(KIT) ? { open: true } : {})}>
+    <details class="ov-fin">
       <summary><span>Investor toolkit<small>HMO yield map, timelines, calculators</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-list">{KIT.map((i) => <a data-astro-prefetch="viewport" href={i.href} class={path === i.href ? 'cur' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICO[i.href] || ''} /></svg><span class="ol-t"><b>{i.t}</b><span>{i.d}</span></span></a>)}</div>
     </details>
-    <details class="ov-fin"{...(inG(ABOUT) ? { open: true } : {})}>
+    <details class="ov-fin">
       <summary><span>About<small>Our story and the team</small></span><span class="pm" aria-hidden="true"></span></summary>
       <div class="ov-list">{ABOUT.map((i) => <a data-astro-prefetch="viewport" href={i.href} class={path === i.href ? 'cur' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICO[i.href] || ''} /></svg><span class="ol-t"><b>{i.t}</b><span>{i.d}</span></span></a>)}</div>
     </details>

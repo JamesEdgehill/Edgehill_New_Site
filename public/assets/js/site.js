@@ -12,6 +12,7 @@
   function menu(open) {
     if (!ov || !burg) return;
     if (open) $$('a[href^="/"]', ov).forEach(function (a) { prefetch(a.href); });
+    if (open) { $$('details', ov).forEach(function (d) { d.open = false; }); var n = $('.ov-nav', ov); if (n) n.scrollTop = 0; }
     ov.classList.toggle('open', open);
     ov.setAttribute('aria-hidden', !open);
     document.body.classList.toggle('menu-open', open);
