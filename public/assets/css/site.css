@@ -1386,3 +1386,23 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .ihq-c-mid .ihq-c-free{display:block;margin-top:5px;font-size:9px;letter-spacing:.14em}
 .ihq-c-no{font-variant-numeric:tabular-nums;letter-spacing:.12em!important;color:#fff!important}
 @media(max-width:900px) and (max-height:820px){.ihq-c-mono{width:30px;height:30px;font-size:11px}.ihq-c-mid .ihq-c-free{font-size:8.5px}}
+/* Investor Club thank-you: logo stones roll in, thank you writes out, next steps fade in */
+.ihq-d-mk{display:flex;justify-content:center;margin:4px 0 6px}
+.ihq-d-mk svg{width:84px;height:86px}
+.ihq-done .ihq-d-mk circle{opacity:0;transform:translateY(-26px) scale(.4);transform-box:fill-box;transform-origin:center}
+.ihq-done .ihq-d-mk path{opacity:0}
+.ihq-done.play .ihq-d-mk circle{animation:ihqStone .7s cubic-bezier(.25,1.35,.45,1) forwards}
+.ihq-done.play .ihq-d-mk circle:nth-child(1){animation-delay:.15s}.ihq-done.play .ihq-d-mk circle:nth-child(2){animation-delay:.33s}.ihq-done.play .ihq-d-mk circle:nth-child(3){animation-delay:.51s}.ihq-done.play .ihq-d-mk circle:nth-child(4){animation-delay:.69s}.ihq-done.play .ihq-d-mk circle:nth-child(5){animation-delay:.87s}.ihq-done.play .ihq-d-mk circle:nth-child(6){animation-delay:1.05s}.ihq-done.play .ihq-d-mk circle:nth-child(7){animation-delay:1.23s}
+.ihq-done.play .ihq-d-mk path{animation:ihqFade .8s ease 1.45s forwards}
+@keyframes ihqStone{to{opacity:1;transform:none}}
+@keyframes ihqFade{to{opacity:1}}
+.ihq-done .ihq-ty{font-size:clamp(26px,7vw,32px);letter-spacing:-.02em;margin:10px 0 8px;color:#fff;min-height:1.2em}
+.ihq-ty .ihq-nm span{display:inline-block;white-space:pre;opacity:0;transform:translateY(6px);filter:blur(3px)}
+.ihq-done.play .ihq-ty .ihq-nm span{animation:ihqWrite .35s ease forwards}
+@keyframes ihqWrite{to{opacity:1;transform:none;filter:none}}
+.ihq-done .ihq-d-sub,.ihq-done li,.ihq-done .ihq-close2{opacity:0;transform:translateY(10px)}
+.ihq-done.play .ihq-d-sub,.ihq-done.play li,.ihq-done.play .ihq-close2{animation:ihqUp .55s ease forwards}
+@keyframes ihqUp{to{opacity:1;transform:none}}
+.ihq-done .ihq-d-sub{margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){.ihq-done *{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+.ihq-done p.ihq-d-sub{text-align:center;margin:0 auto 8px;max-width:30ch}

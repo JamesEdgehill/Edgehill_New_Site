@@ -61,8 +61,9 @@ const PERKS = [
       </form>
       </div>
       <div class="ihq-done" hidden>
-        <h3>Welcome to the club<span class="ihq-nm"></span>.</h3>
-        <p>Here is what happens next:</p>
+        <div class="ihq-d-mk"><Mark tone="dark" id="ihq-dmk" width={84} height={86} /></div>
+        <h3 class="ihq-ty" aria-label="Thank you"><span class="ihq-nm"></span></h3>
+        <p class="ihq-d-sub">Welcome to The Edgehill Investor Club. Here is what happens next:</p>
         <ol>
           <li><b>Keep your number.</b> Your membership number is <b class="ihq-no2"></b>.</li>
           <li><b>Check your inbox.</b> A welcome email is on its way.</li>
@@ -150,9 +151,15 @@ const PERKS = [
         .then(function (j) {
           if (!j.ok) throw 0;
           ['.ihq-f', '.ihq-s', '.ihq-h', '.ihq-k', '.ihq-tap'].forEach(function (s) { var el = s2.querySelector(s); if (el) el.hidden = true; });
-          w.querySelector('.ihq-nm').textContent = ', ' + name.split(/\s+/)[0];
-          w.querySelector('.ihq-card').classList.add('won');
-          w.querySelector('.ihq-done').hidden = false;
+          /* thank-you: stones roll in, the words write out, then next steps fade in */
+          var t = 'Thank you, ' + name.split(/\s+/)[0] + '.', ty = w.querySelector('.ihq-nm'), h = w.querySelector('.ihq-ty');
+          h.setAttribute('aria-label', t); ty.textContent = '';
+          t.split('').forEach(function (ch, i) { var s = document.createElement('span'); s.textContent = ch; s.style.animationDelay = (1.75 + i * 0.055).toFixed(3) + 's'; ty.appendChild(s); });
+          var after = 1.75 + t.length * 0.055 + 0.25;
+          w.querySelector('.ihq-d-sub').style.animationDelay = after.toFixed(2) + 's';
+          [].forEach.call(w.querySelectorAll('.ihq-done li, .ihq-close2'), function (el, i) { el.style.animationDelay = (after + 0.35 + i * 0.22).toFixed(2) + 's'; });
+          s2.hidden = true;
+          var d = w.querySelector('.ihq-done'); d.hidden = false; void d.offsetWidth; d.classList.add('play');
           if (fab) fab.querySelector('span:last-child').textContent = "You're a member";
         })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
