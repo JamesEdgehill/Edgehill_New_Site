@@ -1113,3 +1113,16 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 /* mobile menu: plus sits in a small rounded square */
 .ov-fin .pm{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid rgba(54,176,119,.45);background:linear-gradient(var(--em2),var(--em2)) center/12px 2px no-repeat,linear-gradient(var(--em2),var(--em2)) center/2px 12px no-repeat,rgba(54,176,119,.08);transition:transform .3s,background-color .2s}
 .ov-fin[open] .pm{transform:rotate(45deg)}
+/* mobile menu opening: a touch slower and smoother */
+.ov-nav>a,.ov-fin summary{transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1),color .2s}
+.ov.open .ov-nav>*:nth-child(1)>summary,.ov.open .ov-nav>a:nth-child(1){transition-delay:.08s}
+.ov.open .ov-nav>*:nth-child(2)>summary,.ov.open .ov-nav>a:nth-child(2){transition-delay:.15s}
+.ov.open .ov-nav>*:nth-child(3)>summary,.ov.open .ov-nav>a:nth-child(3){transition-delay:.22s}
+.ov.open .ov-nav>*:nth-child(4)>summary,.ov.open .ov-nav>a:nth-child(4){transition-delay:.29s}
+.ov.open .ov-nav>*:nth-child(5)>summary,.ov.open .ov-nav>a:nth-child(5){transition-delay:.36s}
+.ov.open .ov-nav>*:nth-child(6)>summary,.ov.open .ov-nav>a:nth-child(6){transition-delay:.43s}
+.ov-cta{transform:translateY(24px);opacity:0;transition:transform .65s cubic-bezier(.22,.8,.24,1) .18s,opacity .5s ease .18s}
+.ov.open .ov-cta{transform:none;opacity:1}
+.ov-trust{transition:opacity .5s ease .5s,transform .5s ease .5s}
+.ov:not(.open) .ov-cta,.ov:not(.open) .ov-trust{transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.ov-nav>a,.ov-fin summary,.ov-cta,.ov-trust{transition:none!important;transform:none!important}}
