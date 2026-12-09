@@ -1444,3 +1444,4 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 @media(prefers-reduced-motion:reduce){.tf-done .tf-club,.tf-club::after{animation:none!important;opacity:1!important;transform:none!important}}
 .tf-done .tf-club .tf-club-h{color:#fff}.tf-done .tf-club .tf-club-k{color:#D9C28A}
 .tf-done.play>.tf-club:not(.tf-anim){animation:tfClubIn .7s cubic-bezier(.2,1.2,.4,1) 2.1s both}
+.tf-club-b[hidden]{display:none!important}

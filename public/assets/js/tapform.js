@@ -1,6 +1,6 @@
 /* Edgehill standard enquiry form: one tap per screen. */
 (function () {
-  var V = 12; window.__tfV = V;
+  var V = 13; window.__tfV = V;
   var qs;
   var MAP = { 'bridging-finance': 'Bridging', 'auction-finance': 'Bridging', 'refurbishment-finance': 'Bridging', 'btl-mortgages': 'Buy-to-let or HMO mortgage', 'hmo-mortgages': 'Buy-to-let or HMO mortgage', 'development-finance': 'Development', 'commercial-finance': 'Commercial' };
   function init() {
@@ -159,7 +159,8 @@
         }; }
         /* Investor Club invite: details carried over so it is one tap to join */
         var cl = $('.tf-club'), joined = false; try { joined = !!sessionStorage.getItem('eh_club_joined'); } catch (e) {}
-        if (cl) { cl.hidden = joined || !document.getElementById('ihq'); var cb = $('.tf-club-b'); if (cb) cb.onclick = function () {
+        if (cl) { cl.hidden = !document.getElementById('ihq');
+          if (joined) { cl.querySelector('.tf-club-k').lastChild.textContent = 'Member'; cl.querySelector('.tf-club-s').textContent = "You're already in the club. Your log-in details will follow by email."; var b0 = cl.querySelector('.tf-club-b'); if (b0) b0.hidden = true; } var cb = $('.tf-club-b'); if (cb) cb.onclick = function () {
           var nm = String(d.name || '').trim().split(/\s+/), pre = { first: nm[0] || '', last: nm.slice(1).join(' '), email: d.email || '', phone: d.phone || '' };
           var go2 = function () { var hq = document.getElementById('ihq'); if (hq && hq.__open) hq.__open(pre); };
           if (isFull) { if (history.state && history.state.tf) history.back(); setTimeout(function () { if (isFull) full(false); go2(); }, 320); } else go2();
