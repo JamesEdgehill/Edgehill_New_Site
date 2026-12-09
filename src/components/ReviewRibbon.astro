@@ -1,11 +1,24 @@
 ---
 // Slow moving line of five-star Trustpilot review titles. Quotes only, no cards.
-import { REVIEWS } from '../data/site.js';
 import { TRUSTPILOT } from '../config.js';
 const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>';
-const row = REVIEWS.map(([t, n]) => ({ t, n }));
-// second line runs the other way, starting part way through so the two lines never match
-const row2 = [...row.slice(2), ...row.slice(0, 2)].reverse();
+// Five-star Trustpilot reviews, wording taken from each review's title or opening line (checked 9 Dec 2026).
+// Split across the two lines so the same quote never shows on both at once.
+const row = [
+  { t: 'Fantastic experience with the team at Edgehill', n: 'S.' },
+  { t: 'Professional, friendly and always going the extra mile', n: 'Tony G.' },
+  { t: 'Excellent service from start to finish', n: 'Gabby' },
+  { t: 'Complex project, big results', n: 'Sophie M.' },
+  { t: 'Great service from Jamie and Shannon', n: 'Trustpilot reviewer' },
+  { t: 'Expertise shone through', n: 'Chris A.' },
+];
+const row2 = [
+  { t: 'We had a really positive experience working with the team', n: 'Severine H.' },
+  { t: 'Absolutely brilliant team', n: 'Ash' },
+  { t: 'Exceptional service, auction deadlines handled with ease', n: 'Jennie-Louise T.' },
+  { t: 'Have had a good customer journey experience', n: 'Ngozi I.' },
+  { t: "It's been an absolute pleasure working with Edgehill", n: 'Wes B.' },
+];
 ---
 <div class="rbn rv">
   <a class="rbn-h" href={TRUSTPILOT.url} target="_blank" rel="noopener">
