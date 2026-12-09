@@ -1151,9 +1151,14 @@ body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
 .ov.open .ov-trust{transition-delay:.75s}
 @media(prefers-reduced-motion:reduce){.ov.open{animation:none}.ov::after{display:none}}
 .ov::after{height:3px;background:linear-gradient(90deg,rgba(54,176,119,0),#B8F0D2 25%,#fff 50%,#B8F0D2 75%,rgba(54,176,119,0));box-shadow:0 0 14px 3px rgba(54,176,119,.9),0 0 40px 10px rgba(54,176,119,.45),0 -30px 60px 0 rgba(54,176,119,.18)}
-/* page to page: a soft cross-fade so each page blends in */
-html::view-transition-old(root){animation:vtout .28s ease both}
-html::view-transition-new(root){animation:vtin .5s cubic-bezier(.25,.6,.3,1) both}
-@keyframes vtout{to{opacity:0}}
-@keyframes vtin{from{opacity:0}to{opacity:1}}
+/* page to page: header and bottom bar stay perfectly still, the content cross-fades underneath (no flash) */
+#nav{view-transition-name:site-nav}
+#mbar{view-transition-name:site-mbar}
+html::view-transition-group(site-nav),html::view-transition-group(site-mbar){animation:none}
+html::view-transition-old(site-nav),html::view-transition-old(site-mbar){display:none}
+html::view-transition-new(site-nav),html::view-transition-new(site-mbar){animation:none}
+html::view-transition-old(root){animation:vtout .22s cubic-bezier(.4,0,1,1) both}
+html::view-transition-new(root){animation:vtin .26s cubic-bezier(0,0,.2,1) both}
+@keyframes vtout{from{opacity:1}to{opacity:0}}
+@keyframes vtin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}}
