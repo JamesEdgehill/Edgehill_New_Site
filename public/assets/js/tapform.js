@@ -143,6 +143,7 @@
         steps.forEach(function (s) { s.hidden = true; });
         $('.tf-top').hidden = true; $('.tf-bar').hidden = true; $('.tf-foot').hidden = true;
         done = true; var dn = $('.tf-done'); dn.hidden = false; dn.focus();
+        var hb = $('.tf-home'); if (hb) { hb.hidden = !isFull; hb.onclick = function () { if (history.state && history.state.tf) history.back(); else full(false); }; }
         if (res.j.preview) f.querySelector('.wz-pv').hidden = false;
         if (window.gtag) gtag('event', 'generate_lead', { form: d.form, finance_type: d.financeType });
       }).catch(function (x) {
