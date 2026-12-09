@@ -1,0 +1,22 @@
+---
+// Slow moving line of five-star Trustpilot review titles. Quotes only, no cards.
+import { REVIEWS } from '../data/site.js';
+import { TRUSTPILOT } from '../config.js';
+const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>';
+const row = REVIEWS.map(([t, n]) => ({ t, n }));
+---
+<div class="rbn rv">
+  <a class="rbn-h" href={TRUSTPILOT.url} target="_blank" rel="noopener">
+    <span class="rbn-st" set:html={star.repeat(5)} />
+    <span>Five-star reviews on Trustpilot</span>
+  </a>
+  <div class="rbn-v" aria-label="Client reviews">
+    <div class="rbn-t">
+      {[0, 1].map((k) => (
+        <ul aria-hidden={k === 1 ? 'true' : undefined}>
+          {row.map((r) => <li><q>{r.t}</q><span>{r.n}</span><i set:html={star} /></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</div>

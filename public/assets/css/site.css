@@ -1011,3 +1011,19 @@ html.tf-lock .mbar{display:none!important}
 .tq-c .tq-p:hover .tq-ci{transform:translateY(-4px)}
 .tq-c .tq-p b{margin-top:14px}
 @media(max-width:760px){.tq-c{gap:26px 14px}.tq-ci{max-width:150px}}
+/* review ribbon under client photos */
+.rbn{margin-top:44px;padding:26px 0 22px;border-top:1px solid rgba(31,37,70,.1);border-bottom:1px solid rgba(31,37,70,.1)}
+.rbn-h{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none}
+.rbn-h:hover{color:var(--navy)}
+.rbn-st{display:inline-flex;gap:2px;color:#00B67A}.rbn-st svg{width:15px;height:15px}
+.rbn-v{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rbn-t{display:flex;width:max-content;animation:rbnmove 70s linear infinite}
+.rbn-v:hover .rbn-t{animation-play-state:paused}
+.rbn ul{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.rbn li{display:flex;align-items:baseline;white-space:nowrap}
+.rbn q{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(20px,2vw,27px);color:var(--navy);quotes:"\201C" "\201D"}
+.rbn li>span{margin-left:14px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.rbn li i{display:inline-flex;margin:0 clamp(28px,4vw,52px);color:var(--em2);align-self:center}.rbn li i svg{width:12px;height:12px}
+@keyframes rbnmove{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rbn-t{animation:none}.rbn-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media(max-width:600px){.rbn-h{font-size:11px;letter-spacing:.1em}}
