@@ -1,81 +1,120 @@
 ---
-// Three-step deal enquiry. Posts to /api/enquiry, which forwards to GoHighLevel.
-// It only collects facts. It gives no rates, no lender view and no recommendation.
-import { PRODUCTS } from '../data/products.js';
+// Standard Edgehill enquiry form. The same questions everywhere so every lead can be compared.
+// One question per screen, taps not typing. Contact details at step 5 are sent straight away
+// (formStage "partial") so a drop-off can still be followed up; the full lead follows at the end.
+// Collects facts only: no rates, no lender view, no recommendation.
 interface Props { tone?: 'light' | 'dark'; id?: string; preset?: string; heading?: string }
-const { tone = 'light', id = 'enq', preset = '', heading = 'Your deal' } = Astro.props;
-const lock = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>';
+const { id = 'enq', preset = '', heading = 'Your deal' } = Astro.props;
+
+const PRESET: Record<string, string> = {
+  'bridging-finance': 'Bridging', 'auction-finance': 'Bridging', 'refurbishment-finance': 'Bridging',
+  'btl-mortgages': 'Buy-to-let or HMO mortgage', 'hmo-mortgages': 'Buy-to-let or HMO mortgage',
+  'development-finance': 'Development', 'commercial-finance': 'Commercial', unsure: 'Not sure yet',
+};
+const pre = PRESET[preset] || '';
+
+const Q1 = [
+  ['Bridging', 'For a fast purchase, an auction or a refurb'],
+  ['Buy-to-let or HMO mortgage', 'Longer-term finance on a rental'],
+  ['Development', 'Building new or converting'],
+  ['Commercial', 'Shops, offices, mixed use, semi-commercial'],
+  ['Not sure yet', 'We will work it out with you'],
+];
+const TYPES = ['House or flat', 'HMO', 'Commercial', 'Land', 'Mixed use'];
+const PLANNING = ['Yes, I have planning', 'Applied for', 'No, not yet'];
+const LOAN = ['Under £150k', '£150k to £250k', '£250k to £500k', '£500k to £1m', 'Over £1m'];
+const SOON = ['Within two weeks', 'Within three months', 'Just exploring'];
+const OWNED = ['None yet', '1', '2 to 5', '6 to 10', 'More than 10'];
+const ENDS = ['No finance on it', 'Within 3 months', '3 to 12 months', '1 to 2 years', 'Over 2 years'];
+const HEARD = ['Google', 'Social media', 'Funding Clinic', 'Partner or referral', 'Event', 'Other'];
+const r = (n: string, v: string) => `${id}-${n}-${v.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
 ---
-<form class={`wz ${tone === 'dark' ? 'wz-dk' : ''}`} id={id} data-form="deal-enquiry" novalidate>
-  <div class="wz-top"><span class="lab">{heading}</span><ol class="wz-dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol></div>
-  <p class="wz-count" aria-live="polite">Step <b>1</b> of 3</p>
+<form class="tf" id={id} data-form="deal-enquiry" data-preset={pre} novalidate>
+  <div class="tf-top">
+    <span class="lab">{heading}</span>
+    <span class="tf-count" aria-live="polite">Step <b>1</b> of 6</span>
+  </div>
+  <div class="tf-bar" aria-hidden="true"><i></i></div>
 
-  <fieldset class="wz-step on" data-step="1">
-    <legend>The deal</legend>
-    <div class="f"><label for={`${id}-type`}>What do you need finance for?</label>
-      <select id={`${id}-type`} name="financeType" required>
-        <option value="">Choose one</option>
-        {PRODUCTS.map((p) => <option value={p.name} data-slug={p.slug} selected={preset === p.slug}>{p.name}</option>)}
-        <option value="Not sure yet" selected={preset === 'unsure'}>Not sure yet</option>
-      </select></div>
-    <div class="f"><label for={`${id}-stage`}>Where are you with the property?</label>
-      <select id={`${id}-stage`} name="dealStage" required>
-        <option value="">Choose one</option>
-        <option>Just researching</option>
-        <option>Found a property, not viewed yet</option>
-        <option>Viewed the property</option>
-        <option>Offer made</option>
-        <option>Offer accepted</option>
-        <option>Bidding at auction</option>
-        <option>Won at auction</option>
-        <option>Already own it, want to refinance</option>
-        <option>Development site or land</option>
-      </select></div>
-    <div class="f"><label for={`${id}-time`}>When do you need the money?</label>
-      <select id={`${id}-time`} name="timescale" required>
-        <option value="">Choose one</option>
-        <option>As soon as possible</option>
-        <option>Within a month</option>
-        <option>In 1 to 3 months</option>
-        <option>More than 3 months away</option>
-        <option>Just exploring for now</option>
-      </select></div>
-    <button type="button" class="btn b1 wz-next">Next <i>&rarr;</i></button>
+  <fieldset class="tf-step on" data-k="q1">
+    <legend>What do you need funding for?</legend>
+    <div class="tf-opts">
+      {Q1.map(([v, s]) => <label class="tf-o" for={r('ft', v)}><input type="radio" id={r('ft', v)} name="financeType" value={v} checked={pre === v} /><span><b>{v}</b><small>{s}</small></span></label>)}
+    </div>
   </fieldset>
 
-  <fieldset class="wz-step" data-step="2" hidden>
-    <legend>About you</legend>
-    <div class="f"><label for={`${id}-own`}>How many properties do you own now?</label>
-      <select id={`${id}-own`} name="propertiesOwned" required>
-        <option value="">Choose one</option>
-        <option>None yet</option>
-        <option>1</option>
-        <option>2 to 5</option>
-        <option>6 to 10</option>
-        <option>More than 10</option>
-      </select></div>
-    <div class="f"><label for={`${id}-desc`}>Tell us about the deal <span class="opt">(optional)</span></label>
-      <textarea id={`${id}-desc`} name="description" rows="4" placeholder="The property, the price, any works, what you plan to do with it"></textarea></div>
-    <div class="wz-nav"><button type="button" class="wz-back">&larr; Back</button><button type="button" class="btn b1 wz-next">Next <i>&rarr;</i></button></div>
+  <fieldset class="tf-step" data-k="q2" hidden>
+    <legend class="tf-l2">What type of property?</legend>
+    <div class="tf-opts tf-grid tf-type">
+      {TYPES.map((v) => <label class="tf-o" for={r('pt', v)}><input type="radio" id={r('pt', v)} name="propertyType" value={v} /><span><b>{v}</b></span></label>)}
+    </div>
+    <div class="tf-opts tf-plan" hidden>
+      {PLANNING.map((v) => <label class="tf-o" for={r('pl', v)}><input type="radio" id={r('pl', v)} name="planning" value={v} /><span><b>{v}</b></span></label>)}
+    </div>
   </fieldset>
 
-  <fieldset class="wz-step" data-step="3" hidden>
+  <fieldset class="tf-step" data-k="q3" hidden>
+    <legend>Roughly how much do you need to borrow?</legend>
+    <div class="tf-opts tf-grid">
+      {LOAN.map((v) => <label class="tf-o" for={r('ln', v)}><input type="radio" id={r('ln', v)} name="loanNeeded" value={v} /><span><b>{v}</b></span></label>)}
+    </div>
+  </fieldset>
+
+  <fieldset class="tf-step" data-k="q4" hidden>
+    <legend>How soon do you need it?</legend>
+    <div class="tf-opts">
+      {SOON.map((v) => <label class="tf-o" for={r('tm', v)}><input type="radio" id={r('tm', v)} name="timescale" value={v} /><span><b>{v}</b></span></label>)}
+    </div>
+  </fieldset>
+
+  <fieldset class="tf-step" data-k="q5" hidden>
     <legend>Where should we reply?</legend>
     <div class="f"><label for={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" autocomplete="name" required /></div>
-    <div class="f"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
-    <div class="f"><label for={`${id}-phone`}>Phone</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required /></div>
-    <label class="chk"><input type="checkbox" name="consentMarketing" value="yes" /> <span>Send me Funding Clinic invites and occasional updates by email or WhatsApp. Optional. You can unsubscribe any time.</span></label>
+    <div class="f"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" inputmode="email" autocomplete="email" required /></div>
+    <div class="f"><label for={`${id}-phone`}>Phone</label><input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required /></div>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
-    <div class="wz-nav"><button type="button" class="wz-back">&larr; Back</button><button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button></div>
-    <p class="lock"><Fragment set:html={lock} />We use your details to reply about your deal, as set out in our <a href="/privacy-policy">privacy notice</a>.</p>
-    <p class="fca-note">Edgehill Property Finance is a broker, not a lender. We may charge a fee, and may receive commission from lenders. We will tell you the amount of any fee before you are committed to paying it.</p>
+    <button type="button" class="btn b1 tf-next">Next <i>&rarr;</i></button>
   </fieldset>
 
-  <div class="wz-done" hidden tabindex="-1">
+  <fieldset class="tf-step" data-k="q6" hidden>
+    <legend>Last bit <span class="opt">(optional)</span></legend>
+    <p class="tf-why">So we only show you lenders who fit.</p>
+    <div class="tf-sub">
+      <p class="tf-q">How many properties do you own?</p>
+      <div class="tf-chips">{OWNED.map((v) => <label class="tf-c"><input type="radio" name="propertiesOwned" value={v} /><span>{v}</span></label>)}</div>
+    </div>
+    <div class="tf-sub">
+      <p class="tf-q">When does your current finance end?</p>
+      <div class="tf-chips">{ENDS.map((v) => <label class="tf-c"><input type="radio" name="financeEnds" value={v} /><span>{v}</span></label>)}</div>
+    </div>
+    <div class="tf-sub">
+      <p class="tf-q">How did you hear about us?</p>
+      <div class="tf-chips">{HEARD.map((v) => <label class="tf-c"><input type="radio" name="heardFrom" value={v} /><span>{v}</span></label>)}</div>
+    </div>
+    <div class="tf-opt">
+      <p class="tf-q">Want off-market finance tips, lender changes and Funding Clinic invites?</p>
+      <div class="tf-chips">
+        <label class="tf-c tf-t"><input type="checkbox" name="consentEmail" value="yes" /><span>Email</span></label>
+        <label class="tf-c tf-t"><input type="checkbox" name="consentWhatsApp" value="yes" /><span>WhatsApp</span></label>
+        <label class="tf-c tf-t"><input type="checkbox" name="consentPhone" value="yes" /><span>Phone</span></label>
+      </div>
+      <small>Tick any you want. Unsubscribe any time.</small>
+    </div>
+    <input type="hidden" name="description" />
+    <button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button>
+  </fieldset>
+
+  <div class="tf-foot">
+    <button type="button" class="tf-back" hidden>&larr; Back</button>
+    <p class="tf-legal">Broker, not a lender. <a href="/privacy-policy">Privacy notice</a></p>
+  </div>
+
+  <div class="tf-done" hidden tabindex="-1">
     <span class="tick" aria-hidden="true"></span>
     <h3>Thanks. Your deal is with us.</h3>
-    <p>A broker will look at it and come back to you with a straight answer. Want to talk sooner? <a href="https://wa.me/447450343757">WhatsApp us</a> or call <a href="tel:+441619388146">0161 938 8146</a>.</p>
+    <p>A broker will come back to you with a straight answer. Want to talk sooner? <a href="https://wa.me/447450343757">WhatsApp us</a> or call <a href="tel:+441619388146">0161 938 8146</a>.</p>
     <p class="wz-pv" hidden>Preview: the GoHighLevel connection is not switched on yet, so this was not sent.</p>
   </div>
-  <p class="wz-err" role="alert" hidden></p>
+  <p class="tf-err" role="alert" hidden></p>
 </form>
+<script is:inline src="/assets/js/tapform.js?v=1" defer></script>

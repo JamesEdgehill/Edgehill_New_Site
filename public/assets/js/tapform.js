@@ -1,0 +1,97 @@
+/* Edgehill standard enquiry form: one tap per screen. */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var MAP = { 'bridging-finance': 'Bridging', 'auction-finance': 'Bridging', 'refurbishment-finance': 'Bridging', 'btl-mortgages': 'Buy-to-let or HMO mortgage', 'hmo-mortgages': 'Buy-to-let or HMO mortgage', 'development-finance': 'Development', 'commercial-finance': 'Commercial' };
+  Array.prototype.forEach.call(document.querySelectorAll('form.tf'), function (f) {
+    if (f.dataset.ready) return; f.dataset.ready = 1;
+    var $ = function (s) { return f.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(f.querySelectorAll(s)); };
+    var steps = $$('.tf-step'), bar = $('.tf-bar i'), count = $('.tf-count b'), back = $('.tf-back'), err = $('.tf-err');
+    var cur = 0, partialSent = '', N = steps.length;
+    var leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+    var pre = MAP[(qs.get('type') || '').replace(/[^a-z-]/g, '')] || f.dataset.preset;
+    if (pre) { var o = f.querySelector('input[name=financeType][value="' + pre + '"]'); if (o) o.checked = true; }
+    var desc = qs.get('desc'); if (desc) $('input[name=description]').value = desc.slice(0, 1000);
+
+    function val(n) { var e = f.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; }
+    function dev() { return val('financeType') === 'Development'; }
+    function setQ2() {
+      var d = dev();
+      $('.tf-type').hidden = d; $('.tf-plan').hidden = !d;
+      $('.tf-l2').textContent = d ? 'Do you have planning permission?' : 'What type of property?';
+    }
+    function show(i, focus) {
+      if (i === 1) setQ2();
+      steps.forEach(function (s, n) { s.hidden = n !== i; s.classList.toggle('on', n === i); });
+      bar.style.width = ((i + 1) / N * 100) + '%';
+      count.textContent = i + 1; back.hidden = i === 0; cur = i;
+      if (err) err.hidden = true;
+      if (focus !== false) {
+        var t = steps[i].querySelector('input:checked') || steps[i].querySelector('input:not([type=hidden]):not([tabindex="-1"])');
+        if (t && i > 0) t.focus({ preventScroll: true });
+        var r = f.getBoundingClientRect();
+        if (r.top < 70 || r.top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + r.top - 90, behavior: 'smooth' });
+      }
+    }
+    function data(stage) {
+      var d = { form: f.getAttribute('data-form'), formStage: stage, leadId: leadId, page: location.pathname, source: document.referrer || 'direct' };
+      new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; });
+      if (!dev()) delete d.planning; else delete d.propertyType;
+      d.consentMarketing = (d.consentEmail || d.consentWhatsApp || d.consentPhone) ? 'yes' : 'no';
+      return d;
+    }
+    function post(d) {
+      return fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+
+    /* taps on steps 1 to 4 move on by themselves */
+    $$('.tf-step input[type=radio]').forEach(function (inp) {
+      var s = inp.closest('.tf-step'), i = steps.indexOf(s);
+      if (i > 3) return;
+      inp.addEventListener('change', function () { setTimeout(function () { if (cur === i) show(i + 1); }, 220); });
+      inp.closest('label').addEventListener('click', function () { if (inp.checked && cur === i) setTimeout(function () { if (cur === i) show(i + 1); }, 220); });
+    });
+    back.addEventListener('click', function () { show(Math.max(0, cur - 1)); });
+
+    function validContact() {
+      var ok = true, first = null;
+      $$('.tf-step[data-k=q5] [required]').forEach(function (el) {
+        var v = (el.value || '').trim();
+        var bad = !v || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (el.type === 'tel' && v.replace(/\D/g, '').length < 10);
+        el.classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad);
+        if (bad && !first) first = el; if (bad) ok = false;
+      });
+      if (!ok) { err.hidden = false; err.textContent = 'Please check the highlighted details.'; first.focus(); }
+      return ok;
+    }
+    $$('.tf-step[data-k=q5] input').forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('bad'); }); });
+    $('.tf-next').addEventListener('click', function () {
+      if (!validContact()) return;
+      var d = data('partial'), key = d.email + d.phone;
+      if (key !== partialSent) { partialSent = key; post(d).catch(function () {}); }
+      show(5);
+    });
+
+    if (pre) show(1, false); else show(0, false);
+
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (cur !== N - 1) return;
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.style.opacity = .6;
+      var d = data('complete');
+      post(d).then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || 'fail');
+        steps.forEach(function (s) { s.hidden = true; });
+        $('.tf-top').hidden = true; $('.tf-bar').hidden = true; $('.tf-foot').hidden = true;
+        var done = $('.tf-done'); done.hidden = false; done.focus();
+        if (res.j.preview) f.querySelector('.wz-pv').hidden = false;
+        if (window.gtag) gtag('event', 'generate_lead', { form: d.form, finance_type: d.financeType });
+      }).catch(function (x) {
+        btn.disabled = false; btn.style.opacity = '';
+        err.hidden = false;
+        err.textContent = (x && x.message && x.message !== 'fail' && x.message.indexOf('JSON') < 0) ? x.message : 'That did not send. Please call 0161 938 8146 or WhatsApp 07450 343757.';
+      });
+    });
+  });
+})();
