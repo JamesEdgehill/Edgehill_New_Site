@@ -98,12 +98,20 @@ const PERKS = [
       else { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.overflow = ''; var h = document.documentElement, s = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, lockY); h.style.scrollBehavior = s; }
     }
     var touch = matchMedia('(hover:none)').matches;
-    function open() {
+    function open(pre) {
       lock(true); sh.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); });
+      /* arriving from the enquiry thank-you: their details are carried over, so they land on the card ready to claim */
+      if (pre && pre.first && s2.hidden && w.querySelector('.ihq-done').hidden) {
+        s1.querySelector('input[name=n1]').value = pre.first;
+        s1.querySelector('input[name=n2]').value = pre.last || '';
+        if (pre.email) f.querySelector('input[name=email]').value = pre.email;
+        if (pre.phone) f.querySelector('input[name=phone]').value = pre.phone;
+        if (pre.last) { setTimeout(function () { if (s1.requestSubmit) s1.requestSubmit(); else s1.dispatchEvent(new Event('submit', { cancelable: true })); }, 650); return; }
+      }
       if (s2.hidden) { if (!touch) s1.querySelector('input').focus(); } else autoFlip();
     }
     function close() { stop(); sh.classList.remove('on'); setTimeout(function () { sh.hidden = true; lock(false); if (fab) fab.focus({ preventScroll: true }); }, 450); }
-    if (fab) fab.addEventListener('click', open);
+    if (fab) fab.addEventListener('click', function () { open(); });
     w.__open = open;
     /* opened straight away when arriving from an Investor Club link */
     var hashOpen = function () { if (location.hash === '#club' && sh.hidden) setTimeout(open, 350); };
@@ -166,6 +174,7 @@ const PERKS = [
           s2.hidden = true;
           var d = w.querySelector('.ihq-done'); d.hidden = false; void d.offsetWidth; d.classList.add('play');
           if (fab) fab.querySelector('span:last-child').textContent = "You're a member";
+          try { sessionStorage.setItem('eh_club_joined', '1'); } catch (e) {}
         })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
     });
