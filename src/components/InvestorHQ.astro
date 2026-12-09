@@ -32,9 +32,9 @@ const PERKS = [
       <div class="ihq-card" aria-hidden="true">
         <div class="ihq-flip" title="Tap to flip">
           <div class="ihq-card-in ihq-front">
-            <div class="ihq-c-top"><Mark tone="dark" id="ihq-mk" width={40} height={42} cls="ihq-c-mk" /><span class="ihq-c-free">Free membership</span></div>
-            <p class="ihq-c-club">The Edgehill<br />Investor Club</p>
-            <div class="ihq-c-bot"><div><small>Member</small><b class="ihq-c-name">Your name</b></div><div class="ihq-c-r"><small>Founding member</small><b>2026</b></div></div>
+            <div class="ihq-c-top"><Mark tone="dark" id="ihq-mk" width={40} height={42} cls="ihq-c-mk" /><span class="ihq-c-mono">EH</span></div>
+            <div class="ihq-c-mid"><p class="ihq-c-club">The Edgehill<br />Investor Club</p><span class="ihq-c-free">Free membership &middot; Founding member</span></div>
+            <div class="ihq-c-bot"><div><small class="ihq-c-since">Member since</small><b class="ihq-c-name">Your name</b></div><div class="ihq-c-r"><small>Member no.</small><b class="ihq-c-no">00-0000</b></div></div>
           </div>
           <div class="ihq-card-in ihq-back">
             <span class="ihq-c-free">Members get</span>
@@ -64,11 +64,12 @@ const PERKS = [
         <h3>Welcome to the club<span class="ihq-nm"></span>.</h3>
         <p>Here is what happens next:</p>
         <ol>
+          <li><b>Keep your number.</b> Your membership number is <b class="ihq-no2"></b>.</li>
           <li><b>Check your inbox.</b> A welcome email is on its way.</li>
           <li><b>Your log-in follows.</b> We will email your Investor Club log-in details once your account is set up.</li>
-          <li><b>Carry on here.</b> The calculators stay free to use in the meantime.</li>
+          <li><b>Carry on here.</b> Everything on the site stays free to use in the meantime.</li>
         </ol>
-        <button type="button" class="btn ihq-close2">Back to the calculators</button>
+        <button type="button" class="btn ihq-close2">Done</button>
       </div>
     </div>
   </div>
@@ -78,7 +79,15 @@ const PERKS = [
   function init() {
     var w = document.getElementById('ihq'); if (!w || w.dataset.ready) return; w.dataset.ready = 1;
     var sh = w.querySelector('.ihq-sheet'), fab = w.querySelector('.ihq-fab'), s1 = w.querySelector('.ihq-s1'), s2 = w.querySelector('.ihq-s2'), f = w.querySelector('.ihq-f'), err = w.querySelector('.ihq-err');
-    var lockY = 0, name = '';
+    var lockY = 0, name = '', memNo = '';
+    /* membership number: year plus four random digits, kept for this visit so it never changes on them */
+    function memberNo() {
+      try { var s = sessionStorage.getItem('eh_member_no'); if (s) return s; } catch (e) {}
+      var n = String(new Date().getFullYear()).slice(2) + '-' + (1000 + Math.floor(Math.random() * 9000));
+      try { sessionStorage.setItem('eh_member_no', n); } catch (e) {}
+      return n;
+    }
+    function initials(v) { var p = v.trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? (p[p.length - 1][0] || '') : ''); }
     function lock(on) {
       var b = document.body;
       if (on) { lockY = window.scrollY; b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.overflow = 'hidden'; }
@@ -114,6 +123,11 @@ const PERKS = [
       err1.hidden = true; name = v;
       f.querySelector('input[name=name]').value = v;
       var cn = w.querySelector('.ihq-c-name'); cn.textContent = v; cn.classList.add('set');
+      memNo = memberNo();
+      w.querySelector('.ihq-c-no').textContent = memNo;
+      w.querySelector('.ihq-no2').textContent = memNo;
+      w.querySelector('.ihq-c-mono').textContent = initials(v).toUpperCase() || 'EH';
+      w.querySelector('.ihq-c-since').textContent = 'Member since ' + new Date().toLocaleString('en-GB', { month: 'short', year: 'numeric' });
       w.querySelector('.ihq-nm2').textContent = ', ' + v.split(/\s+/)[0];
       s1.classList.add('out');
       setTimeout(function () { s1.hidden = true; s2.hidden = false; requestAnimationFrame(function () { s2.classList.add('show'); }); autoFlip(); if (!touch) f.querySelector('input[name=email]').focus(); }, 260);
@@ -131,7 +145,7 @@ const PERKS = [
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { err.hidden = false; err.textContent = 'Please add a valid email.'; return; }
       if (ph.replace(/\D/g, '').length < 10) { err.hidden = false; err.textContent = 'Please add a valid phone number.'; return; }
       var b = f.querySelector('button[type=submit]'); b.disabled = true; err.hidden = true;
-      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: name, email: m, phone: ph, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'investor-hq-signup', name: name, email: m, phone: ph, memberNumber: memNo, page: location.pathname, source: document.referrer || 'direct', company_website: fd.get('company_website') }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j.ok) throw 0;
