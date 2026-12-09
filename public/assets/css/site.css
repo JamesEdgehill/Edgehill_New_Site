@@ -1071,3 +1071,14 @@ html.tf-lock .mbar{display:none!important}
   .ctabs button[aria-selected=true]{box-shadow:none}
 }
 body.menu-open .cpeek,body.menu-open .eh-sheet{display:none!important}
+/* mobile menu lists: plain rows with small icons */
+.ov-fin>div.ov-list{gap:0;padding:4px 0 10px}
+.ov-list a{flex-direction:row!important;align-items:center!important;gap:14px;min-height:0;padding:11px 2px;border-radius:0;background:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.ov-list a:last-child{border-bottom:0}
+.ov-list a:active{background:rgba(54,176,119,.12)!important}
+.ov-list svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--em2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ov-list .ol-t{display:block;min-width:0}
+.ov-list a b{display:block;font-size:15px}
+.ov-list a .ol-t>span{display:block;font-size:12px;margin-top:1px;line-height:1.35}
+.ov-list a.cur b{color:var(--em2)}
+.ov-list a{justify-content:flex-start!important;text-align:left}
