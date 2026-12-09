@@ -20,18 +20,34 @@
       $('.tf-type').hidden = d; $('.tf-plan').hidden = !d;
       $('.tf-l2').textContent = d ? 'Do you have planning permission?' : 'What type of property?';
     }
+    /* phones: once someone starts, the form takes the whole screen */
+    var phone = window.matchMedia('(max-width: 760px)'), isFull = false, x = $('.tf-x');
+    function full(on) {
+      if (on === isFull) return;
+      isFull = on;
+      f.classList.toggle('tf-full', on); document.documentElement.classList.toggle('tf-lock', on);
+      x.hidden = !on;
+      if (on) { try { history.pushState({ tf: 1 }, ''); } catch (e) {} f.scrollTop = 0; }
+      else { var r = f.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - 90); }
+    }
+    x.addEventListener('click', function () { if (history.state && history.state.tf) history.back(); else full(false); });
+    window.addEventListener('popstate', function () { if (isFull) full(false); });
+    f.addEventListener('change', function () { if (phone.matches) full(true); });
+
     function show(i, focus) {
       if (i === 1) setQ2();
       steps.forEach(function (s, n) { s.hidden = n !== i; s.classList.toggle('on', n === i); });
       bar.style.width = ((i + 1) / N * 100) + '%';
       count.textContent = i + 1; back.hidden = i === 0; cur = i;
       if (err) err.hidden = true;
-      if (focus !== false) {
+      if (isFull) f.scrollTop = 0;
+      if (focus !== false && !isFull) {
         var t = steps[i].querySelector('input:checked') || steps[i].querySelector('input:not([type=hidden]):not([tabindex="-1"])');
         if (t && i > 0) t.focus({ preventScroll: true });
         var r = f.getBoundingClientRect();
         if (r.top < 70 || r.top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + r.top - 90, behavior: 'smooth' });
       }
+      if (isFull && i === 4) { var n = steps[i].querySelector('input[name=name]'); if (n && !n.value) n.focus({ preventScroll: true }); }
     }
     function data(stage) {
       var d = { form: f.getAttribute('data-form'), formStage: stage, leadId: leadId, page: location.pathname, source: document.referrer || 'direct' };

@@ -877,3 +877,31 @@ a,button,input,select,textarea,label,summary{touch-action:manipulation}
 .tf-fix[hidden]{display:none}
 .tf-fix button{background:none;border:0;padding:0;font:600 13.5px Montserrat,sans-serif;color:var(--em);text-decoration:underline;cursor:pointer}
 .tf-who{font-size:13px;color:var(--soft);text-align:center;margin:-2px 0 0}
+/* tap form: single column tiles on phones, no cramped text */
+@media(max-width:560px){.tf-grid{grid-template-columns:1fr}.tf-grid .tf-o span{padding-right:44px}}
+.tf-x{width:36px;height:36px;border:0;border-radius:50%;background:var(--cloud);color:var(--navy);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.tf-x[hidden]{display:none}
+.tf-top .tf-count{margin-left:auto}
+/* tap form: full screen once started on phones */
+html.tf-lock,html.tf-lock body{overflow:hidden}
+html.tf-lock .mbar{display:none!important}
+.tf.tf-full{position:fixed;inset:0;z-index:300;margin:0;border:0;border-radius:0;box-shadow:none;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 18px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;animation:tfin .3s cubic-bezier(.2,.8,.2,1)}
+.tf.tf-full::-webkit-scrollbar{display:none}
+@keyframes tfin{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tf-full .tf-top{flex:none}
+.tf-full .tf-bar{flex:none;margin-top:-4px}
+.tf-full .tf-step{flex:none}
+.tf-full .tf-foot{margin-top:auto;flex:none;padding-top:6px}
+.tf-full .tf-done{margin:auto 0}
+.tf-full legend{font-size:23px}
+.tf-full .tf-o span{min-height:52px;padding-top:10px;padding-bottom:10px}
+.tf-full .tf-opts{gap:9px}
+.tf-full .tf-c span{min-height:38px;padding:0 13px;font-size:13.5px}
+.tf-full .tf-sub,.tf-full .tf-opt{gap:6px}
+.tf-full [data-k=q6]{gap:10px}
+@media(prefers-reduced-motion:reduce){.tf.tf-full{animation:none}}
+.tf-full .tf-chips{gap:6px}
+.tf-full .tf-c span{padding:0 12px}
+.tf-full .tf-opt{padding:12px}
+.tf-full .tf-why{margin:-10px 0 0}
+.tf-full [data-k=q6] .btn{margin-top:2px}
