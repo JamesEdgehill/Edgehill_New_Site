@@ -912,3 +912,13 @@ html.tf-lock .mbar{display:none!important}
 .tf.tf-pre .tf-foot{justify-content:center}.tf.tf-pre .tf-legal{margin:0}
 .tf-s-h{font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0;color:var(--navy)}
 .tf-s-p{font-size:15px;color:var(--soft);margin:0 0 6px;line-height:1.5}
+/* tap form step 6: dropdowns and one-row opt-in */
+.tf-sel select{display:block;width:100%;height:52px;border:1.5px solid rgba(31,37,70,.16);border-radius:10px;padding:0 44px 0 16px;font:16px Montserrat,sans-serif;color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231F2546' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.tf-sel select:focus{outline:0;border-color:var(--em);box-shadow:0 0 0 3px rgba(16,130,87,.15)}
+.tf-sel select:invalid,.tf-sel select.empty{color:var(--soft)}
+.tf-row{flex-wrap:nowrap}
+.tf-row .tf-c{flex:1;min-width:0}
+.tf-row .tf-c span{width:100%;justify-content:center;padding:0 8px!important}
+.tf-c input:checked+span{color:#fff!important;opacity:1}
+.tf-full [data-k=q6]{gap:14px}
+.tf-t span::before{flex:none}

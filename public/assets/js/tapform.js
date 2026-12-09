@@ -39,6 +39,7 @@
     var started = false, done = false, go = $('.tf-go');
     function setPre() { f.classList.toggle('tf-pre', phone.matches && !isFull && !done); if (go) go.firstChild.textContent = started && cur > 0 ? 'Carry on ' : 'Start '; }
     function open() { if (!phone.matches) { var r = f.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 90, behavior: 'smooth' }); return; } started = true; full(true); setPre(); show(cur, false); }
+    $$('.tf-sel select').forEach(function (s) { var t = function () { s.classList.toggle('empty', !s.value); }; s.addEventListener('change', t); t(); });
     f.__open = open; f.__close = function () { if (isFull) { full(false); return true; } };
     if (go) go.addEventListener('click', open);
     var _full = full; full = function (on) { _full(on); setPre(); };

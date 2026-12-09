@@ -90,26 +90,19 @@ const r = (n: string, v: string) => `${id}-${n}-${v.replace(/[^a-z0-9]/gi, '').t
   <fieldset class="tf-step" data-k="q6" hidden>
     <legend>Last bit <span class="opt">(optional)</span></legend>
     <p class="tf-why">So we only show you lenders who fit.</p>
-    <div class="tf-sub">
-      <p class="tf-q">How many properties do you own?</p>
-      <div class="tf-chips">{OWNED.map(([v, t]) => <label class="tf-c"><input type="radio" name="propertiesOwned" value={v} /><span>{t}</span></label>)}</div>
-    </div>
-    <div class="tf-sub">
-      <p class="tf-q">When does your current finance end?</p>
-      <div class="tf-chips">{ENDS.map(([v, t]) => <label class="tf-c"><input type="radio" name="financeEnds" value={v} /><span>{t}</span></label>)}</div>
-    </div>
-    <div class="tf-sub">
-      <p class="tf-q">How did you hear about us?</p>
-      <div class="tf-chips">{HEARD.map(([v, t]) => <label class="tf-c"><input type="radio" name="heardFrom" value={v} /><span>{t}</span></label>)}</div>
-    </div>
+    <div class="f tf-sel"><label for={`${id}-own`}>How many properties do you own?</label>
+      <select id={`${id}-own`} name="propertiesOwned"><option value="">Choose</option>{OWNED.map(([v, t]) => <option value={v}>{v}</option>)}</select></div>
+    <div class="f tf-sel"><label for={`${id}-ends`}>When does your current finance end?</label>
+      <select id={`${id}-ends`} name="financeEnds"><option value="">Choose</option>{ENDS.map(([v, t]) => <option value={v}>{v}</option>)}</select></div>
+    <div class="f tf-sel"><label for={`${id}-heard`}>How did you hear about us?</label>
+      <select id={`${id}-heard`} name="heardFrom"><option value="">Choose</option>{HEARD.map(([v, t]) => <option value={v}>{v}</option>)}</select></div>
     <div class="tf-opt">
       <p class="tf-q">Get off-market finance tips and Funding Clinic invites?</p>
-      <div class="tf-chips">
+      <div class="tf-chips tf-row">
         <label class="tf-c tf-t"><input type="checkbox" name="consentEmail" value="yes" /><span>Email</span></label>
         <label class="tf-c tf-t"><input type="checkbox" name="consentWhatsApp" value="yes" /><span>WhatsApp</span></label>
         <label class="tf-c tf-t"><input type="checkbox" name="consentPhone" value="yes" /><span>Phone</span></label>
       </div>
-      <small>Tick any you want. Unsubscribe any time.</small>
     </div>
     <input type="hidden" name="description" />
     <button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button>
@@ -128,4 +121,4 @@ const r = (n: string, v: string) => `${id}-${n}-${v.replace(/[^a-z0-9]/gi, '').t
   </div>
   <p class="tf-err" role="alert" hidden></p>
 </form>
-<script is:inline src="/assets/js/tapform.js?v=7" defer></script>
+<script is:inline src="/assets/js/tapform.js?v=8" defer></script>
