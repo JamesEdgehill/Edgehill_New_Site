@@ -1180,6 +1180,14 @@ html.vt-menu::view-transition-group(site-mbar){animation:none}
  .cpeek::after{content:"";position:absolute;left:0;right:0;top:100%;height:140px;background:rgba(10,22,48,.94)}
  .cpeek[hidden]{transform:translateY(160%)}
 }
-/* calculator result bar removed */
-.cpeek,.cpeek[hidden]{display:none!important}
-@media(max-width:760px){body:has(.cpeek) .mbar{display:grid!important}}
+/* calculator result bar: fixed to the bottom, fixed size, always shown on phones */
+@media(max-width:900px){
+ body:has(.cpeek) .mbar{display:none!important}
+ .cpeek,.cpeek[hidden]{display:flex!important;position:fixed;left:0;right:0;bottom:0;height:76px;box-sizing:border-box;padding:0 16px;border-radius:0;transform:none!important;opacity:1!important;pointer-events:auto!important;transition:none!important;background:#0F1B36;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -1px 0 rgba(255,255,255,.06),0 -10px 24px -14px rgba(10,22,48,.5)}
+ .cpeek::after{display:none}
+ .cpeek>div{min-width:0}
+ .cpeek b{white-space:nowrap}
+ .cpeek button{white-space:nowrap}
+ body:has(.cpeek) main{padding-bottom:76px}
+}
+@media(min-width:901px){.cpeek{display:none!important}}
