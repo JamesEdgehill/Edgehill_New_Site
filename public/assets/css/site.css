@@ -1448,3 +1448,9 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .cfields .cf[hidden]{display:none!important}
 /* six calculators: a tidy 3 x 2 grid on phones */
 @media(max-width:900px){.ctabs button:nth-child(4),.ctabs button:nth-child(5){grid-column:span 2}}
+/* sticky calculator tab bar: a soft Cloud shade so it stands apart from the white page */
+@media(max-width:900px){
+  .ctabs{background:#EEF2F8!important;box-shadow:0 1px 0 rgba(31,37,70,.08),0 8px 18px -12px rgba(19,37,74,.35)!important}
+  .ctabs button{background:#fff}
+  .ctabs button[aria-selected=true]{background:var(--navy)}
+}
