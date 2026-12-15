@@ -1,6 +1,6 @@
 /* Edgehill standard enquiry form: one tap per screen. */
 (function () {
-  var V = 13; window.__tfV = V;
+  var V = 14; window.__tfV = V;
   var qs;
   var MAP = { 'bridging-finance': 'Bridging', 'auction-finance': 'Bridging', 'refurbishment-finance': 'Bridging', 'btl-mortgages': 'Buy-to-let or HMO mortgage', 'hmo-mortgages': 'Buy-to-let or HMO mortgage', 'development-finance': 'Development', 'commercial-finance': 'Commercial' };
   function init() {
@@ -19,6 +19,16 @@
     var pre = MAP[(qs.get('type') || '').replace(/[^a-z-]/g, '')] || f.dataset.preset;
     if (pre) { var o = f.querySelector('input[name=financeType][value="' + pre + '"]'); if (o) o.checked = true; }
     var desc = qs.get('desc'); if (desc) $('input[name=description]').value = desc.slice(0, 1000);
+    /* came from another form (calculator, clinic, club...): carry their details over so they do not type them twice */
+    if (qs.get('from')) {
+      try {
+        var pf = JSON.parse(sessionStorage.getItem('eh_prefill') || 'null');
+        if (pf) {
+          ['name', 'email', 'phone'].forEach(function (k) { var el = $('input[name=' + k + ']'); if (el && pf[k]) el.value = String(pf[k]).slice(0, 120); });
+          if (pf.desc && !desc) $('input[name=description]').value = String(pf.desc).slice(0, 1000);
+        }
+      } catch (e) {}
+    }
 
     function val(n) { var e = f.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; }
     function dev() { return val('financeType') === 'Development'; }

@@ -246,6 +246,7 @@
           steps.forEach(function (s) { s.hidden = true; });
           var top = $('.wz-top', f), c = $('.wz-count', f); if (top) top.hidden = true; if (c) c.hidden = true;
           var done = $('.wz-done', f); done.hidden = false; done.focus();
+          try { sessionStorage.setItem('eh_prefill', JSON.stringify({ name: data.name || '', email: data.email || '', phone: data.phone || '' })); } catch (e) {}
           if (res.j.preview) $('.wz-pv', f).hidden = false;
           if (window.gtag) gtag('event', 'generate_lead', { form: data.form });
         })

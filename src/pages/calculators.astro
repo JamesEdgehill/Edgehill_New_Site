@@ -38,10 +38,50 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
           <div class="cbar" hidden></div>
           <dl class="crows"></dl>
           <p class="cnote"></p>
-          <a class="btn b1 csend" href={`/contact?type=${c.product}`}>Send these numbers to a broker <i>&rarr;</i></a>
+          <a class="btn b1 csend" href={`/contact?type=${c.product}`} data-product={c.product}>Send these numbers to a broker <i>&rarr;</i></a>
         </div>
       </div>
     ))}
+
+    <div class="cs" id="csend" hidden role="dialog" aria-modal="true" aria-labelledby="cs-h">
+      <div class="cs-bg" data-close></div>
+      <div class="cs-in">
+        <button type="button" class="cs-x" data-close aria-label="Close">&times;</button>
+        <div class="cs-form">
+          <p class="cs-k">Send your numbers</p>
+          <h3 id="cs-h">A broker will look over these and reply to you personally.</h3>
+          <div class="cs-sum">
+            <p class="cs-name"></p>
+            <dl class="cs-head"></dl>
+            <details class="cs-more"><summary>See everything you entered</summary><dl class="cs-all"></dl></details>
+          </div>
+          <form novalidate>
+            <div class="cs-row">
+              <input name="firstName" autocomplete="given-name" placeholder="First name" aria-label="First name" maxlength="40" required />
+              <input name="lastName" autocomplete="family-name" placeholder="Last name" aria-label="Last name" maxlength="40" required />
+            </div>
+            <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email" maxlength="120" required />
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone" aria-label="Phone" maxlength="20" required />
+            <textarea name="note" rows="2" maxlength="400" placeholder="Anything else we should know? (optional)" aria-label="Anything else we should know?"></textarea>
+            <div class="hp" aria-hidden="true"><input name="company_website" tabindex="-1" autocomplete="off" /></div>
+            <p class="cs-err" role="alert" hidden></p>
+            <button type="submit" class="btn b1">Send to a broker <i>&rarr;</i></button>
+            <p class="cs-legal">We use these details to reply about your numbers. Broker, not a lender. <a href="/privacy-policy">Privacy notice</a></p>
+          </form>
+        </div>
+        <div class="cs-done" hidden tabindex="-1">
+          <span class="tick" aria-hidden="true"></span>
+          <h3>Your numbers are with us.</h3>
+          <p>Jamie or one of our brokers will look over them and get back to you.</p>
+          <div class="cs-next">
+            <p><b>Want to move faster?</b> Fill in our full deal form. It takes about two minutes and your details are already filled in.</p>
+            <a class="btn b1 cs-deal" href="/contact">Complete the full deal form <i>&rarr;</i></a>
+          </div>
+          <button type="button" class="cs-back" data-close>Back to the calculator</button>
+          <p class="cs-pv" hidden>Preview: the GoHighLevel connection is not switched on yet, so this was not sent.</p>
+        </div>
+      </div>
+    </div>
 
     <div class="cpeek" id="cpeek" hidden><div><span></span><b></b></div><button type="button">See breakdown <i>&darr;</i></button></div>
     <p class="disc">These calculators are illustrations only. The figures in them are examples you can change, not rates or terms Edgehill offers or recommends. Real terms depend on the lender, the property and you. Finance is subject to status and lender criteria. The stamp duty calculator uses the SDLT rates in force from 1 April 2025 and the LBTT and LTT rates in force in December 2026. A company buying a home in England for more than £500,000 can pay a flat 17% unless a relief applies, for example for a property rental business; the calculator assumes the relief applies. Higher rates do not apply under £40,000. It is a guide, not tax advice: check the figure with your solicitor or on GOV.UK before you rely on it.</p>
@@ -118,6 +158,11 @@ document.addEventListener('astro:page-load', () => {
         return `${f.label}: ${txt}`;
       }).join('; ');
       send.href = `${base}&desc=${encodeURIComponent(summary.slice(0, 1200))}`;
+      (panel as any).__last = { calc, r, inputs: calc.fields.filter((f) => !f.show || v[f.show.split('=')[0]] === f.show.split('=')[1]).map((f) => {
+        const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
+        const raw = f.type === 'select' ? (el as HTMLSelectElement).selectedOptions[0].text : el.value;
+        return [f.label, f.type === 'money' ? '£' + raw : f.type === 'pct' ? raw + '%' : raw];
+      }) };
     };
     form.querySelectorAll<HTMLInputElement>('[data-money]').forEach((inp) => {
       inp.addEventListener('input', () => {
@@ -192,6 +237,68 @@ document.addEventListener('astro:page-load', () => {
   pk.querySelector('button')!.addEventListener('click', () => {
     document.querySelector<HTMLElement>('.cpanel:not([hidden]) .cout')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
+  // Send these numbers: a sheet with a summary they can see, then straight to us
+  const cs = document.getElementById('csend')!;
+  const csForm = cs.querySelector('form')!;
+  const csErr = cs.querySelector<HTMLElement>('.cs-err')!;
+  let csPanel: any = null, csY = 0;
+  const csOpen = (panel: any) => {
+    const L = panel.__last; if (!L) return;
+    csPanel = panel;
+    cs.querySelector('.cs-name')!.textContent = L.calc.name + ' calculator';
+    cs.querySelector('.cs-head')!.innerHTML = L.r.headline.map(([k, val]: [string, string]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('');
+    cs.querySelector('.cs-all')!.innerHTML = [...L.inputs, ...L.r.rows.map(([k, val]: [string, string]) => [k, val])].map(([k, val]: [string, string]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(val))}</dd></div>`).join('');
+    cs.querySelector<HTMLElement>('.cs-form')!.hidden = false;
+    cs.querySelector<HTMLElement>('.cs-done')!.hidden = true;
+    csErr.hidden = true;
+    csY = scrollY; document.documentElement.classList.add('cs-lock');
+    cs.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => cs.classList.add('on')));
+  };
+  const csClose = () => {
+    cs.classList.remove('on'); document.documentElement.classList.remove('cs-lock'); scrollTo(0, csY);
+    setTimeout(() => { cs.hidden = true; }, 260);
+  };
+  cs.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', csClose));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cs.hidden) csClose(); }, { signal: ac.signal });
+  document.querySelectorAll<HTMLAnchorElement>('.csend').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); csOpen(a.closest('.cpanel')); }));
+  csForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(csForm);
+    const g = (k: string) => String(fd.get(k) || '').trim();
+    const bad: string[] = [];
+    (['firstName', 'lastName', 'email', 'phone'] as const).forEach((k) => {
+      const el = csForm.elements.namedItem(k) as HTMLInputElement;
+      const v = g(k);
+      const wrong = !v || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (k === 'phone' && !/^\+?[\d\s()-]{7,20}$/.test(v)) || ((k === 'firstName' || k === 'lastName') && v.length < 2);
+      el.classList.toggle('bad', wrong); if (wrong) bad.push(k);
+    });
+    if (bad.length) { csErr.hidden = false; csErr.textContent = 'Please check the highlighted details.'; (csForm.elements.namedItem(bad[0]) as HTMLInputElement).focus(); return; }
+    const L = csPanel.__last;
+    const desc = [
+      `${L.calc.name} calculator.`,
+      'Results: ' + L.r.headline.map(([k, val]: [string, string]) => `${k} ${val}`).join('; ') + '.',
+      'Breakdown: ' + L.r.rows.map(([k, val]: [string, string]) => `${k} ${val}`).join('; ') + '.',
+      'Inputs: ' + L.inputs.map(([k, val]: [string, string]) => `${k}: ${val}`).join('; ') + '.',
+      g('note') ? 'Note from client: ' + g('note') : '',
+    ].filter(Boolean).join(' ').slice(0, 1990);
+    const product = csPanel.querySelector('.csend').dataset.product;
+    const btn = csForm.querySelector<HTMLButtonElement>('button[type=submit]')!; btn.disabled = true; btn.style.opacity = '.6';
+    const name = g('firstName') + ' ' + g('lastName');
+    fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'calculator-numbers', calculator: L.calc.name, name, firstName: g('firstName'), lastName: g('lastName'), email: g('email'), phone: g('phone'), financeType: product, description: desc, formStage: 'complete', page: location.pathname + '#' + L.calc.id, source: document.referrer || 'direct', company_website: g('company_website') }) })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+      .then((res) => {
+        if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || 'fail');
+        try { sessionStorage.setItem('eh_prefill', JSON.stringify({ name, email: g('email'), phone: g('phone'), desc: desc.slice(0, 1000) })); } catch (x) {}
+        cs.querySelector<HTMLAnchorElement>('.cs-deal')!.href = `/contact?from=calculator&type=${product}`;
+        cs.querySelector<HTMLElement>('.cs-pv')!.hidden = !res.j.preview;
+        cs.querySelector<HTMLElement>('.cs-form')!.hidden = true;
+        const d = cs.querySelector<HTMLElement>('.cs-done')!; d.hidden = false; d.focus();
+        if ((window as any).gtag) (window as any).gtag('event', 'generate_lead', { form: 'calculator-numbers' });
+      })
+      .catch((x) => { csErr.hidden = false; csErr.textContent = x && x.message && x.message !== 'fail' && x.message.indexOf('JSON') < 0 ? x.message : 'That did not send. Please call 0161 938 8146 or WhatsApp 07450 343757.'; })
+      .finally(() => { btn.disabled = false; btn.style.opacity = ''; });
+  });
+
   const h = location.hash.slice(1);
   if (tabs.some((t) => t.dataset.tab === h)) show(h);
 });

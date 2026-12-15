@@ -162,7 +162,7 @@
     var btn = ef.querySelector('button[type=submit]'); btn.disabled = true; es.textContent = 'Sending...';
     fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'HMO yield map valuation', name: fd.get('name'), email: fd.get('email'), financeType: 'HMO mortgages', description: desc, page: location.pathname, source: 'hmo-yield-map', company_website: fd.get('company_website') }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error || 'failed'); ef.innerHTML = '<p class="eh-email-done"><b>Sent.</b> Check your inbox for your figures. Want to talk it through? <a href="https://wa.me/447450343757">WhatsApp us</a>.</p>'; })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'failed'); try { sessionStorage.setItem('eh_prefill', JSON.stringify({ name: String(fd.get('name') || ''), email: String(fd.get('email') || ''), desc: desc.slice(0, 1000) })); } catch (x) {} ef.innerHTML = '<p class="eh-email-done"><b>Sent.</b> Check your inbox for your figures. Want to talk it through? <a href="https://wa.me/447450343757">WhatsApp us</a>.</p><div class="next-deal"><p><b>Ready to move on this one?</b> Fill in our full deal form. Your details are already filled in.</p><a href="/contact?from=hmo-map&amp;type=hmo-mortgages">Complete the full deal form &rarr;</a></div>'; })
       .catch(function () { btn.disabled = false; es.textContent = 'That did not send. Please try again or call 0161 938 8146.'; });
   });
 })();

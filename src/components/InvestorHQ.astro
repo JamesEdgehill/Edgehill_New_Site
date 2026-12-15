@@ -74,6 +74,7 @@ const PERKS = [
           <li><b>Carry on here.</b> Everything on the site stays free to use in the meantime.</li>
         </ol>
         <button type="button" class="btn ihq-close2">Done</button>
+        <a class="ihq-deal" href="/contact?from=club">Got a deal now? Use our full deal form &rarr;</a>
       </div>
     </div>
   </div>
@@ -149,6 +150,7 @@ const PERKS = [
 
     w.querySelector('.ihq-x').addEventListener('click', close);
     w.querySelector('.ihq-close2').addEventListener('click', close);
+    w.querySelector('.ihq-deal').addEventListener('click', function () { stop(); sh.classList.remove('on'); sh.hidden = true; lock(false); });
     sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sh.hidden) close(); });
 
@@ -170,11 +172,11 @@ const PERKS = [
           t.split('').forEach(function (ch, i) { var s = document.createElement('span'); s.textContent = ch; s.style.animationDelay = (1.75 + i * 0.055).toFixed(3) + 's'; ty.appendChild(s); });
           var after = 1.75 + t.length * 0.055 + 0.25;
           w.querySelector('.ihq-d-sub').style.animationDelay = after.toFixed(2) + 's';
-          [].forEach.call(w.querySelectorAll('.ihq-done li, .ihq-close2'), function (el, i) { el.style.animationDelay = (after + 0.35 + i * 0.22).toFixed(2) + 's'; });
+          [].forEach.call(w.querySelectorAll('.ihq-done li, .ihq-close2, .ihq-deal'), function (el, i) { el.style.animationDelay = (after + 0.35 + i * 0.22).toFixed(2) + 's'; });
           s2.hidden = true;
           var d = w.querySelector('.ihq-done'); d.hidden = false; void d.offsetWidth; d.classList.add('play');
           if (fab) fab.querySelector('span:last-child').textContent = "You're a member";
-          try { sessionStorage.setItem('eh_club_joined', '1'); } catch (e) {}
+          try { sessionStorage.setItem('eh_club_joined', '1'); sessionStorage.setItem('eh_prefill', JSON.stringify({ name: name, email: m, phone: ph })); } catch (e) {}
         })
         .catch(function () { b.disabled = false; err.hidden = false; err.textContent = 'That did not send. Please try again.'; });
     });

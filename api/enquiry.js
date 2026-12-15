@@ -14,7 +14,7 @@ const FIELDS = [
   'propertiesOwned', 'timescale', 'propertyValue', 'loanNeeded', 'description',
   'experience', 'consentMarketing', 'page', 'source', 'company', 'partnerType', 'referralVolume',
   'propertyType', 'planning', 'financeEnds', 'heardFrom', 'consentEmail', 'consentWhatsApp', 'consentPhone',
-  'formStage', 'leadId', 'contactPreference', 'memberNumber',
+  'formStage', 'leadId', 'contactPreference', 'memberNumber', 'calculator',
 ];
 // Longer text is only allowed in the free-text field; everything else is short.
 const LONG = { description: 2000, source: 500, page: 300 };
