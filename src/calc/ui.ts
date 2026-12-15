@@ -5,10 +5,12 @@ import { calcDevelopment } from './development';
 import { calcBTL } from './btl';
 import { calcPropertyTax } from './sdlt';
 import { calcBrrHmo } from './brrHmo';
+import { calcRefurbBridge } from './refurbBridge';
 
+// show: 'field=value' hides the field unless that select has that value
 export type Field =
-  | { k: string; label: string; type: 'money' | 'pct' | 'num'; v: number; step?: number; hint?: string }
-  | { k: string; label: string; type: 'select'; v: string; options: [string, string][] };
+  | { k: string; label: string; type: 'money' | 'pct' | 'num'; v: number; step?: number; hint?: string; show?: string }
+  | { k: string; label: string; type: 'select'; v: string; options: [string, string][]; hint?: string; show?: string };
 
 export type Row = [string, string, ('good' | 'bad' | 'key')?];
 export interface Out { headline: [string, string][]; rows: Row[]; bar?: [string, number][]; note?: string; verdict?: [string, 'good' | 'bad'] }
@@ -39,6 +41,67 @@ export const CALCS: Calc[] = [
         rows: [['Gross loan', gbp(r.loan)], ['Interest over the term', gbp(r.interestTotal)], ...(v.interestMethod === 'Serviced' ? [['Monthly interest payment', gbp(r.monthlyPayment)] as Row] : []), ['Arrangement fee', gbp(r.arrFee)], ['Exit fee', gbp(r.exitFee)], ['Other costs', gbp(r.otherFees)]],
         bar: [['Interest', r.interestTotal], ['Arrangement fee', r.arrFee], ['Exit fee', r.exitFee], ['Other costs', r.otherFees]],
         note: 'Check the cost at the lender\'s minimum term as well as the full term. Many bridges charge a minimum number of months of interest.',
+      };
+    },
+  },
+  {
+    id: 'refurb-bridge', name: 'Refurb bridge', product: 'refurbishment-finance',
+    intro: 'Buy and do it up on a bridge: works, surveyor fees, finance cost, cash in and profit.',
+    fields: [
+      { k: 'refurbType', label: 'Type of refurb', type: 'select', v: 'heavy', options: [['light', 'Light refurb'], ['heavy', 'Heavy refurb']], hint: 'Light: you pay for the works. Heavy: the lender funds works in stages, usually for structural work, planning or building regs' },
+      { k: 'price', label: 'Purchase price', type: 'money', v: 250000 },
+      { k: 'buyingCosts', label: 'Stamp duty and buying costs', type: 'money', v: 15000, hint: 'Work out stamp duty on the Stamp duty tab' },
+      { k: 'works', label: 'Build or works cost', type: 'money', v: 100000 },
+      { k: 'contingencyPct', label: 'Contingency on the works', type: 'pct', v: 10, step: 1, hint: 'Paid by you if needed. 10% is a common allowance' },
+      { k: 'gdv', label: 'Value after works (GDV)', type: 'money', v: 450000 },
+      { k: 'ltv', label: 'Day-one loan to value', type: 'pct', v: 70, step: 1 },
+      { k: 'worksFundedPct', label: 'Share of works the lender funds', type: 'pct', v: 100, step: 5, show: 'refurbType=heavy', hint: 'Paid in stages, after the work is done' },
+      { k: 'ltgdvPct', label: 'Lender\'s loan to GDV limit', type: 'pct', v: 70, step: 1, show: 'refurbType=heavy' },
+      { k: 'stages', label: 'Number of works stages', type: 'num', v: 4, show: 'refurbType=heavy' },
+      { k: 'termMonths', label: 'Term (months)', type: 'num', v: 12 },
+      { k: 'rateMonthlyPct', label: 'Interest rate (% a month)', type: 'pct', v: 0.9, step: 0.01, hint: 'Use the rate you have been quoted' },
+      { k: 'arrangementPct', label: 'Arrangement fee', type: 'pct', v: 2, step: 0.1 },
+      { k: 'exitPct', label: 'Exit fee', type: 'pct', v: 0, step: 0.1 },
+      { k: 'valuationFee', label: 'Valuation fee', type: 'money', v: 0, hint: 'Leave at 0 for a typical fee for the value, or enter your quote' },
+      { k: 'monitoringFee', label: 'Monitoring surveyor fees', type: 'money', v: 0, show: 'refurbType=heavy', hint: 'Leave at 0 for a typical fee for the works and stages, or enter your quote' },
+      { k: 'drawdownFee', label: 'Lender fee per works stage', type: 'money', v: 150, show: 'refurbType=heavy' },
+      { k: 'legalOther', label: 'Legal and other costs', type: 'money', v: 4000, hint: 'Your solicitor and the lender\'s, plus any admin fees' },
+    ],
+    run: (v) => {
+      const r = calcRefurbBridge(v as any);
+      const est = (b: boolean) => (b ? ' (typical, estimated)' : '');
+      const rows: Row[] = [
+        ['Day-one loan', gbp(r.dayOneLoan)],
+        ...(r.heavy ? [['Works money from the lender', gbp(r.worksFunded)] as Row] : []),
+        ['Works you pay for (including contingency)', gbp(r.worksYouFund)],
+        ...(r.heavy && r.firstStageCash > 0 ? [['Cash to start the first stage, paid back at drawdown', gbp(r.firstStageCash)] as Row] : []),
+        ['Arrangement fee (added to the loan)', gbp(r.arrFee)],
+        ['Interest over the term (rolled up)', gbp(r.interest)],
+        ['Exit fee', gbp(r.exitFee)],
+        ['Valuation' + est(r.valuationEstimated), gbp(r.valuation)],
+        ...(r.heavy ? [['Monitoring surveyor' + est(r.monitoringEstimated), gbp(r.monitoring)] as Row, ['Lender stage fees', gbp(r.drawdownFees)] as Row] : []),
+        ['Legal and other costs', gbp(r.legalOther)],
+        ['To repay at the end', gbp(r.redemption), 'key'],
+        ...(r.heavy ? [['Loan to GDV', pct(r.ltgdv * 100)] as Row] : []),
+        ['Total project cost', gbp(r.totalCost)],
+        ['Margin on end value', pct(r.margin * 100)],
+        ['Return on your cash', pct(r.returnOnCash * 100)],
+      ];
+      const verdict: [string, 'good' | 'bad'] = r.dayOneTooHigh
+        ? ['The day-one loan alone goes over the lender\'s loan to GDV limit. Lower the day-one loan', 'bad']
+        : r.capped
+          ? [`The loan to GDV limit cuts the works money to ${gbp(r.worksFunded)}. You fund the other ${gbp(r.worksWanted - r.worksFunded)} yourself`, 'bad']
+          : r.margin >= 0.2
+            ? ['Margin of 20% or more on the end value', 'good']
+            : ['Margin under 20% on the end value: little room if costs or timings slip', 'bad'];
+      return {
+        headline: [['Your cash in', gbp(r.cashIn)], ['Total finance cost', gbp(r.financeCost)], ['Profit if sold at the end value', gbp(r.profit)]],
+        rows,
+        bar: [['Purchase and buying costs', v.price + v.buyingCosts], ['Works', r.worksTotal], ['Finance and fees', r.financeCost], ['Profit', Math.max(0, r.profit)]],
+        verdict,
+        note: r.heavy
+          ? 'Works money is paid in arrears: you pay for each stage first, then the lender pays it back once their surveyor signs it off. Interest on the works money is estimated on half of it being drawn over the term. Profit is before selling costs and tax.'
+          : 'On a light refurb you pay for the works from your own cash, so the lender only lends against the purchase. Profit is before selling costs and tax.',
       };
     },
   },

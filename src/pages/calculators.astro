@@ -4,8 +4,8 @@ import PageHead from '../components/PageHead.astro';
 import { CALCS } from '../calc/ui';
 const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Edgehill property finance calculators', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } };
 ---
-<Base title="Property finance calculators" description="Free bridging, development finance, buy-to-let, stamp duty and BRR HMO calculators. Stack your deal before you spend money on it." crumbs={[['Calculators', '/calculators']]} schema={[app]}>
-  <PageHead title="Run your numbers." lead="Five free calculators for property investors and developers. Change any figure and the results update as you type." />
+<Base title="Property finance calculators" description="Free bridging, refurbishment bridging, development finance, buy-to-let, stamp duty and BRR HMO calculators. Stack your deal before you spend money on it." crumbs={[['Calculators', '/calculators']]} schema={[app]}>
+  <PageHead title="Run your numbers." lead="Six free calculators for property investors and developers. Change any figure and the results update as you type." />
 
   <section class="sec csec"><div class="w">
     <div class="ctabs" role="tablist" aria-label="Calculators">
@@ -18,7 +18,7 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
           <p class="cintro">{c.intro}</p>
           <div class="cfields">
             {c.fields.map((f) => (
-              <div class="cf">
+              <div class="cf" data-show={f.show}>
                 <label for={`${c.id}-${f.k}`}>{f.label}</label>
                 {f.type === 'select' ? (
                   <select id={`${c.id}-${f.k}`} name={f.k}>{f.options.map(([v, l]) => <option value={v} selected={v === f.v}>{l}</option>)}</select>
@@ -90,6 +90,11 @@ document.addEventListener('astro:page-load', () => {
         const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
         v[f.k] = f.type === 'select' ? el.value : Math.max(0, parseFloat(String(el.value).replace(/[^0-9.]/g, '')) || 0);
       });
+      // show or hide fields that only apply to one option (e.g. heavy refurb)
+      form.querySelectorAll<HTMLElement>('.cf[data-show]').forEach((cf) => {
+        const [k, want] = cf.dataset.show!.split('=');
+        cf.hidden = v[k] !== want;
+      });
       let r;
       try { r = calc.run(v); } catch { return; }
       const ch = out.querySelector('.chead')!;
@@ -107,7 +112,7 @@ document.addEventListener('astro:page-load', () => {
       } else bar.hidden = true;
       out.querySelector('.crows')!.innerHTML = r.rows.map(([k, val, t]) => `<div class="${t || ''}"><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('');
       out.querySelector('.cnote')!.textContent = r.note || '';
-      const summary = `${calc.name} calculator: ` + calc.fields.map((f) => {
+      const summary = `${calc.name} calculator: ` + calc.fields.filter((f) => !f.show || v[f.show.split('=')[0]] === f.show.split('=')[1]).map((f) => {
         const el = form.elements.namedItem(f.k) as HTMLInputElement | HTMLSelectElement;
         const txt = f.type === 'select' ? (el as HTMLSelectElement).selectedOptions[0].text : el.value;
         return `${f.label}: ${txt}`;

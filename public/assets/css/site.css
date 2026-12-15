@@ -1445,3 +1445,6 @@ body:has(.ihq-fab) chat-widget,body:has(.ihq-fab) [id^="lc_"]{display:none!impor
 .tf-done .tf-club .tf-club-h{color:#fff}.tf-done .tf-club .tf-club-k{color:#D9C28A}
 .tf-done.play>.tf-club:not(.tf-anim){animation:tfClubIn .7s cubic-bezier(.2,1.2,.4,1) 2.1s both}
 .tf-club-b[hidden]{display:none!important}
+.cfields .cf[hidden]{display:none!important}
+/* six calculators: a tidy 3 x 2 grid on phones */
+@media(max-width:900px){.ctabs button:nth-child(4),.ctabs button:nth-child(5){grid-column:span 2}}
