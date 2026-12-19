@@ -12,7 +12,7 @@ import TrustBar from '../components/TrustBar.astro';
 import ClientPhotos from '../components/ClientPhotos.astro';
 import { GUIDES } from '../data/guides.js';
 import { PRODUCTS } from '../data/products.js';
-import { HERO_VIDEO } from '../config.js';
+import { HERO_VIDEO, HERO_CLIPS } from '../config.js';
 
 const LINES = [
   'Speed. Clarity. Control.',
@@ -26,10 +26,10 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
 
 <section class={hasVideo ? 'hero has-video' : 'hero'}>
   {hasVideo ? (
-    <video class="hv" autoplay muted loop playsinline preload="metadata" poster={HERO_VIDEO.poster || undefined} aria-hidden="true">
-      {HERO_VIDEO.webm && <source src={HERO_VIDEO.webm} type="video/webm" />}
-      {HERO_VIDEO.mp4 && <source src={HERO_VIDEO.mp4} type="video/mp4" />}
-    </video>
+    <div class="hv hreel" aria-hidden="true" data-clips={JSON.stringify(HERO_CLIPS)}>
+      <video class="on" autoplay muted playsinline preload="auto" poster={HERO_VIDEO.poster || undefined} src={HERO_CLIPS[0]}></video>
+      <video muted playsinline preload="none"></video>
+    </div>
   ) : (
     <div class="hv hv-ph" aria-hidden="true"></div>
   )}
@@ -43,6 +43,7 @@ const hasVideo = !!(HERO_VIDEO.mp4 || HERO_VIDEO.webm);
       <div class="cta"><a class="btn b1" href="/contact">Get your deal looked at <i>&rarr;</i></a><a class="btn b2" href="/funding-clinic">Free Funding Clinic</a></div></div>
     <div class="facts"><div><b>A straight answer first</b>Before you spend money on a deal</div><div><b>One team, start to finish</b>And on to the next one</div><div><b>Every Wednesday, 1:30pm</b>Free Funding Clinic on Zoom</div></div>
   </div>
+  <script is:inline src={`/assets/js/hero-reel.js?v=${Date.now().toString(36)}`} defer></script>
 </section>
 
 <TrustBar />

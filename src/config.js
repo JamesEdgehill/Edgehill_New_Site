@@ -28,7 +28,17 @@ export const CONTACT = {
 // Empty = animated navy hero with the stepping stones (placeholder).
 // PLACEHOLDER: free Mixkit clip (Mixkit licence), streamed from their server.
 // Swap for Edgehill's own footage before go-live.
-export const HERO_VIDEO = { mp4: 'https://assets.mixkit.co/videos/46755/46755-720.mp4', webm: '', poster: '' };
+export const HERO_VIDEO = { mp4: 'https://assets.mixkit.co/videos/914/914-720.mp4', webm: '', poster: '' };
+// Hero film: clips play in this order, each for a few seconds, dissolving into the next.
+// Placeholder stock clips (Mixkit, free licence). Swap for our own office and site footage when filmed,
+// ideally hosted in /public/assets/video so no visitor data goes to a third party.
+export const HERO_CLIPS = [
+  'https://assets.mixkit.co/videos/914/914-720.mp4',     // open office space
+  'https://assets.mixkit.co/videos/4809/4809-720.mp4',   // business people at work meeting
+  'https://assets.mixkit.co/videos/46680/46680-720.mp4', // brainstorming over the meeting table
+  'https://assets.mixkit.co/videos/4872/4872-720.mp4',   // two coworkers talking and laughing
+  'https://assets.mixkit.co/videos/46755/46755-720.mp4', // handshake between two colleagues
+];
 
 // FORMS. Forms post to /api/enquiry, which forwards to GoHighLevel.
 // The GHL inbound webhook URL is set in Vercel, not here:
