@@ -1506,3 +1506,15 @@ html.cs-lock,html.cs-lock body{overflow:hidden}
 @keyframes hreelDrift{from{transform:scale(1.12) translate3d(-1%,0,0)}to{transform:scale(1.04) translate3d(1%,0,0)}}
 .hero.has-video .hreel video{filter:saturate(.75)}
 @media(prefers-reduced-motion:reduce){.hreel video.on{animation:none}}
+/* hero film: one clip, a different slow camera move each pass (overrides the earlier drift) */
+.hreel video{transition:opacity 1.6s ease;transform:scale(1.08)}
+.hreel video.on{animation:none}
+.hreel video.mv-in{animation:mvIn 16s linear forwards}
+.hreel video.mv-out{animation:mvOut 16s linear forwards}
+.hreel video.mv-left{animation:mvLeft 16s linear forwards}
+.hreel video.mv-right{animation:mvRight 16s linear forwards}
+@keyframes mvIn{from{transform:scale(1.04)}to{transform:scale(1.13)}}
+@keyframes mvOut{from{transform:scale(1.14) translate3d(0,-1%,0)}to{transform:scale(1.05) translate3d(0,0,0)}}
+@keyframes mvLeft{from{transform:scale(1.1) translate3d(2%,0,0)}to{transform:scale(1.1) translate3d(-2%,0,0)}}
+@keyframes mvRight{from{transform:scale(1.1) translate3d(-2%,0,0)}to{transform:scale(1.1) translate3d(2%,0,0)}}
+@media(prefers-reduced-motion:reduce){.hreel video{animation:none!important}}

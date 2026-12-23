@@ -1,46 +1,51 @@
-/* Home hero: plays a short reel of clips, each for a few seconds, dissolving into the next,
-   so the background reads as one film rather than a single loop. Two video layers swap roles. */
+/* Home hero film.
+   Two video layers take turns. Shortly before the playing layer ends, the other layer starts
+   and dissolves in, so the film never hard-cuts back to the start. Each pass gets a different
+   slow camera move (push in, drift left, drift right, pull out), and plays slightly slowed,
+   so one clip reads as a calm film rather than a loop. With several clips, they play in turn. */
 (function () {
+  var MOVES = ['mv-in', 'mv-left', 'mv-out', 'mv-right'];
+  var RATE = 0.85, FADE = 1.6;
   function init() {
     var reel = document.querySelector('.hreel');
     if (!reel || reel.dataset.ready) return; reel.dataset.ready = 1;
     var clips = []; try { clips = JSON.parse(reel.dataset.clips || '[]'); } catch (e) {}
-    var vids = reel.querySelectorAll('video'), a = vids[0], b = vids[1];
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var SHOW = 6500, FADE = 1400, i = 0, timer = 0, failed = {};
-    a.loop = clips.length < 2 || reduce;
-    if (reduce) { a.removeAttribute('autoplay'); a.pause(); return; }
-    if (clips.length < 2) return;
-    function next(n) { for (var k = 1; k <= clips.length; k++) { var j = (n + k) % clips.length; if (!failed[j]) return j; } return n; }
-    function prep(v, j) { v.dataset.i = j; v.preload = 'auto'; v.src = clips[j]; v.load(); }
-    var ni = next(0); prep(b, ni);
-    a.addEventListener('error', function () { failed[0] = 1; swap(); });
-    function swap() {
-      if (!document.body.contains(reel)) { clearTimeout(timer); return; }
-      var incoming = b, outgoing = a;
-      var go = function () {
-        incoming.currentTime = 0;
-        var p = incoming.play(); if (p && p.catch) p.catch(function () {});
-        incoming.classList.add('on'); outgoing.classList.remove('on');
-        a = incoming; b = outgoing; i = +a.dataset.i;
-        setTimeout(function () { outgoing.pause(); var n2 = next(i); prep(outgoing, n2); }, FADE + 100);
-        timer = setTimeout(swap, SHOW);
-      };
-      if (incoming.readyState >= 3) go();
-      else {
-        var done = false, ok = function () { if (done) return; done = true; go(); };
-        incoming.addEventListener('canplay', ok, { once: true });
-        incoming.addEventListener('error', function () { if (done) return; done = true; failed[+incoming.dataset.i] = 1; prep(incoming, next(+incoming.dataset.i)); timer = setTimeout(swap, 400); }, { once: true });
-        setTimeout(function () { if (!done) { done = true; failed[+incoming.dataset.i] = 1; prep(incoming, next(+incoming.dataset.i)); timer = setTimeout(swap, SHOW); } }, 8000);
-      }
+    var vids = reel.querySelectorAll('video'), cur = vids[0], nxt = vids[1];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { cur.removeAttribute('autoplay'); cur.pause(); return; }
+    if (!clips.length) return;
+    var pass = 0, ci = 0, switching = false, failed = {};
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function setMove(v) { MOVES.forEach(function (m) { v.classList.remove(m); }); void v.offsetWidth; v.classList.add(MOVES[pass % MOVES.length]); }
+    function nextClip() { for (var k = 1; k <= clips.length; k++) { var j = (ci + k) % clips.length; if (!failed[j]) return j; } return ci; }
+    function load(v, j) { v.dataset.i = j; if (v.getAttribute('src') !== clips[j]) { v.src = clips[j]; v.load(); } }
+
+    cur.dataset.i = 0; cur.playbackRate = RATE; setMove(cur);
+    cur.addEventListener('loadedmetadata', function () { cur.playbackRate = RATE; });
+    load(nxt, clips.length > 1 ? nextClip() : 0); nxt.preload = 'auto';
+
+    function handOver() {
+      if (switching || !document.body.contains(reel)) return;
+      switching = true; pass++;
+      var incoming = nxt, outgoing = cur;
+      incoming.currentTime = 0; incoming.playbackRate = RATE;
+      setMove(incoming); play(incoming);
+      incoming.classList.add('on'); outgoing.classList.remove('on');
+      cur = incoming; nxt = outgoing; ci = +cur.dataset.i;
+      setTimeout(function () { outgoing.pause(); load(outgoing, clips.length > 1 ? nextClip() : ci); switching = false; }, FADE * 1000 + 150);
     }
-    a.dataset.i = 0;
-    timer = setTimeout(swap, SHOW);
-    /* pause off screen or in a background tab, to save data and battery */
+    /* start the dissolve a little before the clip ends */
+    function tick(e) {
+      var v = e.target; if (v !== cur || !v.duration) return;
+      if (v.duration - v.currentTime <= FADE * RATE + 0.25) handOver();
+    }
+    vids.forEach(function (v) {
+      v.addEventListener('timeupdate', tick);
+      v.addEventListener('ended', function () { if (v === cur) handOver(); });
+      v.addEventListener('error', function () { failed[+v.dataset.i] = 1; if (v === cur && clips.length > 1) handOver(); });
+    });
     document.addEventListener('visibilitychange', function () {
       if (!document.body.contains(reel)) return;
-      clearTimeout(timer);
-      if (document.hidden) a.pause(); else { var p = a.play(); if (p && p.catch) p.catch(function () {}); timer = setTimeout(swap, SHOW); }
+      if (document.hidden) cur.pause(); else play(cur);
     });
   }
   if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
